@@ -2,6 +2,7 @@
 // Deterministic: window.renderAt(t) draws the frame at time t (seconds) into #out.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { setupV2 } from './style2.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
@@ -489,14 +490,14 @@ mesh(new THREE.CylinderGeometry(0.9, 0.9, 1.8, 16), M('#ffffff'), 0, 0.9, 0, dri
 mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.8, 12), M('#ff9f43', { transparent: true, opacity: 0.9 }), 0, 2.2, 0, drink);
 
 // ---------------------------------------------------------------- cast
-const oldMan = makeChar({ shirt: '#e9e2d0', sleeves: '#8a5a3b', cardigan: '#8a5a3b', pants: '#5b5f6b', skin: '#f1cfa8', bald: '#e8e8e8', beard: '#f4f4f4', glasses: true, cane: true, face: 'smile', shoes: '#3b2a1f' });
+let oldMan = makeChar({ shirt: '#e9e2d0', sleeves: '#8a5a3b', cardigan: '#8a5a3b', pants: '#5b5f6b', skin: '#f1cfa8', bald: '#e8e8e8', beard: '#f4f4f4', glasses: true, cane: true, face: 'smile', shoes: '#3b2a1f' });
 const beachMan = makeChar({ shirt: '#ff8fab', bareArms: true, pants: '#2ec4b6', skin: '#f1cfa8', bald: '#e8e8e8', beard: '#f4f4f4', sunglasses: true, face: 'frown' });
-const hero = makeChar({ shirt: '#ff7a1a', pants: '#2d3a8c', cap: '#d62828', skin: '#ffd9b0', face: 'smile', shoes: '#ffffff' });
-const mayor = makeChar({ shirt: '#22252b', pants: '#22252b', tie: '#c0392b', sash: true, tophat: true, skin: '#e8b48a', masks: true, face: 'tired', shoes: '#111' });
-const gary = makeChar({ shirt: '#3aa655', pants: '#7a6a4f', skin: '#d9a273', hair: '#4a3020', face: 'tired', shoes: '#333' });
+let hero = makeChar({ shirt: '#ff7a1a', pants: '#2d3a8c', cap: '#d62828', skin: '#ffd9b0', face: 'smile', shoes: '#ffffff' });
+let mayor = makeChar({ shirt: '#22252b', pants: '#22252b', tie: '#c0392b', sash: true, tophat: true, skin: '#e8b48a', masks: true, face: 'tired', shoes: '#111' });
+let gary = makeChar({ shirt: '#3aa655', pants: '#7a6a4f', skin: '#d9a273', hair: '#4a3020', face: 'tired', shoes: '#333' });
 const crowdDefs = [['#e63946', '#1d3557', '#ffd9b0', '#3b2a1f'], ['#ffb703', '#023047', '#c68a5a', null], ['#8338ec', '#3a3a3a', '#f1c27d', '#111'], ['#06d6a0', '#264653', '#8d5524', null], ['#ff70a6', '#3d405b', '#ffdbac', '#a0522d'], ['#4cc9f0', '#2b2d42', '#e0ac69', null], ['#f4a261', '#1b263b', '#ffe0bd', '#222'], ['#90be6d', '#6d597a', '#c68642', null]];
-const crowd = crowdDefs.map(([s, p, sk, hair], i) => makeChar({ shirt: s, pants: p, skin: sk, hair: hair || undefined, beanie: hair ? undefined : ['#ef476f', '#118ab2', '#ffd166', '#06d6a0'][i % 4], face: 'grin' }));
-const grandma = makeChar({ shirt: '#f7a1c4', cardigan: '#c76b98', sleeves: '#c76b98', pants: '#8e7cc3', skin: '#f3d2b3', hair: '#dcdcdc', bun: '#dcdcdc', glasses: true, face: 'smile', shoes: '#6b4a3a' });
+let crowd = crowdDefs.map(([s, p, sk, hair], i) => makeChar({ shirt: s, pants: p, skin: sk, hair: hair || undefined, beanie: hair ? undefined : ['#ef476f', '#118ab2', '#ffd166', '#06d6a0'][i % 4], face: 'grin' }));
+let grandma = makeChar({ shirt: '#f7a1c4', cardigan: '#c76b98', sleeves: '#c76b98', pants: '#8e7cc3', skin: '#f3d2b3', hair: '#dcdcdc', bun: '#dcdcdc', glasses: true, face: 'smile', shoes: '#6b4a3a' });
 const allChars = [oldMan, beachMan, hero, mayor, gary, grandma, ...crowd];
 
 // ---------------------------------------------------------------- data + shots
@@ -523,6 +524,7 @@ let flash = 0, shakeAmp = 0, punch = 0;
 
 // ---------------------------------------------------------------- caption
 let EMPH = new Set();
+let STYLE = {}, V2 = null;
 function drawCaption(t) {
   const ws = DATA.words; let cur = null;
   for (let i = 0; i < ws.length; i++) {
@@ -535,7 +537,7 @@ function drawCaption(t) {
   const age = t - cur.t0;
   const s = 1 + 0.22 * Math.max(0, 1 - age / 0.09);
   const isE = EMPH.has(txt.toLowerCase());
-  const fs = 96 * SCALE * s;
+  const fs = 96 * SCALE * s * (STYLE.v2 ? (isE ? 1.04 : 0.82) : 1);
   ctx.save();
   ctx.translate(W * SCALE / 2, H * SCALE * 0.6);
   ctx.font = `700 ${fs}px Fredoka`;
@@ -544,7 +546,7 @@ function drawCaption(t) {
   ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 7 * SCALE;
   ctx.lineWidth = 20 * SCALE * s; ctx.strokeStyle = '#000'; ctx.strokeText(txt, 0, 0);
   ctx.shadowColor = 'transparent';
-  ctx.fillStyle = isE ? '#ffe14d' : '#ffffff'; ctx.fillText(txt, 0, 0);
+  ctx.fillStyle = isE ? (STYLE.v2 ? '#e8ff3a' : '#ffe14d') : '#ffffff'; ctx.fillText(txt, 0, 0);
   ctx.restore();
 }
 
@@ -570,6 +572,7 @@ window.renderAt = function (t) {
   if (sh.dramatic) fov *= 1 - 0.12 * ease(u);
   camera.fov = fov; camera.updateProjectionMatrix();
   camera.lookAt(_l);
+  if (V2) { if (STYLE.v2 && !sh.noDust) V2.updDust(t, camera); else V2.dust.visible = false; }
   setLight(sh.light, sh.center, sh.span);
   if (sh.sunPunch) { sunGroup.position.copy(camera.position).add(new THREE.Vector3(0, 0.55, -0.83).normalize().multiplyScalar(1100)); sunGroup.scale.setScalar(1 + ease(u) * 1.3); }
   else if (sh.sunPunchSmall) { sunGroup.position.copy(camera.position).add(new THREE.Vector3(0.25, 0.32, -0.9).normalize().multiplyScalar(1100)); sunGroup.scale.setScalar(1.6); }
@@ -620,6 +623,11 @@ window.init = async function (data) {
   sweat = [0, 1].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(64, 96, (g) => { g.fillStyle = '#7fd3ff'; g.strokeStyle = '#1b1b1b'; g.lineWidth = 5; g.beginPath(); g.moveTo(32, 6); g.quadraticCurveTo(60, 60, 32, 88); g.quadraticCurveTo(4, 60, 32, 6); g.fill(); g.stroke(); }), transparent: true, depthWrite: false })); s.scale.set(0.28, 0.42, 1); scene.add(s); return s; });
   const ep = params.get('ep') || 'sun';
   const mod = await import(`/src/episodes/${ep}/shots.js`);
+  if (mod.style === 'v2') {
+    STYLE.v2 = true; V2 = setupV2({ THREE, scene, M, mesh, rb, canvasTex });
+    const k = V2.cast(); hero = k.hero; grandma = k.grandma; oldMan = k.oldMan; mayor = k.mayor; gary = k.gary; crowd = k.crowd;
+    allChars.push(hero, grandma, oldMan, mayor, gary, ...crowd);
+  }
   const A = { THREE, scene, town, ROOM, BEACH, S, tw, pose, mix, mix3, ease, easeOut, clamp, rand, hy, hillY, TOP, chair, lever, LEVER_UP, LEVER_DOWN, LV,
     CLOCK_POS, drawClock, oldMan, hero, mayor, gary, grandma, crowd, beachMan, mower, roosters, fence, zz, sweat, updConfetti, letter, lampN,
     lampGlowRoom, alarms, sunbeam, winSky, prop, mesh, rb, M, canvasTex, glow, textSprite, makeChar, makeHouse, makeTree, makeCar, houses, cars,

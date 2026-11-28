@@ -341,5 +341,57 @@ export function lib(A) {
     return g;
   };
 
+  // ================================================================ v2 set kit (reference look)
+  const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
+  L.tileTex = (a = '#f3ead9', b = '#d9c8aa') => canvasTex(128, 128, (g) => { g.fillStyle = b; g.fillRect(0, 0, 128, 128); g.fillStyle = a; g.fillRect(3, 3, 122, 122); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(8, 8, 50, 6); });
+  L.panelTex = (base = '#efe2c8', line = '#dccaa8') => canvasTex(256, 256, (g) => { g.fillStyle = base; g.fillRect(0, 0, 256, 256); g.fillStyle = line; g.fillRect(0, 0, 4, 256); g.fillRect(0, 126, 256, 4); g.fillStyle = 'rgba(0,0,0,0.04)'; g.fillRect(0, 130, 256, 126); });
+  L.pendant = (parent, x, y, z, drop = 2.2, col = '#e8742c') => {
+    const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+    mesh(new THREE.CylinderGeometry(0.03, 0.03, drop, 6), M('#2b2b2b'), 0, -drop / 2, 0, g);
+    const sh = mesh(new THREE.ConeGeometry(0.75, 0.6, 18, 1, true), M(col, { side: THREE.DoubleSide, roughness: 0.4 }), 0, -drop - 0.2, 0, g);
+    const b = mesh(new THREE.SphereGeometry(0.24, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff4cf' }), 0, -drop - 0.5, 0, g); b.castShadow = false;
+    const gl = glow('#ffcf7a', 4.5, 0.9); gl.position.set(0, -drop - 0.55, 0); g.add(gl); return g;
+  };
+  const bulbCols = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#ffffff', '#ff9f1c'];
+  L.stringLights = (parent, a, b, n = 18, sag = 1.0, warm = false) => {
+    const g = new THREE.Group(); parent.add(g);
+    for (let i = 0; i <= n; i++) { const k = i / n; const p = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * sag, a[2] + (b[2] - a[2]) * k];
+      const c = warm ? '#fff1c4' : bulbCols[i % bulbCols.length]; const m = mesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ color: c }), ...p, g); m.castShadow = false; if (i % 2 === 0) { const gl = glow(c, 0.9, 0.7); gl.position.set(...p); g.add(gl); } }
+    return g;
+  };
+  L.bunting = (parent, a, b, n = 16, sag = 0.8) => {
+    const g = new THREE.Group(); parent.add(g); const geo = new THREE.ConeGeometry(0.32, 0.6, 3);
+    for (let i = 0; i <= n; i++) { const k = i / n; const p = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * sag - 0.3, a[2] + (b[2] - a[2]) * k]; const f = mesh(geo, M(bulbCols[i % bulbCols.length]), ...p, g); f.rotation.set(Math.PI, Math.atan2(b[0] - a[0], b[2] - a[2]) + Math.PI / 2, 0); f.scale.z = 0.15; }
+    return g;
+  };
+  L.door2 = (parent, x, y, z, rotY, col = '#d62828') => {
+    const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rotY; parent.add(g);
+    mesh(rb(2.5, 4.1, 0.2, 0.06), M('#f2c230'), 0, 2.05, 0, g); mesh(rb(2.0, 3.7, 0.16, 0.05), M(col, { roughness: 0.45 }), 0, 1.9, 0.08, g);
+    mesh(new THREE.SphereGeometry(0.11, 10, 8), M('#f2c230', { metalness: 0.6 }), 0.7, 1.9, 0.2, g); return g;
+  };
+  L.window2 = (parent, x, y, z, rotY) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rotY; parent.add(g); mesh(rb(2.2, 1.8, 0.16, 0.05), M('#ffffff'), 0, 0, 0, g); const w = mesh(new THREE.BoxGeometry(1.8, 1.4, 0.1), new THREE.MeshStandardMaterial({ color: '#ffe3a0', emissive: '#ffc864', emissiveIntensity: 0.9 }), 0, 0, 0.06, g); mesh(new THREE.BoxGeometry(0.08, 1.4, 0.14), M('#ffffff'), 0, 0, 0.08, g); return g; };
+  L.planter = (parent, x, y, z, len = 3, rotY = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rotY; parent.add(g); mesh(rb(len, 0.8, 0.9, 0.08), M('#8a5a2b'), 0, 0.4, 0, g); const r = rand(len * 7); for (let i = 0; i < len * 1.6; i++) { mesh(new THREE.SphereGeometry(0.36 + r() * 0.12, 10, 8), M(['#3f9a3a', '#4fb446', '#2f8a3a'][i % 3]), -len / 2 + 0.35 + i * (len - 0.7) / (len * 1.6 - 1), 0.95 + r() * 0.15, (r() - 0.5) * 0.3, g); if (r() < 0.4) mesh(new THREE.SphereGeometry(0.1, 8, 6), M(['#ff4d6d', '#ffd166', '#c77dff'][i % 3]), -len / 2 + 0.35 + i * (len - 0.7) / (len * 1.6 - 1), 1.35, 0.25, g); } return g; };
+  L.banner = (parent, x, y, z, rotY, text, col = '#8e44ad') => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rotY; parent.add(g); const sh = new THREE.Shape(); sh.moveTo(-0.9, 0); sh.lineTo(0.9, 0); sh.lineTo(0.9, -2.2); sh.lineTo(0, -2.7); sh.lineTo(-0.9, -2.2); sh.closePath(); const tex = canvasTex(128, 192, (c) => { c.fillStyle = col; c.fillRect(0, 0, 128, 192); c.fillStyle = '#ffe14d'; c.font = '700 30px Fredoka'; c.textAlign = 'center'; text.split('\n').forEach((l, i) => c.fillText(l, 64, 70 + i * 34)); }); const geo = new THREE.ShapeGeometry(sh); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + 0.9) / 1.8, (uv.getY(i) + 2.7) / 2.7); mesh(geo, new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide }), 0, 0, 0, g); mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.1, 6), M('#6b4226'), 0, 0.02, 0.02, g).rotation.z = Math.PI / 2; return g; };
+  L.ceilingFan = (parent, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.8, 6), M('#3b2a1f'), 0, -0.4, 0, g); g.rot = new THREE.Group(); g.rot.position.y = -0.85; g.add(g.rot); mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 12), M('#5a3a22'), 0, 0, 0, g.rot); for (let i = 0; i < 4; i++) { const b = mesh(rb(1.8, 0.06, 0.45, 0.03), M('#7a4e2d'), 0, 0, 0, g.rot); b.rotation.y = i * Math.PI / 2; b.position.set(Math.cos(i * Math.PI / 2) * 1.0, 0, -Math.sin(i * Math.PI / 2) * 1.0); } return g; };
+  L.cherryTree = (parent, x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g); const tr = mesh(new THREE.CylinderGeometry(0.3, 0.45, 4.5, 8), M('#6b4226'), 0, 2.25, 0, g); tr.rotation.z = 0.08; const r = rand(Math.round(x * 13 + z)); for (let i = 0; i < 7; i++) mesh(new THREE.IcosahedronGeometry(1.4 + r() * 0.6, 0), M(['#f7a8c8', '#f4b6d2', '#ee93bb'][i % 3], { flatShading: true, roughness: 0.8 }), (r() - 0.5) * 3, 5 + r() * 1.6, (r() - 0.5) * 3, g); return g; };
+  L.pond = (parent, x, z, r0 = 3) => { const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g); const w = mesh(new THREE.CircleGeometry(r0, 32), new THREE.MeshStandardMaterial({ color: '#3ab7e8', roughness: 0.1, emissive: '#0a5f8a', emissiveIntensity: 0.25 }), 0, 0.06, 0, g); w.rotation.x = -Math.PI / 2; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2; mesh(new THREE.DodecahedronGeometry(0.4, 0), M('#9aa0a6', { flatShading: true }), Math.cos(a) * r0, 0.15, Math.sin(a) * r0, g); } for (let i = 0; i < 5; i++) { const p = mesh(new THREE.CircleGeometry(0.35, 12), M('#3f9a3a'), (i - 2) * 0.9, 0.08, Math.sin(i) * 1.2, g); p.rotation.x = -Math.PI / 2; } return g; };
+  // a ready-made cosy interior (w along x, d along z), origin at floor centre
+  L.interior = (cx, cz, w = 24, d = 20, h = 8, o = {}) => {
+    const g = new THREE.Group(); g.position.set(cx, 0, cz); scene.add(g);
+    const fl = mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: rep(L.tileTex(), w / 2, d / 2), roughness: 0.6 }), 0, 0.01, 0, g); fl.rotation.x = -Math.PI / 2; fl.castShadow = false;
+    const wm = new THREE.MeshStandardMaterial({ map: rep(L.panelTex(), w / 3, h / 3), roughness: 0.85, side: THREE.BackSide });
+    const box = mesh(new THREE.BoxGeometry(w, h, d), [wm, wm, M('#f3ead8', { side: THREE.BackSide }), M('#f3ead8', { side: THREE.BackSide }), wm, wm], 0, h / 2, 0, g); box.castShadow = false;
+    for (let x = -w / 2 + 3; x < w / 2; x += 4) mesh(new THREE.BoxGeometry(0.5, 0.5, d), M('#a8743f'), x, h - 0.25, 0, g);
+    const pipe = (y, col) => { for (const [px, pz, len, rot] of [[0, -d / 2 + 0.3, w, 0], [0, d / 2 - 0.3, w, 0], [-w / 2 + 0.3, 0, d, 1], [w / 2 - 0.3, 0, d, 1]]) { const p = mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 10), M(col, { roughness: 0.35 }), px, y, pz, g); p.rotation.set(0, 0, Math.PI / 2); if (rot) p.rotation.set(Math.PI / 2, 0, 0); } };
+    pipe(h - 1.0, '#d62828'); pipe(h - 1.5, '#2a6fdb');
+    for (const [x, z] of (o.lamps || [[-w / 4, -d / 4], [w / 4, -d / 4], [-w / 4, d / 4], [w / 4, d / 4], [0, 0]])) L.pendant(g, x, h, z, 2.0);
+    L.stringLights(g, [-w / 2 + 0.5, h - 0.6, -d / 2 + 1], [w / 2 - 0.5, h - 0.6, d / 2 - 1], 26, 1.4);
+    L.bunting(g, [-w / 2 + 0.5, h - 0.8, d / 2 - 1], [w / 2 - 0.5, h - 0.8, -d / 2 + 1], 22, 1.2);
+    const doorCols = ['#d62828', '#2a9d8f', '#2a6fdb', '#8e44ad', '#f28c28'];
+    if (o.doors !== false) for (let i = 0; i < 4; i++) L.door2(g, -w / 2 + 3 + i * (w - 6) / 3, 0, -d / 2 + 0.12, 0, doorCols[i % 5]);
+    if (o.windows !== false) for (let i = 0; i < 3; i++) L.window2(g, -w / 2 + 0.12, 3.4, -d / 2 + 4 + i * (d - 8) / 2, Math.PI / 2);
+    return g;
+  };
+
   return L;
 }

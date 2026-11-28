@@ -70,3 +70,23 @@ Nouvel épisode : créer `src/episodes/<nom>/` avec `script.txt`, `config.json`
 (`K` = accélération/pitch, `rate`) et `shots.js` (un plan par phrase, accessoires
 partagés dans `src/episodes/common.js`), puis ajouter ses bruitages dans `src/sfx.py`.
 (`src/audio.py` = ancienne bande-son avec musique générée, utilisée pour l'épisode 1.)
+
+## Style v2 (calqué sur la vidéo de référence « nobody has ever been outside »)
+Activé par `export const style = 'v2'` dans `shots.js` d'un épisode (`src/style2.js` + kit dans `src/episodes/common.js`).
+Comparaison référence / v2 : `output/style-v2-comparaison.jpg`.
+
+**Personnages** : corps R6 Roblox ; tête large aux coins arrondis (1.52 × 1.32) ; visage décalque :
+yeux ovales noirs avec 2 reflets blancs, sourcils fins marron, bouche ouverte rouge foncé + langue rose ;
+choc = yeux à sclère blanche + petite bouche « o » ; content = yeux fermés en arc ; « smug » = paupières mi-closes + goutte de sueur.
+Cheveux brillants en piques (cônes), frange qui descend sur le front ; matières plastique légèrement brillantes.
+- Héros : t-shirt bleu à rond bleu foncé + étoile jaune, salopette grise (bretelles, boutons noirs, poches surpiquées),
+  ceinture marron à boucle dorée, manches courtes (avant-bras peau), baskets blanches semelle rouge, cheveux en piques marron.
+- Grand-mère : cheveux blancs bouclés + chignon, gilet lilas, collier de perles. Grand-père : casquette plate, grosse barbe blanche,
+  veste marron sur chemise moutarde. Maire : haut-de-forme, costume noir, cravate rouge, écharpe dorée.
+- Foule : mêmes proportions, coiffures variées (piques, bouclés, longs, casquettes), salopettes ou t-shirts unis.
+
+**Décors** : murs crème à panneaux, carrelage blanc/crème, poutres en bois, tuyaux rouge + bleu le long des murs,
+suspensions coniques orange, guirlandes d'ampoules multicolores, fanions arc-en-ciel, portes colorées à cadre jaune,
+fenêtres chaudes, jardinières, bannières, ventilateurs de plafond ; extérieur : herbe dense + fleurs, cerisiers roses, mare.
+**Ambiance** : lumière chaude et douce, grand angle, poussières lumineuses qui flottent dans l'air,
+sous-titres mot par mot : mots-clés jaune-citron (#e8ff3a), autres en blanc plus petit.
