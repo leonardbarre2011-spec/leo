@@ -41,10 +41,13 @@ export function setupV2(E) {
   }
 
   // ---------------------------------------------------------------- textures
-  const emblemTex = (shirt, circle, star) => canvasTex(256, 256, (g) => {
+  const emblemTex = (shirt, circle, star, shape = 'star') => canvasTex(256, 256, (g) => {
     g.fillStyle = shirt; g.fillRect(0, 0, 256, 256);
     g.fillStyle = circle; g.beginPath(); g.arc(128, 96, 66, 0, 7); g.fill();
-    g.fillStyle = star; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 24 : 58, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(128 + Math.cos(a) * r * 0.9, 100 + Math.sin(a) * r * 0.9); } g.closePath(); g.fill();
+    g.fillStyle = star; g.beginPath();
+    if (shape === 'bolt') { for (const [x, y] of [[142, 40], [96, 104], [124, 104], [108, 156], [162, 86], [132, 86], [150, 40]]) g.lineTo(x, y); }
+    else for (let i = 0; i < 10; i++) { const r = i % 2 ? 24 : 58, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(128 + Math.cos(a) * r * 0.9, 100 + Math.sin(a) * r * 0.9); }
+    g.closePath(); g.fill(); if (shape === 'bolt') { g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.stroke(); }
   });
 
   // ---------------------------------------------------------------- hair
@@ -70,7 +73,7 @@ export function setupV2(E) {
     const skin = gloss(o.skin || '#f5c79a', { roughness: 0.45 }); const shirt = gloss(o.shirt || '#2f7de1'); const pants = gloss(o.overalls || o.pants || '#8e959c');
     c.root.add(c.body);
     // torso
-    const tm = o.emblem ? new THREE.MeshStandardMaterial({ map: emblemTex(o.shirt, o.emblem[0], o.emblem[1]), roughness: 0.45 }) : shirt;
+    const tm = o.emblem ? new THREE.MeshStandardMaterial({ map: emblemTex(o.shirt, o.emblem[0], o.emblem[1], o.emblem[2]), roughness: 0.45 }) : shirt;
     c.torso = mesh(rb(2, 2, 1, 0.14), o.emblem ? [shirt, shirt, shirt, shirt, tm, shirt] : shirt, 0, 3, 0, c.body);
     // legs
     c.legL = new THREE.Group(); c.legL.position.set(-0.5, 2, 0); c.body.add(c.legL);
@@ -117,7 +120,7 @@ export function setupV2(E) {
 
   // ---------------------------------------------------------------- cast (same roles as v1, reference look)
   function cast() {
-    const hero = makeChar2({ skin: '#f5c79a', shirt: '#2f7de1', emblem: ['#1c4fb8', '#ffd21f'], overalls: '#8e959c', pocket: '#7a8189', hair: 'spiky', hairColor: '#6e3c1c', shoes: '#f4f4f4', sole: '#e63946', face: 'smile' });
+    const hero = makeChar2({ skin: '#f5c79a', shirt: '#e8433a', emblem: ['#7a1420', '#ffd21f', 'bolt'], overalls: '#3f6fb5', pocket: '#335d99', belt: '#3b2a1f', hair: 'spiky', hairColor: '#6e3c1c', shoes: '#1f2a44', sole: '#ffd21f', face: 'smile' });
     const grandma = makeChar2({ skin: '#f3d2b3', shirt: '#f4eefb', jacket: '#a77fd6', pants: '#7d6aa8', hair: 'curly', hairColor: '#ededed', necklace: true, shoes: '#6b4a3a', sole: '#3b2a1f', belt: false, face: 'smile' });
     const oldMan = makeChar2({ skin: '#f1cfa8', shirt: '#e3a82b', jacket: '#7a5234', pants: '#4f3d2e', flatcap: '#6b5e52', beard: '#f2f2f2', sleeves: 'long', shoes: '#3b2a1f', sole: '#1f1611', face: 'smile' });
     const mayor = makeChar2({ skin: '#e8b48a', shirt: '#22252b', jacket: '#22252b', pants: '#22252b', tie: '#c0392b', sash: true, tophat: true, hair: 'short', hairColor: '#8a8a8a', sleeves: 'long', shoes: '#111', sole: '#111', belt: false, face: 'smile' });

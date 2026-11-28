@@ -79,8 +79,8 @@ Comparaison référence / v2 : `output/style-v2-comparaison.jpg`.
 yeux ovales noirs avec 2 reflets blancs, sourcils fins marron, bouche ouverte rouge foncé + langue rose ;
 choc = yeux à sclère blanche + petite bouche « o » ; content = yeux fermés en arc ; « smug » = paupières mi-closes + goutte de sueur.
 Cheveux brillants en piques (cônes), frange qui descend sur le front ; matières plastique légèrement brillantes.
-- Héros : t-shirt bleu à rond bleu foncé + étoile jaune, salopette grise (bretelles, boutons noirs, poches surpiquées),
-  ceinture marron à boucle dorée, manches courtes (avant-bras peau), baskets blanches semelle rouge, cheveux en piques marron.
+- Héros (tenue originale) : t-shirt rouge à rond bordeaux + éclair jaune, salopette bleu jean (bretelles, boutons noirs, poches surpiquées),
+  ceinture marron foncé à boucle dorée, manches courtes (avant-bras peau), baskets bleu nuit semelle jaune, cheveux en piques marron.
 - Grand-mère : cheveux blancs bouclés + chignon, gilet lilas, collier de perles. Grand-père : casquette plate, grosse barbe blanche,
   veste marron sur chemise moutarde. Maire : haut-de-forme, costume noir, cravate rouge, écharpe dorée.
 - Foule : mêmes proportions, coiffures variées (piques, bouclés, longs, casquettes), salopettes ou t-shirts unis.
