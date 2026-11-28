@@ -170,11 +170,27 @@ C["banana"] = lambda: [
     (slide(300, 700, 0.4), tw(19, 2), 0.3), (bell(1200, 0.5), tw(19, 2), 0.2), (trombone(), tw(19, 7) + 0.3, 0.4),
 ]
 
+C["hypergamy"] = lambda: [
+    (shimmer(1.2), 0.0, 0.3), (scratch(), tw(0, 4), 0.5), (knock(), tw(0, 4) + 0.05, 0.6),
+    (kaching(), tw(1) + 0.2, 0.4), (crickets(1.2), tw(1, 4), 0.8),
+    (shimmer(1.0), tw(2, 5), 0.3), (bell(1200, 0.6), tw(2, 8), 0.35),
+    (trombone(), tw(3) + 0.2, 0.4), (bubbles(2.0), tw(4), 0.35), (splash(), tw(4, 5), 0.3),
+    (bell(880, 0.8), tw(5, 3), 0.35), (plink(), tw(5, 3) + 0.15, 0.4), (slide(300, 900, 0.5), tw(5, 5), 0.3),
+    (shimmer(1.6), tw(7), 0.55), (cheer(1.4), tw(7), 0.3), (plink(), tw(8, 9), 0.5), (shimmer(0.8), tw(8, 9), 0.3),
+    (pop(), tw(9) + 0.3, 0.4), (kaching(), tw(9, 5), 0.3), (trombone(), tw(9, 6) + 0.35, 0.35),
+    (boom(), tw(10, 4) + 0.05, 0.6), (whoosh(0.6), tw(10, 4), 0.5),
+    (knock(), tw(11, 2), 0.9), (knock(), tw(11, 2) + 0.15, 0.9), (kaching(), tw(11, 3), 0.4), (pop(), tw(11, 6), 0.3), (pop(), tw(11, 7), 0.3), (pop(), tw(11, 8), 0.3),
+    (shimmer(1.0), tw(12, 3), 0.3), (jet(2.2), tw(13), 0.8), (boom(), tw(13, 4) + 0.05, 0.8), (scrape(), tw(13, 4) + 0.1, 0.6), (jet(1.6), tw(13, 6), 0.5),
+    (crickets(1.4), tw(14), 0.8), (shimmer(1.6), tw(15, 5), 0.5), (shimmer(1.6), tw(16), 0.6), (bell(1320, 1.4), tw(16) + 0.1, 0.3),
+    (cheer(0.6), tw(17, 3), 0.6), (whoosh(0.5), tw(17, 3), 0.5), (bell(660, 1.2), tw(18), 0.35), (cheer(1.6), tw(18), 0.5), (shimmer(1.2), tw(18, 2), 0.3),
+    (trombone(), tw(19) + 0.3, 0.45),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
