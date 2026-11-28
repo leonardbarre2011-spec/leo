@@ -43,6 +43,7 @@ export function setupV2(E) {
   // ---------------------------------------------------------------- textures
   const emblemTex = (shirt, circle, star, shape = 'star') => canvasTex(256, 256, (g) => {
     g.fillStyle = shirt; g.fillRect(0, 0, 256, 256);
+    if (shape === 'planet') { g.fillStyle = circle; g.beginPath(); g.arc(128, 104, 40, 0, 7); g.fill(); g.strokeStyle = star; g.lineWidth = 9; g.beginPath(); g.ellipse(128, 104, 66, 18, -0.3, 0, 7); g.stroke(); g.fillStyle = circle; g.beginPath(); g.arc(128, 104, 40, Math.PI * 1.05, Math.PI * 1.95); g.fill(); for (const [x, y] of [[60, 50], [196, 60], [190, 150]]) { g.fillStyle = star; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } return; }
     g.fillStyle = circle; g.beginPath(); g.arc(128, 96, 66, 0, 7); g.fill();
     g.fillStyle = star; g.beginPath();
     if (shape === 'bolt') { for (const [x, y] of [[142, 40], [96, 104], [124, 104], [108, 156], [162, 86], [132, 86], [150, 40]]) g.lineTo(x, y); }
@@ -81,6 +82,8 @@ export function setupV2(E) {
     for (const lg of [c.legL, c.legR]) {
       mesh(rb(0.98, 1.75, 0.98, 0.14), pants, 0, -0.9, 0, lg);
       if (o.overalls) { mesh(rb(0.6, 0.55, 0.06, 0.04), gloss(o.pocket || '#737a82'), 0, -0.75, 0.5, lg); for (let k = 0; k < 4; k++) mesh(new THREE.BoxGeometry(0.06, 0.03, 0.02), M('#e8e8e8'), -0.21 + k * 0.14, -0.55, 0.54, lg); }
+      if (o.cargo) { const side = lg === c.legL ? -1 : 1; mesh(rb(0.12, 0.6, 0.55, 0.04), gloss(o.cargo), side * 0.52, -1.0, 0, lg); mesh(rb(0.14, 0.12, 0.58, 0.03), gloss(o.cargo), side * 0.53, -0.68, 0, lg); }
+      if (o.hightops) mesh(rb(1.04, 0.75, 1.06, 0.14), gloss(o.shoes), 0, -1.6, 0, lg);
       mesh(rb(1.04, 0.42, 1.2, 0.14), gloss(o.shoes || '#f4f4f4'), 0, -1.78, 0.07, lg);
       mesh(rb(1.06, 0.13, 1.22, 0.05), gloss(o.sole || '#e63946'), 0, -1.99, 0.07, lg);
     }
@@ -94,10 +97,11 @@ export function setupV2(E) {
     c.armL = new THREE.Group(); c.armL.position.set(-1.5, 3.85, 0); c.body.add(c.armL);
     c.armR = new THREE.Group(); c.armR.position.set(1.5, 3.85, 0); c.body.add(c.armR);
     for (const a of [c.armL, c.armR]) {
-      if (o.sleeves === 'long') { mesh(rb(1.0, 1.65, 1.0, 0.14), gloss(o.jacket || o.shirt), 0, -0.7, 0, a); mesh(rb(0.92, 0.5, 0.92, 0.14), skin, 0, -1.72, 0, a); }
+      if (o.sleeves === 'long') { mesh(rb(1.0, 1.65, 1.0, 0.14), gloss(o.jacket || o.shirt), 0, -0.7, 0, a); if (o.cuffs) mesh(rb(1.04, 0.22, 1.04, 0.06), gloss(o.cuffs), 0, -1.45, 0, a); mesh(rb(0.92, 0.5, 0.92, 0.14), skin, 0, -1.72, 0, a); }
       else { mesh(rb(1.06, 0.78, 1.06, 0.14), gloss(o.jacket || o.shirt), 0, -0.22, 0, a); mesh(rb(0.93, 1.45, 0.93, 0.14), skin, 0, -1.18, 0, a); }
     }
     if (o.jacket) { for (const s of [-1, 1]) mesh(rb(0.62, 2.02, 0.08, 0.04), gloss(o.jacket), s * 0.72, 3, 0.52, c.body); mesh(rb(2.04, 2.02, 0.1, 0.06), gloss(o.jacket), 0, 3, -0.52, c.body); }
+    if (o.hood) { mesh(rb(1.9, 0.75, 0.8, 0.3), gloss(o.jacket), 0, 4.05, -0.42, c.body); for (const s of [-1, 1]) { mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 6), M('#ffffff'), s * 0.36, 3.55, 0.57, c.body); mesh(new THREE.SphereGeometry(0.07, 8, 6), M('#ffffff'), s * 0.36, 3.08, 0.57, c.body); } }
     if (o.tie) mesh(rb(0.3, 1.2, 0.08, 0.04), gloss(o.tie), 0, 3.3, 0.53, c.body);
     if (o.sash) { const s = mesh(rb(0.3, 2.6, 1.08, 0.05), M('#e8c547', { metalness: 0.3 }), 0, 3, 0, c.body); s.rotation.z = 0.75; }
     if (o.necklace) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * i / 8); mesh(new THREE.SphereGeometry(0.075, 8, 6), M('#fbf7ef', { roughness: 0.25 }), Math.cos(a) * 0.5, 3.92 - Math.sin(a) * 0.32, 0.53, c.body); }
@@ -120,7 +124,7 @@ export function setupV2(E) {
 
   // ---------------------------------------------------------------- cast (same roles as v1, reference look)
   function cast() {
-    const hero = makeChar2({ skin: '#f5c79a', shirt: '#e8433a', emblem: ['#7a1420', '#ffd21f', 'bolt'], overalls: '#3f6fb5', pocket: '#335d99', belt: '#3b2a1f', hair: 'spiky', hairColor: '#6e3c1c', shoes: '#1f2a44', sole: '#ffd21f', face: 'smile' });
+    const hero = makeChar2({ skin: '#f5c79a', shirt: '#f6f6f2', emblem: ['#ff8c1a', '#1f2a44', 'planet'], jacket: '#1f9e89', hood: true, sleeves: 'long', cuffs: '#167a6a', pants: '#c8a46a', cargo: '#b28f58', belt: false, hightops: true, hair: 'spiky', hairColor: '#6e3c1c', shoes: '#ff8c1a', sole: '#ffffff', face: 'smile' });
     const grandma = makeChar2({ skin: '#f3d2b3', shirt: '#f4eefb', jacket: '#a77fd6', pants: '#7d6aa8', hair: 'curly', hairColor: '#ededed', necklace: true, shoes: '#6b4a3a', sole: '#3b2a1f', belt: false, face: 'smile' });
     const oldMan = makeChar2({ skin: '#f1cfa8', shirt: '#e3a82b', jacket: '#7a5234', pants: '#4f3d2e', flatcap: '#6b5e52', beard: '#f2f2f2', sleeves: 'long', shoes: '#3b2a1f', sole: '#1f1611', face: 'smile' });
     const mayor = makeChar2({ skin: '#e8b48a', shirt: '#22252b', jacket: '#22252b', pants: '#22252b', tie: '#c0392b', sash: true, tophat: true, hair: 'short', hairColor: '#8a8a8a', sleeves: 'long', shoes: '#111', sole: '#111', belt: false, face: 'smile' });
