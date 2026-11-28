@@ -15,6 +15,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Il pleut des vaches le vendredi (montage rapide) | `output/in-this-town-cows.mp4` | 40 s |
 | Dis « banana » et tu deviens une banane (montage rapide) | `output/in-this-town-banana.mp4` | 38 s |
 | L'hypergamie n'existe pas : seul ton sandwich compte (montage rapide) | `output/in-this-town-hypergamy.mp4` | 42 s |
+| Personne n'a jamais vu le ciel (ville-puits de 100 étages, format story long) | `output/in-this-town-hole.mp4` | 69 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -58,7 +59,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg

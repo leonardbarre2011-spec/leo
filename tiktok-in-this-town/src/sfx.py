@@ -106,6 +106,23 @@ def scratch():
 def swish():
     t = T(0.22); x = smooth(noise(0.22), 3) - smooth(noise(0.22), 18); return x * np.sin(np.pi * t / 0.22) ** 2
 
+def hum(d):
+    t = T(d); x = smooth(noise(d), 60) * 1.6 + 0.35 * np.sin(2 * np.pi * 48 * t) + 0.2 * np.sin(2 * np.pi * 96 * t)
+    x *= 0.8 + 0.2 * np.sin(2 * np.pi * 7 * t)
+    return x * np.minimum(1, t / 0.5)
+def zipper(d=0.9):
+    s = np.zeros(int(d * SR)); n = int(d * 34)
+    for k in range(n):
+        c = click() * (0.5 + 0.5 * k / n); i = int(k / n * d * SR); s[i:i + len(c)] += c[: len(s) - i]
+    return s
+def steps(d=1.6, rate=4.5):
+    s = np.zeros(int(d * SR))
+    for k in range(int(d * rate)):
+        c = knock() * 0.6; i = int(k / rate * SR); s[i:i + len(c)] += c[: len(s) - i]
+    return s
+def breeze(d=3.0):
+    t = T(d); return (smooth(noise(d), 25) - smooth(noise(d), 200)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.4 * t)) * np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.6) * 2.5
+
 
 C = {}
 C["gravity"] = lambda: [
@@ -186,11 +203,25 @@ C["hypergamy"] = lambda: [
     (trombone(), tw(19) + 0.3, 0.45),
 ]
 
+C["hole"] = lambda: [
+    (hum(tw(18, 6) + 0.1), 0.0, 0.32), (hum(tw(18, 6) - tw(17) + 0.1), tw(17), 0.4),
+    (whoosh(1.4), 0.0, 0.35), (whoosh(1.4), tw(1, 5), 0.5), (shimmer(1.0), tw(3, 7), 0.25), (boom(), tw(5, 9), 0.4),
+    (cheer(1.6), tw(6), 0.2), (bell(660, 1.0), tw(6, 6), 0.15), (plink(), tw(7, 7), 0.3), (plink(), tw(8, 5), 0.3),
+    (flap(1.0), tw(9, 5), 0.35), (cheer(1.0), tw(9, 7), 0.3),
+    (slide(1600, 500, 1.6), tw(10, 3) - 0.2, 0.18), (whoosh(1.2), tw(10, 3), 0.35), (pop(), tw(11), 0.3),
+    (shimmer(1.4), tw(13, 6), 0.35), (steps(2.2), tw(14, 3), 0.8), (steps(3.0, 6), tw(15), 0.8), (whoosh(0.4), tw(15, 0), 0.3), (whoosh(0.4), tw(15, 1), 0.3), (whoosh(0.4), tw(15, 2), 0.3),
+    (bell(880, 0.6), tw(18, 3), 0.4), (slide(300, 40, 1.4), tw(18, 6), 0.5), (tick(), tw(19), 0.6), (tick(), tw(19) + 0.5, 0.6), (tick(), tw(19) + 1.0, 0.6), (tick(), tw(19) + 1.5, 0.6),
+    (scrape(), tw(20), 0.5), (whoosh(1.2), tw(20) + 0.4, 0.6), (shimmer(1.6), tw(21), 0.6),
+    (breeze(tw(26) - tw(21)), tw(21), 0.55), (crickets(1.6), tw(23), 0.3), (cheer(1.2), tw(23, 2), 0.25),
+    (bell(520, 1.0), tw(25), 0.25), (zipper(1.0), tw(26), 0.9), (boom(), tw(27, 7), 0.45), (boom(), tw(28, 3), 0.7), (bell(330, 2.0), tw(29), 0.45),
+    (shimmer(1.4), tw(30), 0.3), (plink(), tw(31), 0.4), (trombone(), tw(32) + 0.6, 0.35),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))

@@ -578,7 +578,9 @@ window.renderAt = function (t) {
   clouds.visible = !curPreset.night && !sh.room;
   clouds.position.x = t * 2;
   // room / beach fog off
-  scene.fog.far = sh.room ? 2000 : (sh.beach ? 900 : 520);
+  scene.fog.far = sh.fog ? sh.fog[1] : (sh.room ? 2000 : (sh.beach ? 900 : 520));
+  scene.fog.near = sh.fog ? sh.fog[0] : 150;
+  if (sh.fogColor) scene.fog.color.set(sh.fogColor);
   renderer.render(scene, camera);
   // composite
   ctx.drawImage(renderer.domElement, 0, 0);
