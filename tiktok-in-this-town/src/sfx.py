@@ -395,11 +395,33 @@ C["views"] = lambda: [
     (piano(seg(tw(21), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (9, 12, 16)), 0.8), tw(21), 0.4), (shimmer(1.6), tw(22), 0.45), (cheer(2.0), tw(22) + 1.2, 0.35), (kaching(), tw(22, 10), 0.3), (pop(), tw(23, 8), 0.5),
 ]
 
+C["sleeper"] = lambda: [
+    (beat(92, seg(0, tw(9)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.3), (shimmer(1.2), 0.2, 0.3), (kaching(), tw(1, 6), 0.4), (whoosh(1.2), tw(2), 0.35), (snore(1.2), tw(3, 4), 0.35),
+    (slide(500, 120, 1.2), tw(4, 4), 0.35), (pop(), tw(4, 8), 0.4), (boom(), tw(5) + 0.45, 0.6), (clang(), tw(5, 8), 0.5), (bell(880, 1.0), tw(6, 3), 0.25), (shimmer(1.4), tw(6, 3), 0.3),
+    (boing(0.6), tw(7, 7), 0.3), (whoosh(0.5), tw(8) + 0.2, 0.4), (splash(), tw(8) + 0.95, 0.8), (trombone(), tw(8, 2), 0.3),
+    (hum(seg(tw(9), tw(13))), tw(9), 0.35), (crickets(seg(tw(9), tw(15))), tw(9), 0.25), (taps(8, 0.12), tw(12, 4), 0.45), (bell(1200, 0.3), tw(12, 4), 0.2), (bell(1200, 0.3), tw(12, 4) + 0.4, 0.2),
+    (slide(220, 120, 1.4), tw(15, 2), 0.5), (slide(260, 140, 1.0), tw(16, 1) + 0.1, 0.4), (slide(200, 110, 1.0), tw(16, 5), 0.4), (slide(170, 90, 1.0), tw(16, 7) + 0.1, 0.4),
+    (snore(2.0), tw(17, 2), 0.35), (shimmer(2.0), tw(17), 0.4),
+    (piano(seg(tw(17), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), tw(17), 0.4), (kaching(), tw(18, 4), 0.4), (cheer(1.4), tw(18), 0.25), (slide(240, 130, 1.0), tw(19, 2), 0.35), (pop(), tw(19, 5), 0.5),
+]
+
+C["slide"] = lambda: [
+    (beat(118, seg(0, tw(8)), 'pop', 48, (0, 2, 4, 7, 9)), 0.0, 0.3), (splash(), 0.3, 0.3), (kaching(), tw(1), 0.4), (whoosh(1.0), tw(2, 7), 0.4), (bell(880, 0.4), tw(2, 8), 0.2), (splash(), tw(2, 10), 0.4),
+    (slide(300, 200, 2.0), tw(3), 0.15), (whoosh(0.8), tw(3, 9) - 0.4, 0.4), (trombone(), tw(3, 9), 0.3), (whoosh(1.4), tw(4), 0.4), (shimmer(2.0), tw(4, 8), 0.5), (bell(1200, 1.4), tw(4, 8), 0.3),
+    (boing(0.6), tw(5, 2), 0.3), (slide(200, 900, 1.6), tw(6), 0.35), (boing(0.8), tw(7), 0.3),
+    (boom(), tw(8, 7), 0.5), (siren(1.0), tw(8, 9), 0.1), (cheer(1.8), tw(9), 0.35), (pop(), tw(9) + 0.4, 0.3), (hum(seg(tw(10), tw(11))), tw(10), 0.3),
+    (steps(seg(tw(11), tw(12)), 6), tw(11), 0.45), (breeze(seg(tw(12), tw(13, 2))), tw(12), 0.4),
+    (beat(150, seg(tw(13), tw(15, 2)), 'trap', 45, (0, 3, 5, 7, 10)), tw(13), 0.32), (jet(seg(tw(13, 2), tw(15, 1))), tw(13, 2), 0.35), (whoosh(0.8), tw(14), 0.5), (whoosh(0.8), tw(14, 1), 0.5), (whoosh(0.8), tw(14, 2), 0.5), (flap(1.2), tw(14, 7), 0.4),
+    (boom(), tw(15, 1) + 0.38, 0.9), (splash(), tw(15, 1) + 0.38, 1.0), (crickets(seg(tw(16), tw(17))), tw(16), 0.4),
+    (splash(), tw(17), 0.5), (bell(880, 1.0), tw(17, 4), 0.3), (cheer(2.2), tw(17, 8), 0.5),
+    (piano(seg(tw(18), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (9, 12, 16)), 0.8), tw(18), 0.4), (whoosh(1.2), tw(18), 0.3), (splash(), tw(18) + 1.0, 0.3), (splash(), tw(18) + 1.8, 0.3), (whoosh(1.0), tw(18, 7), 0.4), (pop(), tw(19), 0.5),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))

@@ -26,6 +26,8 @@ et pitchée, une coupe toutes les 1-2 s.
 | Perdus en forêt : l'Ordre de la Pomme de Pin enlève Gary (face caméra) | `output/in-this-town-forest.mp4` | 62 s |
 | Chaque erreur laisse une égratignure ; Max s'excuse devant toute la ville (face caméra) | `output/in-this-town-scratch.mp4` | 66 s |
 | Quota de vues quotidien ; les chiffres du ciel tombent sur Viewtown, Max appuie sur RESET (nouveau décor néon) | `output/in-this-town-views.mp4` | 63 s |
+| Métier insolite #1 : testeur de sommeil pro — Sleep Lab, hamac de Gary, le bâillement qui endort la ville | `output/in-this-town-sleeper.mp4` | 48 s |
+| Métier insolite #2 : testeur de toboggans — Splash Kingdom, le toboggan géant « The Kraken » | `output/in-this-town-slide.mp4` | 51 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
