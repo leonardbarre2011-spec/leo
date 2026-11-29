@@ -279,11 +279,57 @@ C["higher"] = lambda: [
     (boom(), tw(22), 0.4), (scratch(), tw(23), 0.3), (steps(1.6, 7), tw(24), 0.6), (trombone(), tw(24) + 0.4, 0.3),
 ]
 
+def note(m): return 440 * 2 ** ((m - 69) / 12)
+def beat(bpm, dur, style='pop', root=45, scale=(0, 3, 5, 7, 10), lead=True):
+    n = int(dur * SR); x = np.zeros(n); spb = 60 / bpm; r = np.random.default_rng(int(bpm * 7 + root))
+    def put(sig, tt, g=1.0):
+        i = int(tt * SR); j = min(n, i + len(sig))
+        if 0 <= i < n: x[i:j] += sig[: j - i] * g
+    kick = lambda: osc(np.linspace(130, 42, int(0.22 * SR))) * env(T(0.22), 0.002, 0.12)
+    snare = lambda: smooth(noise(0.18), 2) * env(T(0.18), 0.001, 0.05) * 0.7 + np.sin(2 * np.pi * 190 * T(0.18)) * env(T(0.18), 0.001, 0.04) * 0.4
+    hat = lambda: (noise(0.05) - smooth(noise(0.05), 3)) * env(T(0.05), 0.001, 0.012) * 0.5
+    def tone(f, d, kind='saw'):
+        t = T(d); ph = f * t
+        w = (2 * (ph % 1) - 1) if kind == 'saw' else (np.sign(np.sin(2 * np.pi * ph)) if kind == 'sq' else np.sin(2 * np.pi * ph))
+        return w * np.minimum(1, t / 0.01) * np.exp(-t / (d * 0.6))
+    steps = int(dur / (spb / 4)) + 1; prog = [0, 5, 3, 4] if style != 'chill' else [0, 3, 5, 3]
+    mel = [scale[int(r.integers(len(scale)))] + 12 * int(r.integers(0, 2)) for _ in range(16)]
+    for k in range(steps):
+        tt = k * spb / 4; b = k // 4; bar = (k // 16) % 4; deg = prog[bar]
+        if style in ('pop', 'trap', 'max', 'arab'):
+            if k % 4 == 0 and (style != 'trap' or k % 8 in (0, 6)): put(kick(), tt, 1.0)
+            if k % 8 == 4: put(snare(), tt, 0.8)
+            if style == 'trap' or k % 2 == 0: put(hat(), tt, 0.5 if k % 2 else 0.3)
+            if k % 2 == 0: put(tone(note(root + scale[deg % len(scale)]), spb / 2, 'sq') * 0.35, tt, 1.0)
+            if lead and k % 2 == 0: put(tone(note(root + 24 + mel[k % 16]), spb / 2.2, 'saw' if style != 'arab' else 'sq') * 0.22, tt, 1.0)
+        elif style == 'chill':
+            if k % 8 == 0: put(kick() * 0.6, tt)
+            if k % 8 == 4: put(snare() * 0.4, tt)
+            if k % 4 == 2: put(hat() * 0.6, tt)
+            if k % 8 == 0: [put(tone(note(root + 12 + scale[(deg + q) % len(scale)]), spb * 2, 'sine') * 0.22, tt) for q in (0, 2, 4)]
+            if lead and k % 3 == 0: put(tone(note(root + 24 + mel[k % 16]), spb, 'sine') * 0.18, tt)
+    x *= np.minimum(1, T(dur) / 0.05) * np.minimum(1, (dur - T(dur)) / 0.15)
+    return x
+def seg(a, b): return max(0.2, b - a)
+C["trend"] = lambda: [
+    (beat(128, seg(0, tw(1)), 'max', 45), 0.0, 0.42),
+    (beat(120, seg(tw(1), tw(3)), 'pop', 47, (0, 2, 4, 7, 9)), tw(1), 0.42), (bell(880, 0.4), tw(2, 0), 0.5), (bell(988, 0.4), tw(2, 1), 0.5),
+    (beat(88, seg(tw(3), tw(4)), 'chill', 45, (0, 2, 4, 7, 9)), tw(3), 0.5),
+    (beat(100, seg(tw(4), tw(5)), 'arab', 50, (0, 1, 4, 5, 7, 8, 11)), tw(4), 0.42), (kaching(), tw(4, 5) + 0.2, 0.4),
+    (crickets(seg(tw(5), tw(6))), tw(5), 0.5),
+    (beat(130, seg(tw(6), tw(7)), 'trap', 43), tw(6), 0.45), (bell(1320, 0.6), tw(6, 4), 0.4),
+    (beat(140, seg(tw(7), tw(10)), 'pop', 48, (0, 2, 4, 5, 7, 9, 11)), tw(7), 0.3), (siren(1.2), tw(10), 0.3), (bell(523, 0.8), tw(10, 6), 0.35),
+    (slide(600, 80, 1.0), tw(11, 4), 0.5), (crickets(seg(tw(11), tw(14, 9))), tw(11), 0.5),
+    (beat(84, seg(tw(14, 9), tw(15)), 'chill', 48), tw(14, 9), 0.45),
+    (beat(128, seg(tw(15), tw(18)), 'max', 45), tw(15), 0.55), (cheer(2.0), tw(16), 0.5), (shimmer(1.2), tw(17), 0.4),
+    (beat(110, seg(tw(18), D['duration'] + 0.8), 'pop', 52, (0, 2, 3, 7, 8)), tw(18), 0.4),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
