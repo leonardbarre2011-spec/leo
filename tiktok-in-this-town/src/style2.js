@@ -158,5 +158,63 @@ export function setupV2(E) {
     geo.attributes.position.needsUpdate = true;
   }
 
-  return { makeChar2, face2, cast, updDust, dust };
+
+  // ---------------------------------------------------------------- talking faces (expression x mouth shape) for lip-sync
+  const tcache = {};
+  function talkTex(expr, m) {
+    const key = expr + '|' + m; if (tcache[key]) return tcache[key];
+    const t = canvasTex(256, 224, (g) => {
+      g.lineCap = 'round'; g.lineJoin = 'round'; const ink = '#1d1712', brow = '#3a2616';
+      const eye = (x, y, rx = 15, ry = 21) => { g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x - rx * 0.35, y - ry * 0.4, rx * 0.36, ry * 0.3, 0, 0, 7); g.fill(); g.beginPath(); g.arc(x + rx * 0.35, y + ry * 0.35, rx * 0.15, 0, 7); g.fill(); };
+      const wide = (x, y) => { g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, 23, 27, 0, 0, 7); g.fill(); g.stroke(); eye(x, y + 3, 12, 15); };
+      const browL = (dyIn, dyOut, w = 7) => { g.strokeStyle = brow; g.lineWidth = w; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(128 + s * 22, 58 + dyIn); g.quadraticCurveTo(128 + s * 40, 50 + (dyIn + dyOut) / 2, 128 + s * 58, 58 + dyOut); g.stroke(); } };
+      const happy = (x, y) => { g.strokeStyle = ink; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 17, y + 6); g.quadraticCurveTo(x, y - 16, x + 17, y + 6); g.stroke(); };
+      const shut = (x, y) => { g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.moveTo(x - 16, y + 2); g.quadraticCurveTo(x, y + 10, x + 16, y + 2); g.stroke(); };
+      switch (expr) {
+        case 'happy': browL(-4, -4); happy(88, 102); happy(168, 102); break;
+        case 'serious': browL(6, 0, 8); eye(88, 102, 14, 18); eye(168, 102, 14, 18); break;
+        case 'worried': browL(-8, 6); eye(88, 104); eye(168, 104); break;
+        case 'shock': browL(-12, -10); wide(88, 98); wide(168, 98); break;
+        case 'smug': browL(4, 0); for (const x of [88, 168]) { eye(x, 104, 15, 15); g.strokeStyle = ink; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 20, 96); g.lineTo(x + 20, 96); g.stroke(); } break;
+        case 'blink': browL(2, 2); shut(88, 104); shut(168, 104); break;
+        case 'scared': browL(-10, 8); wide(88, 100); wide(168, 100); g.fillStyle = '#7fd3ff'; g.strokeStyle = '#2a7fb0'; g.lineWidth = 3; g.beginPath(); g.moveTo(214, 40); g.quadraticCurveTo(232, 70, 214, 82); g.quadraticCurveTo(196, 70, 214, 40); g.fill(); g.stroke(); break;
+        default: browL(0, 0); eye(88, 100); eye(168, 100);
+      }
+      const cx = 128, y = 152, sad = expr === 'worried' || expr === 'scared';
+      if (m === 0) { g.strokeStyle = '#7a1c24'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx - 22, y); g.quadraticCurveTo(cx, y + (sad ? -8 : expr === 'serious' ? 2 : 12), cx + 22, y); g.stroke(); }
+      else {
+        const W = [0, 14, 22, 30][m], Hh = [0, 9, 17, 27][m];
+        g.fillStyle = '#7a1c24'; g.beginPath(); g.ellipse(cx, y + Hh * 0.5, W, Hh, 0, 0, 7); g.fill();
+        if (m >= 2) { g.fillStyle = '#ffffff'; g.fillRect(cx - W * 0.6, y + Hh * 0.5 - Hh + 2, W * 1.2, Math.max(3, Hh * 0.22)); }
+        g.fillStyle = '#f07a8a'; g.beginPath(); g.ellipse(cx, y + Hh * 1.05, W * 0.55, Hh * 0.38, 0, 0, 7); g.fill();
+      }
+    });
+    tcache[key] = t; return t;
+  }
+  // per-frame "alive" animation for a character talking to camera.
+  // level = mouth envelope 0..1 ; expr = eyes/brows ; gesture = 'idle'|'explain'|'both'|'point'|'shrug'|'count'|'hush'|'wave'|'think'
+  function talker(c, t, level, expr = 'smile', gesture = 'idle', seed = 0) {
+    const m = level < 0.08 ? 0 : level < 0.35 ? 1 : level < 0.65 ? 2 : 3;
+    const blinkPh = (t + seed * 1.7) % 3.1; const e = blinkPh < 0.11 && expr !== 'happy' ? 'blink' : expr;
+    c.faceMat.map = talkTex(e, m); c.faceMat.needsUpdate = true; c.face = 'talk';
+    const br = Math.sin(t * 2.1 + seed); c.torso.scale.set(1 + br * 0.008, 1 + br * 0.015, 1 + br * 0.01); c.body.position.y += br * 0.02;
+    c.head.rotation.x += 0.03 * Math.sin(t * 1.3 + seed) + level * 0.07 * Math.sin(t * 9.5); c.head.rotation.y += 0.07 * Math.sin(t * 0.7 + seed); c.head.rotation.z += 0.04 * Math.sin(t * 0.9 + seed * 2);
+    c.root.rotation.z += 0.015 * Math.sin(t * 0.8 + seed);
+    const s1 = Math.sin(t * 3.1 + seed), s2 = Math.sin(t * 2.3 + seed * 3), L = 0.35 + level * 0.65;
+    const relax = () => { c.armL.rotation.z = -0.08 - 0.03 * s2; c.armR.rotation.z = 0.08 + 0.03 * s1; c.armL.rotation.x = 0.05 * s1; c.armR.rotation.x = 0.05 * s2; };
+    relax();
+    switch (gesture) {
+      case 'explain': c.armR.rotation.x = -1.05 + 0.25 * s1 * L; c.armR.rotation.z = 0.35 + 0.1 * s2; break;
+      case 'both': c.armR.rotation.x = -1.0 + 0.22 * s1 * L; c.armL.rotation.x = -1.0 + 0.22 * s2 * L; c.armR.rotation.z = 0.35; c.armL.rotation.z = -0.35; break;
+      case 'point': c.armR.rotation.x = -1.55 + 0.06 * s1; c.armR.rotation.z = 0.12; c.head.rotation.x -= 0.05; break;
+      case 'shrug': c.armR.rotation.z = 0.7; c.armL.rotation.z = -0.7; c.armR.rotation.x = -0.5; c.armL.rotation.x = -0.5; c.head.rotation.z += 0.15; c.body.position.y += 0.08; break;
+      case 'count': c.armR.rotation.x = -2.0 + 0.1 * s1; c.armR.rotation.z = 0.3; break;
+      case 'hush': c.armR.rotation.x = -2.35; c.armR.rotation.z = 0.75; break;
+      case 'wave': c.armR.rotation.z = 2.6 + Math.sin(t * 14) * 0.35; break;
+      case 'think': c.armR.rotation.x = -2.1; c.armR.rotation.z = 0.9; c.armL.rotation.x = -0.9; c.armL.rotation.z = -0.6; c.head.rotation.z += 0.12; break;
+      case 'flash': c.armR.rotation.x = -1.35 + 0.05 * s1; c.armR.rotation.z = 0.25; break;
+    }
+  }
+
+  return { makeChar2, face2, cast, updDust, dust, talkTex, talker };
 }

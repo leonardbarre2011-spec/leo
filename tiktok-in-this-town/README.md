@@ -22,6 +22,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | L'hypergamie est la loi (en altitude !) (style v2) | `output/in-this-town-higher.mp4` | 53 s |
 | Tout le monde vit dans une trend (6-7, aura farming, Dubai chocolate…) + beats originaux | `output/in-this-town-trend.mp4` | 49 s |
 | Tout le monde vit dans le passé (2016 → Fortnite OG), fin émotion + CTA commentaires | `output/in-this-town-nostalgia.mp4` | 54 s |
+| Mardi depuis 400 ans — Max parle face caméra (lip-sync) + CTA dits par le perso | `output/in-this-town-tuesday.mp4` | 56 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -65,7 +66,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
@@ -96,3 +97,9 @@ suspensions coniques orange, guirlandes d'ampoules multicolores, fanions arc-en-
 fenêtres chaudes, jardinières, bannières, ventilateurs de plafond ; extérieur : herbe dense + fleurs, cerisiers roses, mare.
 **Ambiance** : lumière chaude et douce, grand angle, poussières lumineuses qui flottent dans l'air,
 sous-titres mot par mot : mots-clés jaune-citron (#e8ff3a), autres en blanc plus petit.
+
+### Format « face caméra » (lip-sync)
+`python3 src/mouth.py <ep>` extrait l'enveloppe de la voix (30 valeurs/s) → `build/<ep>/mouth.json`.
+Dans `shots.js` : `V2.talker(perso, t, mouthAt(t), expression, geste)` choisit la bouche (4 formes) selon le volume,
+cligne des yeux, respire, bouge la tête et fait le geste demandé (`explain`, `both`, `point`, `shrug`, `count`, `hush`, `wave`, `think`, `flash`).
+Les CTA sont des phrases dites par le personnage (« follow me… ») avec un bouton « + FOLLOW » qui pop au même moment.

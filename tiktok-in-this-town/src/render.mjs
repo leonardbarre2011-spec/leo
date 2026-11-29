@@ -31,6 +31,7 @@ await page.waitForFunction(() => typeof window.init === 'function');
 const EP = process.env.EP || 'sun';
 const EPB = path.join(BUILD, EP);
 const data = JSON.parse(fs.readFileSync(path.join(EPB, 'words.json'), 'utf8'));
+if (fs.existsSync(path.join(EPB, 'mouth.json'))) data.mouth = JSON.parse(fs.readFileSync(path.join(EPB, 'mouth.json'), 'utf8'));
 const info = await page.evaluate(d => window.init(d), data);
 console.log('init', info.shots, info.duration);
 fs.writeFileSync(path.join(EPB, 'shots.json'), JSON.stringify(info.starts));

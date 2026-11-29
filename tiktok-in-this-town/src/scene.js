@@ -634,7 +634,7 @@ window.init = async function (data) {
   const A = { THREE, scene, town, ROOM, BEACH, S, tw, pose, mix, mix3, ease, easeOut, clamp, rand, hy, hillY, TOP, chair, lever, LEVER_UP, LEVER_DOWN, LV,
     CLOCK_POS, drawClock, oldMan, hero, mayor, gary, grandma, crowd, beachMan, mower, roosters, fence, zz, sweat, updConfetti, letter, lampN,
     lampGlowRoom, alarms, sunbeam, winSky, prop, mesh, rb, M, canvasTex, glow, textSprite, makeChar, makeHouse, makeTree, makeCar, houses, cars,
-    hall, clockFace, camera, SHOTS, PRESETS, allChars, faceTex, renderer, windowMat, lampGlows, V2 };
+    hall, clockFace, camera, SHOTS, PRESETS, allChars, faceTex, renderer, windowMat, lampGlows, V2, mouthAt: (t) => (DATA.mouth ? DATA.mouth[Math.max(0, Math.min(DATA.mouth.length - 1, Math.floor(t * 30)))] : 0) };
   const r = mod.default(A);
   EMPH = new Set(r.emph || []);
   return { shots: SHOTS.length, duration: DATA.duration, starts: SHOTS.map(s => s.start) };

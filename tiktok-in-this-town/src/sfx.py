@@ -349,11 +349,22 @@ C["nostalgia"] = lambda: [
     (piano(seg(tw(14), D['duration'] + 0.8), 60), tw(14), 0.55), (shimmer(1.6), tw(17), 0.35), (cheer(2.0), tw(17) + 0.3, 0.3), (jet(1.6), tw(18), 0.12),
 ]
 
+C["tuesday"] = lambda: [
+    (piano(seg(0, tw(9)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.9), 0.0, 0.32),
+    (bell(660, 1.2), tw(2), 0.3), (knock(), tw(2, 5) + 0.9, 0.9), (pop(), tw(2, 5) + 0.92, 0.4), (smoke_ := whoosh(1.0), tw(3), 0.2), (crickets(0.8), tw(3) + 0.6, 0.2),
+    (splash(), tw(4) + 0.75, 0.3), (trombone(), tw(4, 7), 0.25), (scrape(), tw(7) + 0.1, 0.5), (whoosh(0.6), tw(7, 4), 0.3), (scrape(), tw(8) + 0.2, 0.3),
+    (beat(96, seg(tw(9), tw(10)), 'chill', 50), tw(9), 0.35), (shimmer(1.0), tw(9, 10), 0.4),
+    (piano(seg(tw(10), D['duration'] + 0.8), 52, ((0, 3, 7), (5, 8, 12), (-2, 3, 7), (-4, 0, 3)), 1.0), tw(10), 0.4), (crickets(seg(tw(10), tw(12))), tw(10), 0.4),
+    (scrape(), tw(11) + 0.2, 0.3), (boom(), tw(13), 0.35), (bell(330, 2.0), tw(14, 7), 0.35),
+    (tick(), tw(17), 0.6), (tick(), tw(17) + 0.5, 0.6), (tick(), tw(17) + 1.0, 0.6), (tick(), tw(17) + 1.5, 0.6),
+    (bell(523, 2.5), tw(19, 12) + 0.6, 0.6), (bell(262, 2.5), tw(19, 12) + 0.6, 0.5), (boom(), tw(19, 12) + 0.6, 0.6),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
