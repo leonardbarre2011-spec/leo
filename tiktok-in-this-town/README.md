@@ -19,6 +19,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | La monnaie, c'est l'aura (style v2, effets d'aura) | `output/in-this-town-aura.mp4` | 67 s |
 | Tout le monde doomscrolle sauf moi — HUSS! (repassage extrême, style v2) | `output/in-this-town-huss.mp4` | 61 s |
 | Je suis le knocker-up, le réveil humain (style v2) | `output/in-this-town-knocker.mp4` | 61 s |
+| L'hypergamie est la loi (en altitude !) (style v2) | `output/in-this-town-higher.mp4` | 53 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -62,7 +63,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
