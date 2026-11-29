@@ -360,11 +360,26 @@ C["tuesday"] = lambda: [
     (bell(523, 2.5), tw(19, 12) + 0.6, 0.6), (bell(262, 2.5), tw(19, 12) + 0.6, 0.5), (boom(), tw(19, 12) + 0.6, 0.6),
 ]
 
+def chant(d=2.0):
+    t = T(d); f = 110 * (1 + 0.02 * np.sin(2 * np.pi * 0.5 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * ph) / k * (1.6 if k in (3, 4) else 1) for k in range(1, 9)); return np.tanh(x * 0.6) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.2 * t) ** 2) * np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.4) * 0.5
+C["forest"] = lambda: [
+    (crickets(seg(0, tw(5))), 0.0, 0.12), (beat(92, seg(0, tw(5)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.3), (steps(2.0, 3), tw(1), 0.3), (bell(990, 0.5), tw(2), 0.3),
+    (trombone(), tw(3, 6), 0.3), (slide(800, 200, 0.6), tw(4, 3), 0.3), (whoosh(0.8), tw(4, 5), 0.3),
+    (chant(seg(tw(5), tw(9))), tw(5), 0.55), (piano(seg(tw(5), tw(12)), 50, ((0, 3, 7), (-4, 0, 3), (-2, 2, 5), (-5, -1, 3)), 1.0), tw(5), 0.25),
+    (shimmer(1.0), tw(10), 0.4), (bell(523, 1.6), tw(10), 0.3), (steps(1.8, 7), tw(11), 0.5),
+    (beat(96, seg(tw(12), tw(13)), 'chill', 50), tw(12), 0.3), (shimmer(0.9), tw(12, 8), 0.35),
+    (crickets(seg(tw(13), tw(20))), tw(13), 0.45), (piano(seg(tw(13), tw(17)), 47, ((0, 3, 7), (1, 5, 8), (-2, 3, 7), (-1, 2, 6)), 1.1), tw(13), 0.35), (chant(seg(tw(14), tw(17))), tw(14), 0.4),
+    (boom(), tw(17), 1.0), (cheer(0.6), tw(17), 0.5), (whoosh(1.6), tw(18), 0.6), (steps(1.6, 9), tw(18), 0.5),
+    (piano(seg(tw(19), tw(22)), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), tw(19), 0.35), (shimmer(1.4), tw(20), 0.35),
+    (bell(330, 2.0), tw(22) + 0.3, 0.4), (chant(1.6), tw(23) + 1.0, 0.3),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))

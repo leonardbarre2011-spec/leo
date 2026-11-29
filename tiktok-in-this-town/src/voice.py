@@ -42,7 +42,15 @@ async def main():
     lines = [l.strip() for l in open(os.path.join(EPDIR, "script.txt")) if l.strip()]
     allw, parts, t = [], [], 0.0
     for i, line in enumerate(lines):
-        mp3, words = await tts_line(i, line)
+        for attempt in range(8):            # Edge TTS sometimes returns no audio: retry with backoff
+            try:
+                mp3, words = await tts_line(i, line)
+                if words: break
+            except Exception as e:
+                print("retry line", i, type(e).__name__)
+            await asyncio.sleep(2 + attempt * 2)
+        else:
+            raise RuntimeError(f"TTS failed for line {i}: {line}")
         wav = mp3.replace(".mp3", ".wav")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
         d = dur(wav)
