@@ -232,11 +232,28 @@ C["aura"] = lambda: [
     (cheer(1.4), tw(29), 0.25), (bell(660, 1.0), tw(30), 0.25), (cheer(2.0), tw(31), 0.6), (shimmer(1.6), tw(31) + 0.3, 0.4),
 ]
 
+def hiss(d=0.7):
+    t = T(d); return (smooth(noise(d), 2) - smooth(noise(d), 8)) * np.minimum(1, t / 0.05) * np.exp(-t / (d * 0.6)) * 1.4
+C["huss"] = lambda: [
+    (bubbles(1.6), 0.0, 0.2), (pop(), tw(0, 5), 0.3), (shimmer(0.8), tw(0, 6), 0.3),
+    (boom(), tw(1, 0), 0.5), (hiss(), tw(1, 0), 0.5), (boom(), tw(1, 1), 0.5), (hiss(), tw(1, 1), 0.5), (boom(), tw(1, 2), 0.6), (hiss(), tw(1, 2), 0.5),
+    (hiss(1.0), tw(2, 3), 0.5), (whoosh(0.8), tw(3, 6), 0.4), (crickets(1.2), tw(4, 8), 0.35), (bell(990, 0.6), tw(4, 3), 0.3),
+    (slide(500, 900, 0.3), tw(5, 7), 0.35), (slide(900, 500, 0.3), tw(5, 7) + 0.3, 0.35),
+    (knock(), tw(6) + 0.85, 0.9), (knock(), tw(6, 7) + 0.0, 0.8), (knock(), tw(6, 7) + 0.32, 0.8), (knock(), tw(6, 7) + 0.64, 0.8),
+    (crickets(1.6), tw(7), 0.4), (jet(2.4), tw(8), 0.25), (whoosh(1.0), tw(8, 7), 0.4),
+    (boom(), tw(9), 0.6), (hiss(), tw(9), 0.6), (whoosh(1.2), tw(10), 0.4), (bell(523, 1.4), tw(10, 8), 0.35), (boom(), tw(11), 0.6), (hiss(), tw(11), 0.6),
+    (crickets(1.2), tw(12), 0.5), (slide(900, 120, 0.9), tw(13, 4), 0.5), (boom(), tw(13, 6), 0.4), (siren(1.6), tw(15), 0.25), (cheer(1.4), tw(15), 0.45),
+    (cheer(0.6), tw(16), 0.6), (trombone(), tw(16, 3), 0.35), (shimmer(1.6), tw(17, 8), 0.4), (whoosh(1.0), tw(18, 8), 0.35), (hiss(1.0), tw(18, 10), 0.4),
+    (boom(), tw(19, 0), 0.6), (hiss(), tw(19, 0), 0.5), (boom(), tw(19, 1), 0.6), (cheer(0.6), tw(19, 1), 0.4), (boom(), tw(19, 2), 0.7), (cheer(1.2), tw(19, 2), 0.6),
+    (cheer(1.6), tw(21), 0.5), (hiss(1.4), tw(21), 0.4), (scrape(), tw(22), 0.4), (whoosh(1.6), tw(23), 0.6), (hiss(), tw(24) + 0.3, 0.5),
+    (kaching(), tw(25), 0.25), (plink(), tw(25) + 0.3, 0.3), (plink(), tw(25) + 0.6, 0.3), (crickets(1.2), tw(26), 0.5), (hiss(1.2), tw(27), 0.4),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
