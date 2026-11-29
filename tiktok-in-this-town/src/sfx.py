@@ -325,11 +325,35 @@ C["trend"] = lambda: [
     (beat(110, seg(tw(18), D['duration'] + 0.8), 'pop', 52, (0, 2, 3, 7, 8)), tw(18), 0.4),
 ]
 
+def piano(dur, root=60, prog=((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), spb=0.75):
+    n = int(dur * SR); x = np.zeros(n); k = 0; tt = 0.0
+    while tt < dur:
+        ch = prog[k % len(prog)]
+        for j, iv in enumerate(ch):
+            t = T(1.6); f = 440 * 2 ** ((root + iv - 69) / 12); s_ = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t / 0.9) * np.minimum(1, t / 0.005)
+            i = int((tt + j * 0.12) * SR); jj = min(n, i + len(s_))
+            if i < n: x[i:jj] += s_[: jj - i] * 0.25
+        tt += spb * 2; k += 1
+    return x * np.minimum(1, T(dur) / 0.3) * np.minimum(1, (dur - T(dur)) / 0.5)
+C["nostalgia"] = lambda: [
+    (beat(96, seg(0, tw(2)), 'chill', 48), 0.0, 0.4),
+    (beat(120, seg(tw(2), tw(3)), 'pop', 50, (0, 2, 4, 7, 9)), tw(2), 0.38), (whoosh(0.5), tw(2, 6) + 0.1, 0.4), (knock(), tw(2, 6) + 0.75, 0.9), (cheer(0.8), tw(2, 6) + 0.8, 0.35),
+    (beat(110, seg(tw(3), tw(4)), 'pop', 52, (0, 3, 5, 7, 10)), tw(3), 0.36), (jet(1.4), tw(3, 6), 0.15),
+    (beat(132, seg(tw(4), tw(5)), 'max', 45), tw(4), 0.38), (knock(), tw(4, 10), 0.4), (knock(), tw(4, 10) + 0.2, 0.4), (knock(), tw(4, 10) + 0.4, 0.4),
+    (crickets(seg(tw(5), tw(6))), tw(5), 0.3), (piano(seg(tw(5), tw(6)), 57), tw(5), 0.35), (boom(), tw(5, 15), 0.4),
+    (beat(104, seg(tw(6), tw(7)), 'chill', 53, (0, 2, 4, 7, 9)), tw(6), 0.45), (splash(), tw(6, 8), 0.4),
+    (beat(128, seg(tw(7), tw(8)), 'max', 47), tw(7), 0.45), (whoosh(1.4), tw(7), 0.5), (cheer(1.6), tw(7, 5), 0.5),
+    (crickets(seg(tw(8), tw(10))), tw(8), 0.4),
+    (scratch(), tw(10, 4), 0.6), (boom(), tw(10, 4), 0.4), (beat(150, seg(tw(11), tw(12)), 'trap', 44), tw(11), 0.4), (siren(1.4), tw(11), 0.2),
+    (cheer(1.6), tw(13), 0.45),
+    (piano(seg(tw(14), D['duration'] + 0.8), 60), tw(14), 0.55), (shimmer(1.6), tw(17), 0.35), (cheer(2.0), tw(17) + 0.3, 0.3), (jet(1.6), tw(18), 0.12),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
