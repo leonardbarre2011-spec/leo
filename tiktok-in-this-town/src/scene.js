@@ -574,6 +574,7 @@ window.renderAt = function (t) {
   camera.lookAt(_l);
   if (V2) { if (STYLE.v2 && !sh.noDust) V2.updDust(t, camera); else V2.dust.visible = false; }
   setLight(sh.light, sh.center, sh.span);
+  if (sh.after) sh.after.call(sh, lt, u, t);
   if (sh.sunPunch) { sunGroup.position.copy(camera.position).add(new THREE.Vector3(0, 0.55, -0.83).normalize().multiplyScalar(1100)); sunGroup.scale.setScalar(1 + ease(u) * 1.3); }
   else if (sh.sunPunchSmall) { sunGroup.position.copy(camera.position).add(new THREE.Vector3(0.25, 0.32, -0.9).normalize().multiplyScalar(1100)); sunGroup.scale.setScalar(1.6); }
   else sunGroup.scale.setScalar(1);
@@ -633,7 +634,7 @@ window.init = async function (data) {
   const A = { THREE, scene, town, ROOM, BEACH, S, tw, pose, mix, mix3, ease, easeOut, clamp, rand, hy, hillY, TOP, chair, lever, LEVER_UP, LEVER_DOWN, LV,
     CLOCK_POS, drawClock, oldMan, hero, mayor, gary, grandma, crowd, beachMan, mower, roosters, fence, zz, sweat, updConfetti, letter, lampN,
     lampGlowRoom, alarms, sunbeam, winSky, prop, mesh, rb, M, canvasTex, glow, textSprite, makeChar, makeHouse, makeTree, makeCar, houses, cars,
-    hall, clockFace, camera, SHOTS, PRESETS, allChars, faceTex, renderer };
+    hall, clockFace, camera, SHOTS, PRESETS, allChars, faceTex, renderer, windowMat, lampGlows, V2 };
   const r = mod.default(A);
   EMPH = new Set(r.emph || []);
   return { shots: SHOTS.length, duration: DATA.duration, starts: SHOTS.map(s => s.start) };

@@ -249,11 +249,30 @@ C["huss"] = lambda: [
     (kaching(), tw(25), 0.25), (plink(), tw(25) + 0.3, 0.3), (plink(), tw(25) + 0.6, 0.3), (crickets(1.2), tw(26), 0.5), (hiss(1.2), tw(27), 0.4),
 ]
 
+def taps(n=3, gap=0.18):
+    s = np.zeros(int((n * gap + 0.3) * SR))
+    for k in range(n):
+        c = knock() * 0.8; cl = click(); c[:min(len(c), len(cl))] += cl[:min(len(c), len(cl))] * 0.3; i = int(k * gap * SR); s[i:i + len(c)] += c[: len(s) - i]
+    return s
+C["knocker"] = lambda: [
+    (crickets(3.0), 0.0, 0.35), (taps(3), tw(0, 5), 0.8), (trombone(), tw(1, 5), 0.25), (cheer(1.0), tw(1, 5), 0.35),
+    (crickets(2.0), tw(2), 0.3), (taps(2), tw(2, 9), 0.6), (bell(660, 1.2), tw(4), 0.25), (steps(1.6, 3), tw(4, 4), 0.5),
+    (taps(1), tw(5, 0), 0.9), (taps(1), tw(5, 1), 0.9), (taps(1), tw(5, 2), 0.9), (taps(1), tw(6), 0.9), (kaching(), tw(6, 7), 0.3),
+    (tick(), tw(7, 9), 0.6), (taps(1), tw(7, 9) + 0.35, 0.9), (taps(8, 0.08), tw(8), 0.7), (bell(990, 0.5), tw(8, 3), 0.3),
+    (pop(), tw(10) + 0.1, 0.6), (pop(), tw(10) + 0.25, 0.6), (pop(), tw(10) + 0.4, 0.6), (kaching(), tw(11, 9), 0.3), (bell(1320, 0.4), tw(12), 0.4), (bell(1320, 0.4), tw(12) + 0.15, 0.4),
+    (crickets(1.2), tw(13), 0.4), (plink(), tw(14), 0.5), (trombone(), tw(14, 3), 0.3),
+    (whoosh(1.6), tw(15, 8), 0.4), (boom(), tw(15, 9), 0.7), (slide(900, 80, 0.8), tw(16), 0.5), (snore(1.6), tw(17), 0.6),
+    (bell(523, 1.4), tw(18), 0.35), (slide(300, 900, 0.8), tw(19), 0.35),
+    (taps(1), tw(20, 0), 0.9), (taps(1), tw(20, 1), 0.9), (taps(1), tw(20, 2), 0.9), (taps(1), tw(20, 3), 0.9), (taps(1), tw(20, 4), 0.9), (whoosh(1.0), tw(20, 5), 0.5),
+    (pop(), tw(21) + 0.1, 0.6), (pop(), tw(21) + 0.22, 0.6), (pop(), tw(21) + 0.34, 0.6), (pop(), tw(21, 3) + 0.25, 0.6),
+    (cheer(2.0), tw(22), 0.55), (shimmer(1.4), tw(23), 0.4), (snore(1.4), tw(25), 0.5), (taps(2), tw(26), 0.9),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
