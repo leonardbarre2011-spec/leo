@@ -35,6 +35,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Storytime #5 : le détecteur de mensonges | `output/in-this-town-detector.mp4` | 44 s |
 | Storytime #6 : Louis, le serpent du bar | `output/in-this-town-bar.mp4` | 51 s |
 | Storytime #7 : la dame du buffet | `output/in-this-town-buffet.mp4` | 50 s |
+| La ville est contrôlée par une télécommande géante (Gerald s'endort dessus) | `output/in-this-town-remote.mp4` | 53 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -78,7 +79,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
