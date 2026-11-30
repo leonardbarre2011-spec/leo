@@ -7,7 +7,7 @@ export default function (A) {
   const { THREE, S, tw, pose, mix, mix3, ease, easeOut, clamp, rand, hero, crowd, mesh, rb, M, scene, prop, glow, canvasTex, PRESETS, V2, mouthAt } = A;
   const L = lib(A); const K = kit(A, L);
   const { cam, wpos, faceCam, headCam, orbit, pop, all } = K;
-  PRESETS.interro = { top: '#101018', bot: '#202030', sun: '#ffe8c0', sunI: 1.2, hs: '#8a8aa0', hg: '#1a1a20', hI: 0.9, fog: '#0a0a10', elev: 1.2, az: 0.2, night: true, exp: 1.35 };
+  PRESETS.interro = { top: '#101018', bot: '#202030', sun: '#ffe8c0', sunI: 1.9, hs: '#9a9ab8', hg: '#2a2a30', hI: 1.35, fog: '#0a0a10', elev: 1.2, az: 0.2, night: true, exp: 1.5 };
   const IR = [600, 0, -600];
   L.interior(IR[0], IR[2], 26, 22, 10, { doors: false, windows: false, lamps: [[0, 0]] });
   const theo = V2.makeChar2({ skin: '#ffdbac', shirt: '#2a9d8f', sleeves: 'long', pants: '#264653', hair: 'curly', hairColor: '#c0702a', glasses: true, shoes: '#ffffff', sole: '#2a9d8f', face: 'grin' }); prop(theo.root);
@@ -38,46 +38,46 @@ export default function (A) {
   // L0
   K.talk(0, tw(0, 5), { expr: 'happy', gest: 'explain' });
   S(tw(0, 5), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 0); }, cam: cam([IR[0] - 9, 7, IR[2] + 2], [IR[0] - 8, 6.5, IR[2] + 1.5], [IR[0], 3.4, IR[2]], 56), overlay: pop('LIE DETECTOR', 0.5, 0.2, -0.06, 0.8, '#33ff66') }));
-  S(tw(0, 11), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 0); theo.armR.rotation.z = 2.6 + Math.sin(t * 12) * 0.3; }, cam: headCam(theo, 4.4, 0.5, 0, 44), overlay: pop('THEO', 0.5, 0.2, 0.06, 0.9, '#2a9d8f') }));
+  S(tw(0, 11), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 0); theo.armR.rotation.z = 2.6 + Math.sin(t * 12) * 0.3; }, cam: headCam(theo, 6.0, 0.5, 0.5, 44), overlay: pop('THEO', 0.5, 0.2, 0.06, 0.9, '#2a9d8f') }));
   // L1 wrote questions in secret
   const writing = (c, t, x, z, rot, i) => { pose(c, { pos: [IR[0] + x, 0.1, IR[2] + z], rot, face: 'smug' }); V2.talker(c, t, 0, 'smug', 'idle', i); c.armR.rotation.x = -1.2 + Math.sin(t * 14) * 0.08; c.head.rotation.x = 0.35; papers[i].visible = true; papers[i].position.copy(wpos(c.armR, [0, -2.0, 0.5])); papers[i].rotation.set(-1.2, rot, 0); };
-  S(tw(1), room({ light: 'warmK', set(lt, u, t) { writing(hero, t, -6, 0, 0.8, 0); }, cam: headCam(hero, 4.2, 0.8, 0.6, 46), overlay: pop('Q1, Q2, Q3...', 0.5, 0.2, -0.06, 0.7, '#ffffff') }));
-  S(tw(1, 6), room({ light: 'warmK', set(lt, u, t) { writing(theo, t, 6, 0, -0.8, 1); theo.head.rotation.y = Math.sin(t * 4) * 0.4; }, cam: headCam(theo, 4.2, -0.8, 0.6, 46), overlay: pop('SECRET', 0.5, 0.2, 0.06, 0.8, '#ff4d8d') }));
+  S(tw(1), room({ light: 'warmK', set(lt, u, t) { writing(hero, t, -6, 0, 0.8, 0); }, cam: headCam(hero, 5.8, 0.8, 1.1, 46), overlay: pop('Q1, Q2, Q3...', 0.5, 0.2, -0.06, 0.7, '#ffffff') }));
+  S(tw(1, 6), room({ light: 'warmK', set(lt, u, t) { writing(theo, t, 6, 0, -0.8, 1); theo.head.rotation.y = Math.sin(t * 4) * 0.4; }, cam: headCam(theo, 5.8, -0.8, 1.1, 46), overlay: pop('SECRET', 0.5, 0.2, 0.06, 0.8, '#ff4d8d') }));
   // L2 everyone said: question three is brutal
   S(tw(2), room({ light: 'warmK', set(lt, u, t) { readers.forEach((c, i) => { pose(c, { pos: [IR[0] - 2 + i * 2, 0.1, IR[2] + 4], rot: Math.PI, face: 'shock' }); V2.talker(c, t, 0, 'shock', 'idle', i); c.head.rotation.x = 0.3; }); papers[1].visible = true; papers[1].position.set(IR[0], 4.6, IR[2] + 3); papers[1].rotation.set(0.3, Math.PI, 0); }, cam: cam([IR[0], 5, IR[2] - 4], [IR[0], 5, IR[2] - 3], [IR[0], 4.6, IR[2] + 4], 52), overlay: pop('OH NO', 0.5, 0.2, -0.06, 0.8, '#ffffff') }));
-  S(tw(2, 10), room({ light: 'warmK', set(lt, u, t) { readers.forEach((c, i) => { pose(c, { pos: [IR[0] - 2 + i * 2, 0.1, IR[2] + 4], rot: Math.PI, face: 'shock' }); V2.talker(c, t, i === 1 ? mouthAt(t) : 0, 'scared', 'idle', i); }); }, cam: headCam(readers[1], 3.8, 0.3, 0, 42), overlay: K.card(['"Question three', 'is BRUTAL."'], '#ffffff', '#e63946', 0.24, 560) }));
+  S(tw(2, 10), room({ light: 'warmK', set(lt, u, t) { readers.forEach((c, i) => { pose(c, { pos: [IR[0] - 2 + i * 2, 0.1, IR[2] + 4], rot: Math.PI, face: 'shock' }); V2.talker(c, t, i === 1 ? mouthAt(t) : 0, 'scared', 'idle', i); }); }, cam: headCam(readers[1], 5.4, 0.3, 0.5, 42), overlay: K.card(['"Question three', 'is BRUTAL."'], '#ffffff', '#e63946', 0.24, 560) }));
   // L3 filming day, hooked up
   S(tw(3), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 0); }, cam: u => ({ p: [IR[0] + Math.cos(0.5 + u) * 12, mix(12, 8, u), IR[2] + Math.sin(0.5 + u) * 12], l: [IR[0], 3, IR[2]], fov: 56 }), overlay: pop('FILMING DAY', 0.5, 0.2, -0.06, 0.75, '#ffffff') }));
   S(tw(3, 7), room({ set(lt, u, t) { scene0(t, 'worried', 0, 'happy', 0); }, cam: () => { const p = wpos(hero.armL, [0, -2.1, 0]); return { p: [p.x - 1.4, p.y + 1.6, p.z + 1.6], l: [p.x, p.y, p.z], fov: 46 }; }, overlay: pop('SWEAT', 0.5, 0.2, -0.06, 0.8, '#4cc9f0') }));
   S(tw(3, 8), room({ set(lt, u, t) { scene0(t, 'worried', 0, 'happy', 0); }, cam: () => ({ p: [IR[0] + 2.4, 5.4, IR[2] + 1.4], l: [IR[0] + 2.4, 3.6, IR[2] - 0.3], fov: 46 }), overlay: K.all(pop('PULSE', 0.5, 0.2, 0.06, 0.8, '#ff3b5c'), graph(0)) }));
   S(tw(3, 9), room({ set(lt, u, t) { scene0(t, 'worried', 0, 'happy', 0); }, cam: () => { const p = wpos(hero.torso, [0, 0.3, 0]); return { p: [p.x + 1.6, p.y + 0.8, p.z + 3.2], l: [p.x, p.y, p.z], fov: 46 }; }, overlay: pop('BREATHING', 0.5, 0.2, -0.06, 0.8, '#ffffff') }));
   // L4 Q1 fine, Q2 fine
-  S(tw(4), room({ set(lt, u, t) { scene0(t, 'smile', 0, 'happy', K.chat(t, 2)); }, cam: headCam(theo, 4.2, 0.4, 0, 44), overlay: K.all(pop('Q1', 0.5, 0.2, -0.06, 0.9, '#ffffff'), graph(0)) }));
-  S(tw(4, 2), room({ set(lt, u, t) { scene0(t, 'smile', mouthAt(t), 'happy', 0); }, cam: headCam(hero, 4.2, -0.4, 0, 44), overlay: K.all(stamp('TRUTH', '#33ff66', 0.05)) }));
-  S(tw(4, 3), room({ set(lt, u, t) { scene0(t, 'smile', 0, 'happy', K.chat(t, 2)); }, cam: headCam(theo, 3.8, -0.5, 0, 42), overlay: K.all(pop('Q2', 0.5, 0.2, 0.06, 0.9, '#ffffff'), graph(0)) }));
-  S(tw(4, 5), room({ set(lt, u, t) { scene0(t, 'smug', mouthAt(t), 'happy', 0); }, cam: headCam(hero, 3.8, 0.5, 0, 42), overlay: stamp('TRUTH', '#33ff66', 0.05) }));
+  S(tw(4), room({ set(lt, u, t) { scene0(t, 'smile', 0, 'happy', K.chat(t, 2)); }, cam: headCam(theo, 5.8, 0.4, 0.5, 44), overlay: K.all(pop('Q1', 0.5, 0.2, -0.06, 0.9, '#ffffff'), graph(0)) }));
+  S(tw(4, 2), room({ set(lt, u, t) { scene0(t, 'smile', mouthAt(t), 'happy', 0); }, cam: headCam(hero, 5.8, -0.4, 0.5, 44), overlay: K.all(stamp('TRUTH', '#33ff66', 0.05)) }));
+  S(tw(4, 3), room({ set(lt, u, t) { scene0(t, 'smile', 0, 'happy', K.chat(t, 2)); }, cam: headCam(theo, 5.4, -0.5, 0.5, 42), overlay: K.all(pop('Q2', 0.5, 0.2, 0.06, 0.9, '#ffffff'), graph(0)) }));
+  S(tw(4, 5), room({ set(lt, u, t) { scene0(t, 'smug', mouthAt(t), 'happy', 0); }, cam: headCam(hero, 5.4, 0.5, 0.5, 42), overlay: stamp('TRUTH', '#33ff66', 0.05) }));
   // L5 question three, heart going crazy
-  S(tw(5), room({ set(lt, u, t) { scene0(t, 'worried', 0, 'smug', K.chat(t, 2)); theo.armR.rotation.x = -2.0; }, cam: headCam(theo, 3.4, 0.3, 0.2, 40), overlay: K.all(K.vignette('rgba(0,0,0,0.6)'), pop('Q3', 0.5, 0.2, -0.06, 1.2, '#ff3b5c')) }));
+  S(tw(5), room({ set(lt, u, t) { scene0(t, 'worried', 0, 'smug', K.chat(t, 2)); theo.armR.rotation.x = -2.0; }, cam: headCam(theo, 5.0, 0.3, 0.7, 40), overlay: K.all(K.vignette('rgba(0,0,0,0.6)'), pop('Q3', 0.5, 0.2, -0.06, 1.2, '#ff3b5c')) }));
   S(tw(5, 2), room({ set(lt, u, t) { scene0(t, 'scared', 0, 'smug', 0); hero.root.position.x += Math.sin(t * 50) * 0.04; }, cam: faceCam(hero, 3.2, 0, 40, 0.4), overlay: K.all(heart(170), K.redPulse) }));
   S(tw(5, 6), room({ set(lt, u, t) { scene0(t, 'scared', 0, 'smug', 0, true); }, cam: () => ({ p: [IR[0] + 2.4, 5.0, IR[2] + 1.2], l: [IR[0] + 2.4, 3.6, IR[2] - 0.3], fov: 42 }), overlay: graph(1.2) }));
   // L6 the question (kid-friendly)
-  S(tw(6), room({ set(lt, u, t) { scene0(t, 'scared', 0, 'smug', mouthAt(t)); }, cam: headCam(theo, 3.0, 0.2, 0.1, 38), overlay: K.card(['"Have you ever eaten', 'your own BOOGERS?"'], '#ffffff', '#1b1b1b', 0.24, 760) }));
+  S(tw(6), room({ set(lt, u, t) { scene0(t, 'scared', 0, 'smug', mouthAt(t)); }, cam: headCam(theo, 4.6, 0.2, 0.6, 38), overlay: K.card(['"Have you ever eaten', 'your own BOOGERS?"'], '#ffffff', '#1b1b1b', 0.24, 760) }));
   // L7 NO!
   S(tw(7), room({ set(lt, u, t) { scene0(t, 'shock', mouthAt(t), 'smug', 0); }, cam: faceCam(hero, 3.0, 0, 38, 0.2), shake: 0.12, overlay: pop('NO!', 0.5, 0.22, -0.06, 1.3, '#ffffff') }));
   // L8 machine beeped: LIE
   S(tw(8), room({ set(lt, u, t) { scene0(t, 'shock', 0, 'smug', 0, true); }, cam: () => ({ p: [IR[0] + 2.0, 4.6, IR[2] + 1.0], l: [IR[0] + 2.4, 3.6, IR[2] - 0.3], fov: 40 }), overlay: graph(1.6, 0) }));
   S(tw(8, 3), room({ set(lt, u, t) { scene0(t, 'shock', 0, 'smug', 0, true); }, cam: faceCam(hero, 4.6, 0.6, 48, 0.4), overlay: K.all(K.redPulse, stamp('LIE', '#ff2a2a', 0)) }));
   // L9 Theo exploded laughing; I did not
-  S(tw(9), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 1.0); theo.body.rotation.x = -0.35 + Math.sin(t * 16) * 0.12; theo.armL.rotation.x = -1.8; theo.armR.rotation.z = 0.3; theo.root.position.y += Math.abs(Math.sin(t * 16)) * 0.2; }, cam: headCam(theo, 4.0, 0.4, 0.2, 44), overlay: pop('HAHAHA', 0.5, 0.2, -0.1, 0.9, '#ffd166') }));
+  S(tw(9), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 1.0); theo.body.rotation.x = -0.35 + Math.sin(t * 16) * 0.12; theo.armL.rotation.x = -1.8; theo.armR.rotation.z = 0.3; theo.root.position.y += Math.abs(Math.sin(t * 16)) * 0.2; }, cam: headCam(theo, 5.6, 0.4, 0.7, 44), overlay: pop('HAHAHA', 0.5, 0.2, -0.1, 0.9, '#ffd166') }));
   S(tw(9, 3), room({ set(lt, u, t) { scene0(t, 'serious', 0, 'happy', 1.0); }, cam: faceCam(hero, 3.0, -0.3, 38, 0.2) }));
   // L10 I swear, never
   S(tw(10), room({ set(lt, u, t) { scene0(t, 'scared', mouthAt(t), 'happy', 0.6, true); hero.armL.rotation.x = -1.4; hero.armR.rotation.x = -1.4; }, cam: faceCam(hero, 4.0, 0.3, 46, 0.4) }));
   S(tw(10, 3), room({ set(lt, u, t) { scene0(t, 'scared', mouthAt(t), 'happy', 0.6, true); hero.armR.rotation.x = -2.6; hero.armR.rotation.z = 0.4; }, cam: faceCam(hero, 3.2, -0.4, 40, 0.3), overlay: pop('NEVER!', 0.5, 0.22, 0.06, 1.0, '#ffffff') }));
   // L11 LIE LIE LIE
-  [0, 1, 2].forEach(i => S(tw(11, i), room({ set(lt, u, t) { scene0(t, 'shock', 0, 'happy', 0.8, true); }, cam: [faceCam(hero, 3.0, 0, 38, 0.3), () => ({ p: [IR[0] + 2.0, 4.6, IR[2] + 1.0], l: [IR[0] + 2.4, 3.6, IR[2] - 0.3], fov: 40 }), headCam(theo, 3.4, 0.3, 0, 40)][i], shake: 0.15, overlay: K.all(K.redPulse, stamp('LIE', '#ff2a2a', 0)) })));
+  [0, 1, 2].forEach(i => S(tw(11, i), room({ set(lt, u, t) { scene0(t, 'shock', 0, 'happy', 0.8, true); }, cam: [faceCam(hero, 3.0, 0, 38, 0.3), () => ({ p: [IR[0] + 2.0, 4.6, IR[2] + 1.0], l: [IR[0] + 2.4, 3.6, IR[2] - 0.3], fov: 40 }), headCam(theo, 5.0, 0.3, 0.5, 40)][i], shake: 0.15, overlay: K.all(K.redPulse, stamp('LIE', '#ff2a2a', 0)) })));
   // L12 silence, crew stares
   S(tw(12), room({ set(lt, u, t) { scene0(t, 'worried', 0, 'smile', 0); }, cam: u => ({ p: [IR[0], mix(9, 12, u), IR[2] - 12], l: [IR[0], 3, IR[2] + 2], fov: 60 }), overlay: K.vignette('rgba(0,0,0,0.7)') }));
-  [3, 5, 8].forEach((w, i) => S(tw(12, w), room({ set(lt, u, t) { scene0(t, 'scared', 0, 'smile', 0); crew.forEach((c, j) => { c.root.rotation.y = Math.atan2(IR[0] - c.root.position.x, IR[2] - 3.6 - c.root.position.z); }); }, cam: headCam(crew[[1, 3, 4][i]], 3.4, 0.3 * (i - 1), 0, 40), overlay: K.vignette('rgba(0,0,0,0.65)') })));
+  [3, 5, 8].forEach((w, i) => S(tw(12, w), room({ set(lt, u, t) { scene0(t, 'scared', 0, 'smile', 0); crew.forEach((c, j) => { c.root.rotation.y = Math.atan2(IR[0] - c.root.position.x, IR[2] - 3.6 - c.root.position.z); }); }, cam: headCam(crew[[1, 3, 4][i]], 5.4, 0.3 * (i - 1), 0.6, 44), overlay: K.vignette('rgba(0,0,0,0.65)') })));
   // L13 didn't catch a lie; caught my stress
   K.talk(tw(13), tw(14), { expr: 'serious', gest: (t) => t < tw(13, 6) ? 'explain' : 'point', every: 1.1, overlay: graph(0.8) });
   // L14 cut the question, and one of mine
@@ -87,7 +87,7 @@ export default function (A) {
   K.studioShot(tw(14, 8), { expr: 'happy', gest: 'explain', cam: faceCam(hero, 5.4, 0.8, 52, 0.6), overlay: filmCut("MAX'S Q") });
   // L15 the crew thinks I eat boogers
   S(tw(15), room({ light: 'warmK', set(lt, u, t) { crew.forEach((c, i) => { pose(c, { pos: [IR[0] - 4 + i * 2, 0.1, IR[2] + 6 + (i % 2)], rot: Math.PI + (i % 2 ? 0.4 : -0.4), face: 'grin' }); V2.talker(c, t, K.chat(t, i) * 0.6, 'smug', i % 2 ? 'hush' : 'point', i); }); }, cam: cam([IR[0], 5, IR[2] - 2], [IR[0], 5, IR[2] - 1], [IR[0], 4.4, IR[2] + 6], 54), overlay: pop('*whisper*', 0.5, 0.2, -0.06, 0.7, '#ffffff') }));
-  S(tw(15, 5), room({ light: 'warmK', set(lt, u, t) { pose(hero, { pos: [IR[0], 0.1, IR[2] - 2], rot: Math.PI, face: 'sad' }); V2.talker(hero, t, 0, 'worried', 'shrug', 3); }, cam: headCam(hero, 4.0, 0.4, 0, 44), overlay: pop('BOOGER GUY', 0.5, 0.2, 0.06, 0.8, '#7dd87d') }));
+  S(tw(15, 5), room({ light: 'warmK', set(lt, u, t) { pose(hero, { pos: [IR[0], 0.1, IR[2] + 2], rot: Math.PI, face: 'sad' }); V2.talker(hero, t, 0, 'worried', 'shrug', 3); }, cam: headCam(hero, 5.6, 0.4, 0.5, 44), overlay: pop('BOOGER GUY', 0.5, 0.2, 0.06, 0.8, '#7dd87d') }));
   // L16 CTA, L17 the final LIE
   K.studioShot(tw(16), { expr: 'happy', gest: 'point', cam: faceCam(hero, 4.4, 0.2, 48, 0.6), overlay: K.follow(0.05) });
   K.studioShot(tw(16, 2), { expr: 'smug', gest: 'flash', cam: faceCam(hero, 3.6, -0.3, 44, 0.4) });
