@@ -417,11 +417,67 @@ C["slide"] = lambda: [
     (piano(seg(tw(18), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (9, 12, 16)), 0.8), tw(18), 0.4), (whoosh(1.2), tw(18), 0.3), (splash(), tw(18) + 1.0, 0.3), (splash(), tw(18) + 1.8, 0.3), (whoosh(1.0), tw(18, 7), 0.4), (pop(), tw(19), 0.5),
 ]
 
+C["school"] = lambda: [
+    (beat(100, seg(0, tw(7)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (bell(660, 1.0), tw(0, 8), 0.3), (steps(0.8, 8), tw(1), 0.4), (jet(1.2), tw(1, 2), 0.3), (taps(6, 0.08), tw(1, 4), 0.35), (pop(), tw(1, 6), 0.3),
+    (steps(1.2, 4.5), tw(2, 5), 0.3), (cheer(1.0), tw(3, 5), 0.3), (whoosh(0.5), tw(4, 4), 0.4), (splash(), tw(4, 4) + 0.5, 0.6), (trombone(), tw(5, 1), 0.25), (taps(8, 0.1), tw(6, 3), 0.35),
+    (hum(seg(tw(7), tw(11))), tw(7), 0.4), (boom(), tw(7) + 0.5, 0.5), (boom(), tw(7, 6) + 0.3, 0.4), (steps(1.6, 3), tw(8), 0.3), (siren(1.0), tw(9, 2), 0.1), (boom(), tw(10), 0.6),
+    (taps(10, 0.1), tw(11, 5), 0.5), (bell(1200, 0.3), tw(11, 5), 0.25), (bell(1200, 0.3), tw(11, 5) + 0.45, 0.25), (whoosh(0.4), tw(12), 0.4), (hum(seg(tw(15), tw(16))), tw(15), 0.35), (taps(6, 0.12), tw(16), 0.35),
+    (piano(seg(tw(17), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(17), 0.4), (pop(), tw(18), 0.5),
+]
+
+C["thumbs"] = lambda: [
+    (beat(96, seg(0, tw(5)), 'chill', 50, (0, 3, 5, 7, 10)), 0.0, 0.28), (boom(), tw(0, 6), 0.4), (beat(124, seg(tw(2), tw(4)), 'pop', 45, (0, 3, 5, 7, 10)), tw(2), 0.18), (cheer(1.2), tw(3, 8), 0.3), (cheer(1.2), tw(4, 9), 0.25),
+    (taps(4, 0.12), tw(5), 0.35), (bell(300, 0.3), tw(5, 6) + 0.1, 0.25), (trombone(), tw(6), 0.3), (hum(seg(tw(6), tw(8))), tw(6), 0.3),
+    (taps(12, 0.06), tw(7, 10), 0.45), (shimmer(1.6), tw(8, 3), 0.4), (cheer(1.6), tw(8, 7), 0.35), (kaching(), tw(8, 7), 0.3), (beat(110, seg(tw(9), tw(17)), 'chill', 48, (0, 2, 4, 7, 9)), tw(9), 0.22),
+    (boom(), tw(9, 5), 0.45), (pop(), tw(10), 0.3), (hiss(0.7), tw(12), 0.35), (whoosh(0.6), tw(14), 0.4), (taps(8, 0.25), tw(15), 0.3), (shimmer(1.4), tw(16, 6), 0.4),
+    (piano(seg(tw(16), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(16), 0.35), (pop(), tw(17), 0.5),
+] + [(bell(300, 0.3), tw(5, 6) + 0.1 + i * 0.14, 0.25) for i in range(1, 7)]
+
+C["card"] = lambda: [
+    (beat(100, seg(0, tw(9)), 'chill', 52, (0, 2, 4, 7, 9)), 0.0, 0.28), (shimmer(1.2), tw(0, 3), 0.3), (shimmer(2.0), tw(1, 6), 0.5), (bell(1200, 1.0), tw(1, 9), 0.3), (kaching(), tw(2, 5), 0.5),
+    (trombone(), tw(3, 10), 0.25), (whoosh(0.6), tw(4), 0.3), (steps(1.2, 4), tw(4, 8), 0.3), (whoosh(1.0), tw(5), 0.35), (clang(), tw(5, 8), 0.3), (zipper(0.6), tw(6), 0.3),
+    (shimmer(2.4), tw(7), 0.6), (bell(1400, 1.2), tw(7, 3), 0.35), (bell(1600, 1.2), tw(7, 6), 0.35), (cheer(1.4), tw(8), 0.4), (kaching(), tw(8, 2), 0.5),
+    (hum(seg(tw(9), tw(11))), tw(9), 0.4), (scratch(), tw(10), 0.6), (scratch(), tw(10, 2), 0.5), (trombone(), tw(11, 1), 0.5),
+    (piano(seg(tw(12), tw(14)), 50, ((0, 3, 7), (5, 8, 12), (3, 7, 10), (7, 11, 14)), 0.8), tw(12), 0.35), (shimmer(1.0), tw(13, 2), 0.4),
+    (scratch(), tw(14), 0.6), (bigpop(), tw(14, 2), 0.5), (beat(118, seg(tw(14, 2), D['duration'] + 0.8), 'pop', 48, (0, 3, 5, 7, 10)), tw(14, 2), 0.25), (pop(), tw(14, 11), 0.5),
+]
+
+C["prayer"] = lambda: [
+    (beat(98, seg(0, tw(1)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (siren(seg(tw(1), tw(3))), tw(1), 0.18), (boom(), tw(1, 1), 0.3), (boom(), tw(1, 4), 0.35), (boom(), tw(1, 7), 0.4),
+    (boom(), tw(2), 0.7), (hiss(1.2), tw(2), 0.4), (boing(0.6), tw(3, 5), 0.3), (boing(0.5), tw(3, 6), 0.3), (breeze(seg(tw(4), tw(5))), tw(4), 0.3), (steps(1.6, 4), tw(5), 0.3), (bell(1200, 0.4), tw(5, 9) + 0.5, 0.3),
+    (piano(seg(tw(6), tw(11)), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), tw(6), 0.25), (taps(10, 0.15), tw(8, 7), 0.25),
+    (chant(seg(tw(11), tw(13))), tw(11), 0.35), (shimmer(2.0), tw(11), 0.4), (steps(1.0, 4), tw(12, 6), 0.3), (hum(seg(tw(12, 12), tw(13))), tw(12, 12), 0.3),
+    (steps(1.4, 3.5), tw(13, 6), 0.3), (boom(), tw(14), 0.4), (boing(0.5), tw(14, 1), 0.3), (shimmer(1.2), tw(14, 3), 0.35),
+    (beat(118, seg(tw(14, 7), D['duration'] + 0.8), 'pop', 48, (0, 2, 4, 7, 9)), tw(14, 7), 0.25), (pop(), tw(15), 0.5),
+]
+C["detector"] = lambda: [
+    (beat(96, seg(0, tw(3)), 'chill', 50, (0, 3, 5, 7, 10)), 0.0, 0.28), (taps(6, 0.12), tw(1), 0.3), (boom(), tw(2, 10), 0.5), (hum(seg(tw(3), tw(12))), tw(3), 0.3),
+    (taps(2, 0.35), tw(3, 7), 0.4), (bell(1000, 0.4), tw(4, 2), 0.3), (bell(1000, 0.4), tw(4, 5), 0.3), (taps(14, 0.32), tw(5, 2), 0.45), (boom(), tw(6), 0.4),
+    (bigpop(), tw(7), 0.4), (siren(0.5), tw(8, 3), 0.4), (cheer(1.2), tw(9), 0.25), (siren(0.4), tw(11), 0.4), (siren(0.4), tw(11, 1), 0.4), (siren(0.4), tw(11, 2), 0.4),
+    (crickets(seg(tw(12), tw(13))), tw(12), 0.4), (scratch(), tw(14) + 0.3, 0.4), (scratch(), tw(14, 8) + 0.3, 0.4),
+    (piano(seg(tw(15), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(15), 0.35), (pop(), tw(16), 0.5), (siren(0.6), tw(17), 0.6),
+]
+C["bar"] = lambda: [
+    (piano(seg(0, tw(2)), 55, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.8), 0.0, 0.3), (shimmer(1.2), tw(0, 3), 0.3), (trombone(), tw(1, 9), 0.3), (breeze(1.4), tw(1, 9), 0.3),
+    (beat(124, seg(tw(2), tw(4)), 'pop', 45, (0, 3, 5, 7, 10)), tw(2), 0.22), (hum(seg(tw(4), tw(7))), tw(4), 0.35), (boom(), tw(5), 0.5), (boom(), tw(5, 5), 0.6), (boom(), tw(5, 7), 0.5),
+    (beat(100, seg(tw(7), tw(9)), 'chill', 48, (0, 2, 4, 7, 9)), tw(7), 0.25), (boom(), tw(9), 0.5), (steps(1.2, 4), tw(9, 4), 0.3), (whoosh(0.4), tw(10), 0.5), (boom(), tw(10, 6), 0.6),
+    (hum(seg(tw(11), tw(12))), tw(11), 0.45), (hiss(0.8), tw(12, 6), 0.5), (trombone(), tw(13), 0.35), (taps(3, 0.15), tw(14, 2), 0.3), (steps(2.0, 3), tw(15), 0.3),
+    (piano(seg(tw(15, 9), D['duration'] + 0.8), 50, ((0, 3, 7), (5, 8, 12), (3, 7, 10), (7, 11, 14)), 0.9), tw(15, 9), 0.35), (cheer(1.0), tw(16), 0.25), (pop(), tw(17), 0.5),
+]
+C["buffet"] = lambda: [
+    (beat(104, seg(0, tw(3)), 'chill', 52, (0, 2, 4, 7, 9)), 0.0, 0.28), (kaching(), tw(0, 14), 0.35), (bell(880, 0.6), tw(1, 9), 0.3), (cheer(1.2), tw(2, 5), 0.3),
+    (boom(), tw(3, 6), 0.5), (hum(seg(tw(3), tw(10))), tw(3), 0.3), (taps(4, 0.25), tw(4, 3), 0.3), (steps(1.0, 4), tw(5), 0.3), (boom(), tw(5, 7), 0.4),
+    (siren(seg(tw(6), tw(7))), tw(6), 0.25), (clang(), tw(7, 6), 0.4), (crickets(seg(tw(8, 9), tw(10))), tw(8, 9), 0.3),
+    (steps(1.4, 4), tw(10), 0.35), (steps(1.6, 4), tw(10, 4), 0.35), (taps(6, 0.1), tw(11, 3), 0.35), (boom(), tw(12), 0.4), (trombone(), tw(13), 0.25),
+    (taps(10, 0.08), tw(14, 6), 0.45), (bell(1200, 0.6), tw(15, 7), 0.25), (hum(seg(tw(16), tw(17))), tw(16), 0.3), (scratch(), tw(16, 6), 0.4),
+    (beat(118, seg(tw(17), D['duration'] + 0.8), 'pop', 48, (0, 3, 5, 7, 10)), tw(17), 0.25), (pop(), tw(17), 0.5), (shimmer(1.6), tw(17, 7), 0.5),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
