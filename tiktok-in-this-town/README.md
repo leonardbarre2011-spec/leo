@@ -28,6 +28,13 @@ et pitchée, une coupe toutes les 1-2 s.
 | Quota de vues quotidien ; les chiffres du ciel tombent sur Viewtown, Max appuie sur RESET (nouveau décor néon) | `output/in-this-town-views.mp4` | 63 s |
 | Métier insolite #1 : testeur de sommeil pro — Sleep Lab, hamac de Gary, le bâillement qui endort la ville | `output/in-this-town-sleeper.mp4` | 48 s |
 | Métier insolite #2 : testeur de toboggans — Splash Kingdom, le toboggan géant « The Kraken » | `output/in-this-town-slide.mp4` | 51 s |
+| Storytime #1 : l'école d'excellence dans un château | `output/in-this-town-school.mp4` | 45 s |
+| Storytime #2 : Axel et les 7 pouces rouges | `output/in-this-town-thumbs.mp4` | 51 s |
+| Storytime #3 : la carte Flamezard (plot twist) | `output/in-this-town-card.mp4` | 44 s |
+| Storytime #4 : feu, gens bizarres et cercle de prière | `output/in-this-town-prayer.mp4` | 49 s |
+| Storytime #5 : le détecteur de mensonges | `output/in-this-town-detector.mp4` | 44 s |
+| Storytime #6 : Louis, le serpent du bar | `output/in-this-town-bar.mp4` | 51 s |
+| Storytime #7 : la dame du buffet | `output/in-this-town-buffet.mp4` | 50 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -71,7 +78,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
