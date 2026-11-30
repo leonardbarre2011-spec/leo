@@ -20,7 +20,7 @@ export default function (A) {
   const trucks = [0, 1, 2].map(() => { const t = L.truck('#e63946'); const s = glow('#ff2a2a', 4, 0.9); s.position.set(0, 7.2, 1); t.add(s); t.siren = s; const b = glow('#2a6fff', 4, 0.9); b.position.set(1, 7.2, 1); t.add(b); t.siren2 = b; return t; });
   const driveTruck = (tr, t, x, z, rot) => { tr.visible = true; tr.position.set(x, 0, z); tr.rotation.y = rot; tr.siren.material.opacity = Math.sin(t * 20) > 0 ? 0.95 : 0.1; tr.siren2.material.opacity = Math.sin(t * 20) > 0 ? 0.1 : 0.95; };
   // burning car
-  const CAR = [SQ[0] + 26, 0, SQ[2] - 18];
+  const CAR = [SQ[0] + 1, 0, SQ[2] - 34];
   { const g = new THREE.Group(); g.position.set(...CAR); scene.add(g); mesh(rb(5, 1.6, 2.6, 0.3), M('#2b2b2b'), 0, 1.3, 0, g); mesh(rb(3, 1.2, 2.4, 0.3), M('#1b1b1b'), -0.3, 2.6, 0, g); for (const [x, z] of [[-1.6, 1.3], [1.6, 1.3], [-1.6, -1.3], [1.6, -1.3]]) { const w = mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.4, 14), M('#111'), x, 0.6, z, g); w.rotation.x = Math.PI / 2; } }
   const flames = [0, 1, 2].map(() => L.burst(50, '#ff7a1a', 0.45, 2.5, 7, -2, 1.0, true));
   const flames2 = [0, 1].map(() => L.burst(40, '#ffd23f', 0.3, 2, 6, -2, 0.8, true));
@@ -53,8 +53,8 @@ export default function (A) {
   // L1 fire trucks 1, 2, 3
   [[1, 0], [1, 4], [1, 7]].forEach(([l, w], i) => S(tw(l, w), day({ set(lt, u, t) { duo(t, -1.6, 1.6, 0.9, 0.9, 'open', 'open', 0); hero.head.rotation.y = 0.6; trucks.forEach((tr, j) => { if (j <= i) driveTruck(tr, t, SQ[0] + mix(-30, 30, clamp(u + (i - j) * 0.35)), SQ[2] + 9, Math.PI / 2); }); }, cam: [cam(H(-8, 18).map((v, k) => k === 1 ? 3 : v), H(-6, 18).map((v, k) => k === 1 ? 3 : v), H(4, 9).map((v, k) => k === 1 ? 4 : v), 58), headCam(hero, 4.2, 0.6, 0.2, 46), cam(H(0, 30).map((v, k) => k === 1 ? 12 : v), H(0, 28).map((v, k) => k === 1 ? 10 : v), H(0, 8).map((v, k) => k === 1 ? 2 : v), 60)][i], overlay: pop(['ONE', 'TWO', 'THREE'][i], 0.5, 0.2, (i - 1) * 0.08, 0.9, '#ff5a5a') })));
   // L2 car on fire
-  S(tw(2), day({ set(lt, u, t) { burn(t); driveTruck(trucks[0], t, CAR[0] - 10, CAR[2] + 6, 0.3); }, cam: cam([CAR[0] - 12, 4, CAR[2] + 16], [CAR[0] - 10, 4.5, CAR[2] + 13], [CAR[0], 3, CAR[2]], 56), overlay: pop('FIRE', 0.5, 0.2, -0.06, 1.0, '#ff7a1a'), shake: 0.1 }));
-  S(tw(2, 5), day({ set(lt, u, t) { burn(t); }, cam: u => ({ p: [CAR[0] + 14, 4, CAR[2] + 14], l: [CAR[0], mix(4, 14, ease(u)), CAR[2]], fov: 58 }), overlay: pop('HUGE SMOKE', 0.5, 0.2, 0.06, 0.8, '#bbbbbb') }));
+  S(tw(2), day({ set(lt, u, t) { burn(t); driveTruck(trucks[0], t, CAR[0] - 7, CAR[2] + 4, 0.3); }, cam: cam([CAR[0] + 2, 4, CAR[2] + 18], [CAR[0] + 1.5, 4.5, CAR[2] + 14], [CAR[0], 3, CAR[2]], 56), overlay: pop('FIRE', 0.5, 0.2, -0.06, 1.0, '#ff7a1a'), shake: 0.1 }));
+  S(tw(2, 5), day({ set(lt, u, t) { burn(t); }, cam: u => ({ p: [CAR[0] + 3, 4, CAR[2] + 20], l: [CAR[0], mix(4, 14, ease(u)), CAR[2]], fov: 58 }), overlay: pop('HUGE SMOKE', 0.5, 0.2, 0.06, 0.8, '#bbbbbb') }));
   // L3 everyone acting weird
   S(tw(3), day({ set(lt, u, t) { weirdos(t); duo(t, -1.6, 1.6, Math.PI, Math.PI, 'open', 'open', 0); }, cam: cam(H(0, 22).map((v, k) => k === 1 ? 5 : v), H(1, 20).map((v, k) => k === 1 ? 5 : v), H(0, 6).map((v, k) => k === 1 ? 3 : v), 60), overlay: pop('WEIRD', 0.5, 0.2, -0.06, 1.0, '#c77dff') }));
   S(tw(3, 5), day({ set(lt, u, t) { weirdos(t); }, cam: headCam(weird[2], 5, 1, 0.5, 46) }));
@@ -63,7 +63,7 @@ export default function (A) {
   S(tw(4), day({ set(lt, u, t) { sitDuo(t, 'smile', 'smile'); V2.talker(jordan, t, K.chat(t, 2) * 0.5, 'happy', 'explain', 2); }, cam: u => ({ p: H(0, 30).map((v, k) => k === 1 ? mix(30, 14, ease(u)) : v), l: H(0, 0).map((v, k) => k === 1 ? 2 : v), fov: 56 }), overlay: pop('EMPTY', 0.5, 0.2, -0.06, 0.8, '#ffffff') }));
   S(tw(4, 6), day({ set(lt, u, t) { sitDuo(t, 'smile', 'smile'); V2.talker(hero, t, 0, 'happy', 'idle', 1); hero.body.rotation.x = -0.2; V2.talker(jordan, t, 0, 'happy', 'idle', 2); jordan.body.rotation.x = -0.2; }, cam: cam(H(0.5, 9).map((v, k) => k === 1 ? 3.6 : v), H(0.3, 8).map((v, k) => k === 1 ? 3.6 : v), H(0, 0).map((v, k) => k === 1 ? 3.2 : v), 50), overlay: pop('CHILL', 0.5, 0.2, 0.06, 0.8, '#7dffb0') }));
   // L5 a couple walked to us — fans? photo time
-  S(tw(5), day({ set(lt, u, t) { sitDuo(t, 'open', 'open'); couple(t, 0, clamp(lt / 2.2)); }, cam: cam(H(-6, -6).map((v, k) => k === 1 ? 4.5 : v), H(-5.5, -5.5).map((v, k) => k === 1 ? 4.5 : v), H(4, 8).map((v, k) => k === 1 ? 3.6 : v), 54) }));
+  S(tw(5), day({ set(lt, u, t) { sitDuo(t, 'open', 'open'); couple(t, 0, clamp(lt / 2.2)); }, cam: cam(H(-6, -6).map((v, k) => k === 1 ? 7 : v), H(-5.5, -5.5).map((v, k) => k === 1 ? 7 : v), H(4, 8).map((v, k) => k === 1 ? 3.6 : v), 54) }));
   S(tw(5, 6), day({ set(lt, u, t) { sitDuo(t, 'grin', 'grin'); hero.armR.rotation.x = -2.4; hero.armR.rotation.z = 0.4; jordan.armL.rotation.x = -2.4; jordan.armL.rotation.z = -0.4; couple(t, 0, 0.75); }, cam: cam(H(0, 8).map((v, k) => k === 1 ? 3.2 : v), H(0, 7.5).map((v, k) => k === 1 ? 3.2 : v), H(0, 0).map((v, k) => k === 1 ? 3 : v), 50), overlay: pop('FANS?', 0.5, 0.2, -0.06, 0.8, '#ffd166') }));
   S(tw(5, 9), day({ set(lt, u, t) { sitDuo(t, 'grin', 'grin'); hero.armR.rotation.x = -2.8; hero.armR.rotation.z = -0.3; jordan.armL.rotation.x = -2.8; couple(t, 0, 0.85); }, cam: headCam(hero, 3.6, 1.4, 0, 46), overlay: K.all(pop('PHOTO TIME', 0.5, 0.2, 0.06, 0.8, '#ffffff'), K.flash(0.5, 0.2)) }));
   // L6 Daniel introduces
@@ -79,13 +79,13 @@ export default function (A) {
   S(tw(8, 7), day({ light: 'golden' in PRESETS ? 'golden' : 'dayK', set(lt, u, t) { sitDuo(t, 'tired', 'tired'); couple(t, K.chat(t * 1.5, 3), 1); hero.head.rotation.z = 0.3; jordan.head.rotation.z = -0.3; }, cam: orbit([SQ[0] + 1, 3, SQ[2] + 2], 10, 5, 0.6, 2.2, 54), overlay: (ctx, lt, W, H, SC) => { const m = Math.floor(clamp(lt / 1.8) * 45); pop(`${m} MIN`, 0.5, 0.2, 0, 1.0, '#ffffff')(ctx, 0.5, W, H, SC); } }));
   // L9 can I pray for you?
   S(tw(9), day({ set(lt, u, t) { sitDuo(t, 'smile', 'smile'); couple(t, mouthAt(t), 1); daniel.armL.rotation.x = -1.0; daniel.armR.rotation.x = -1.0; }, cam: headCam(daniel, 3.4, 0.2, 0, 40), overlay: K.card(['"Can I pray', 'for you?"'], '#ffffff', '#1b1b1b', 0.24, 560) }));
-  S(tw(9, 5), day({ set(lt, u, t) { sitDuo(t, 'open', 'open'); hero.head.rotation.y = 0.6; jordan.head.rotation.y = -0.6; couple(t, 0, 1); }, cam: cam(H(0, 7).map((v, k) => k === 1 ? 3.2 : v), H(0, 6.5).map((v, k) => k === 1 ? 3.2 : v), H(0, 0).map((v, k) => k === 1 ? 3.2 : v), 46), overlay: pop('...', 0.5, 0.2, 0, 1.0, '#ffffff') }));
+  S(tw(9, 5), day({ set(lt, u, t) { sitDuo(t, 'open', 'open'); hero.head.rotation.y = 0.6; jordan.head.rotation.y = -0.6; couple(t, 0, 1); }, cam: cam(H(-3.5, 7).map((v, k) => k === 1 ? 3.6 : v), H(-3.2, 6.5).map((v, k) => k === 1 ? 3.6 : v), H(0, 0).map((v, k) => k === 1 ? 3.2 : v), 46), overlay: pop('...', 0.5, 0.2, 0, 1.0, '#ffffff') }));
   // L10 didn't know how to say no
   K.talk(tw(10), tw(11), { expr: 'worried', gest: 'shrug', every: 1.0 });
   // L11 the circle
   S(tw(11), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); halo.visible = true; halo.position.set(...H(0, 2)); halo.position.y = 3; }, cam: u => ({ p: H(0, 2).map((v, k) => k === 1 ? mix(30, 16, ease(u)) : v + (k === 2 ? 0.1 : 0)), l: H(0, 2).map((v, k) => k === 1 ? 0 : v), fov: 50 }), overlay: pop('4 PEOPLE', 0.5, 0.2, -0.06, 0.8, '#ffd166') });
   S(tw(11, 6), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); weird.slice(0, 3).forEach((c, i) => { pose(c, { pos: H(-12 + i * 9, 14), rot: Math.PI, face: 'open' }); }); }, cam: u => ({ p: H(0, 24).map((v, k) => k === 1 ? 8 : v), l: H(0, 2).map((v, k) => k === 1 ? 1 : v), fov: 46 }), overlay: pop('MIDDLE OF THE SQUARE', 0.5, 0.2, 0.06, 0.55, '#ffffff') });
-  S(tw(11, 12), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); }, cam: () => { const a = wpos(hero.armR, [0, -2, 0]); return { p: [a.x + 2, a.y + 2.2, a.z + 2], l: [a.x, a.y, a.z], fov: 44 }; }, overlay: pop('HOLDING HANDS', 0.5, 0.2, -0.06, 0.65, '#ffd166') });
+  S(tw(11, 12), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); }, cam: () => { const a = wpos(hero.armR, [0, -2, 0]); return { p: [a.x + 0.3, a.y + 7.5, a.z + 0.8], l: [a.x, a.y, a.z], fov: 44 }; }, overlay: pop('HOLDING HANDS', 0.5, 0.2, -0.06, 0.65, '#ffd166') });
   S(tw(11, 14), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); }, cam: headCam(daniel, 3.6, 0.6, 0.4, 42), overlay: pop('PRAYING', 0.5, 0.2, 0.06, 0.8, '#fff0b0') });
   // L12 please nobody ask for a photo
   S(tw(12), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t, true); }, cam: headCam(hero, 3.4, 0.3, 0.3, 40) });
@@ -95,9 +95,9 @@ export default function (A) {
   S(tw(13), day({ set(lt, u, t) { sitDuo(t, 'open', 'open'); couple(t, mouthAt(t), 1); daniel.armR.rotation.x = -1.4; }, cam: headCam(daniel, 4.2, 0.4, 0, 44), overlay: K.card(['Church', 'Sunday 10 AM'], '#fff6d6', '#8a5a2b', 0.22, 520) }));
   S(tw(13, 6), day({ set(lt, u, t) { sitDuo(t, 'open', 'open'); couple(t, 0, 1 - clamp(lt / 1.2)); daniel.root.rotation.y = 0.4; ana.root.rotation.y = 0.4; daniel.armR.rotation.z = 2.6 + Math.sin(t * 12) * 0.3; }, cam: cam(H(-2, -5).map((v, k) => k === 1 ? 4 : v), H(-2, -4.5).map((v, k) => k === 1 ? 4 : v), H(4, 8).map((v, k) => k === 1 ? 3.4 : v), 52), overlay: pop('BYE!', 0.5, 0.2, 0.06, 0.8, '#ffffff') }));
   // L14 recap montage
-  S(tw(14), day({ set(lt, u, t) { burn(t); }, cam: cam([CAR[0] - 8, 3, CAR[2] + 10], [CAR[0] - 7, 3.4, CAR[2] + 9], [CAR[0], 3, CAR[2]], 54), overlay: pop('FIRE', 0.5, 0.2, -0.06, 0.9, '#ff7a1a') }));
+  S(tw(14), day({ set(lt, u, t) { burn(t); }, cam: cam([CAR[0] - 1, 3, CAR[2] + 12], [CAR[0] - 1, 3.4, CAR[2] + 10], [CAR[0], 3, CAR[2]], 54), overlay: pop('FIRE', 0.5, 0.2, -0.06, 0.9, '#ff7a1a') }));
   S(tw(14, 1), day({ set(lt, u, t) { weirdos(t); }, cam: cam(H(0, 22).map((v, k) => k === 1 ? 5 : v), H(1, 20).map((v, k) => k === 1 ? 5 : v), H(0, 6).map((v, k) => k === 1 ? 3 : v), 60), overlay: pop('WEIRD PEOPLE', 0.5, 0.2, 0.06, 0.75, '#c77dff') }));
-  S(tw(14, 3), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); }, cam: orbit([SQ[0], 1.5, SQ[2] + 2], 9, 6, 0, 1.2, 50), overlay: pop('PRAYER CIRCLE', 0.5, 0.2, -0.06, 0.7, '#ffd166') });
+  S(tw(14, 3), { light: 'holy', center: SQ, span: 40, fog: [80, 420], set(lt, u, t) { circle(t); }, cam: orbit([SQ[0], 1.5, SQ[2] + 2], 12, 8, 0, 1.2, 50), overlay: pop('PRAYER CIRCLE', 0.5, 0.2, -0.06, 0.7, '#ffd166') });
   K.talk(tw(14, 7), tw(15), { expr: 'shock', gest: 'both', every: 1.0, overlay: pop('BEFORE LUNCH', 0.5, 0.2, 0.06, 0.75, '#e8ff3a') });
   // L15 CTA
   K.studioShot(tw(15), { expr: 'happy', gest: 'point', cam: faceCam(hero, 4.2, 0, 48, 0.9), overlay: K.follow(0.05) });
