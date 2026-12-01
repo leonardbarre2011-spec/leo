@@ -116,7 +116,7 @@ export default function (A) {
   // L15 he's wearing it now; it suits him
   const garyWig = (t, expr = 'smug', gest = 'flash') => { pose(gary, { pos: H(12, 4), rot: 0, face: 'smile' }); V2.talker(gary, t, 0, expr, gest, 6); toupee.visible = true; toupee.position.copy(wpos(gary.head, [0, 1.1, 0])); toupee.rotation.set(0, 0, 0); };
   S(tw(15), street({ set(lt, u, t) { life(t); garyWig(t, 'smug', 'flash'); gary.head.rotation.y = Math.sin(t * 2) * 0.3; }, cam: headCam(gary, 4.0, -0.4, 0.3, 42), overlay: pop('NEW LOOK', 0.5, 0.2, -0.06, 0.9, '#ffd166') }));
-  S(tw(15, 4), street({ set(lt, u, t) { life(t); garyWig(t, 'happy', 'both'); }, cam: orbit([SQ[0] + 12, 4.6, SQ[2] + 4], 5.5, 5.4, 1.0, 2.0, 46), overlay: pop('SUITS HIM', 0.5, 0.2, 0.06, 0.8, '#ffffff') }));
+  S(tw(15, 4), street({ set(lt, u, t) { life(t); garyWig(t, 'happy', 'both'); }, cam: headCam(gary, 5.2, -1.2, 0.4, 48), overlay: pop('SUITS HIM', 0.5, 0.2, 0.06, 0.8, '#ffffff') }));
   // L16 Doris put a lock on the third setting
   S(tw(16), hilltop({ set(lt, u, t) { spin(t, 2); atPanel(doris, t, 'serious'); V2.talker(doris, t, 0, 'serious', 'flash', 2); }, cam: headCam(doris, 2.4, -4.2, 0.4, 46) }));
   S(tw(16, 3), hilltop({ set(lt, u, t) { spin(t, 2); panel.updateMatrixWorld(true); const w = btnPos(2); const k = easeOut(clamp(lt / 0.4)); lock.visible = true; lock.position.set(w.x, w.y + (1 - k) * 2, w.z + 0.2); lock.rotation.y = 0.6; }, cam: pressCam(2), overlay: (ctx, lt, W, H, SC) => { if (lt > 0.4) pop('LOCKED', 0.5, 0.22, -0.06, 1.0, '#e8c547')(ctx, lt - 0.4, W, H, SC); } }));
