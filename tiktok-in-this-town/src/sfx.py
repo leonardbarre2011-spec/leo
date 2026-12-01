@@ -484,11 +484,22 @@ C["remote"] = lambda: [
     (pop(), tw(17, 1), 0.4), (pop(), tw(18), 0.5),
 ]
 
+C["thermo"] = lambda: [
+    (beat(104, seg(0, tw(5)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (shimmer(1.2), tw(0, 9), 0.3), (bell(660, 0.6), tw(2), 0.3), (bell(660, 0.4), tw(3, 5), 0.35),
+    (steps(1.2, 4), tw(4), 0.3), (click(), tw(5) + 0.3, 0.7), (slide(300, 900, 0.9), tw(5) + 0.3, 0.3),
+    (hiss(1.6), tw(6, 2), 0.5), (hiss(1.2), tw(6, 5), 0.4), (slide(500, 120, 1.6), tw(7), 0.4), (bubbles(1.4), tw(7, 4), 0.4),
+    (click(), tw(8) + 0.2, 0.7), (slide(900, 200, 1.0), tw(8) + 0.2, 0.35), (breeze(seg(tw(8, 5), tw(11, 6))), tw(8, 5), 0.45), (clang(), tw(9, 4), 0.4), (boing(0.5), tw(10, 8), 0.3),
+    (click(), tw(11, 6), 0.6), (bigpop(), tw(12) + 0.4, 0.5), (shimmer(1.6), tw(12) + 0.4, 0.5),
+    (beat(128, seg(tw(13), tw(15)), 'pop', 50, (0, 4, 7, 9, 11)), tw(13), 0.32), (boom(), tw(13), 0.5), (flap(1.0), tw(13, 7), 0.35), (cheer(1.6), tw(13, 9), 0.4),
+    (hum(seg(tw(15), tw(17))), tw(15), 0.35), (steps(1.2, 3), tw(15), 0.3), (click(), tw(17) + 0.3, 0.9), (whoosh(0.8, False), tw(17) + 0.35, 0.4),
+    (piano(seg(tw(17, 1), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(17, 1), 0.35), (trombone(), tw(18, 8), 0.3), (pop(), tw(19), 0.5),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
