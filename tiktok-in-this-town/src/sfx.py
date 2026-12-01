@@ -539,6 +539,25 @@ C["rope"] = lambda: (lambda P: [
     (pop(), tw(20), 0.35),
 ] + [(whoosh(1.2, False), p - 0.7, 0.55) for p in P] + [(boom(), p, 0.5) for p in P] + [(steps(0.3, 4), p + 0.35, 0.3) for p in P])(rope_passes())
 
+C["doors"] = lambda: [
+    (breeze(seg(0, tw(5))), 0.0, 0.3), (hum(seg(0, D['duration'] + 0.8)), 0.0, 0.3), (crickets(seg(0, tw(5))), 0.0, 0.15), (clang(), tw(0, 8), 0.25),
+    (zipper(0.5), tw(1, 7), 0.3), (zipper(0.5), tw(1, 10), 0.3), (zipper(0.5), tw(1, 12), 0.3), (taps(6, 0.35), tw(4), 0.5),
+    (knock(), tw(5, 5) - 0.3, 0.9), (knock(), tw(5, 5) + 0.1, 0.9), (knock(), tw(5, 5) + 0.5, 0.9), (knock(), tw(6) + 0.2, 0.8), (knock(), tw(6) + 0.6, 0.8), (knock(), tw(6) + 1.0, 0.8),
+    (zipper(1.0), tw(8) + 0.3, 0.35), (steps(seg(tw(9), tw(12)), 1.6), tw(9), 0.35), (hum(seg(tw(12), tw(16))), tw(12), 0.35),
+    (knock(), tw(14) + 0.3, 0.7), (knock(), tw(14) + 0.8, 0.7), (knock(), tw(15) + 0.05, 1.0), (knock(), tw(15) + 0.37, 1.0), (knock(), tw(15) + 0.69, 1.0),
+    (steps(seg(tw(16), tw(16, 4)), 6), tw(16), 0.5), (boom(), tw(16, 4) + 0.25, 0.9), (clang(), tw(16, 4) + 0.25, 0.4), (bell(220, 2.0), tw(18), 0.2),
+    (knock(), tw(19, 3) + 0.1, 0.8), (knock(), tw(19, 3) + 0.4, 0.8), (knock(), tw(19, 3) + 0.7, 0.8),
+]
+
+C["blink"] = lambda: [
+    (breeze(seg(0, D['duration'] + 0.8)), 0.0, 0.3), (hum(seg(0, D['duration'] + 0.8)), 0.0, 0.25),
+    (siren(seg(0, tw(1, 3))), 0.0, 0.3), (siren(seg(tw(4, 5), tw(6))), tw(4, 5), 0.3), (siren(seg(tw(7), tw(9))), tw(7), 0.15),
+    (scrape(), tw(2) + 1.0, 0.6), (scrape(), tw(2, 5), 0.4), (taps(8, 0.5), tw(5), 0.25), (bubbles(0.6), tw(6, 3), 0.2),
+    (jet(seg(tw(7, 2), tw(9))), tw(7, 2), 0.08), (boom(), tw(9) + 0.9, 0.6), (hum(seg(tw(10), tw(12))), tw(10), 0.15),
+    (clang(), tw(12), 0.5), (scrape(), tw(12) + 0.3, 0.6), (scrape(), tw(12) + 0.6, 0.6), (scrape(), tw(12) + 0.9, 0.6),
+    (taps(10, 0.4), tw(13), 0.3), (bell(180, 2.0), tw(16) + 0.6, 0.3), (taps(6, 1.0), tw(17), 0.4), (scrape(), tw(18, 3) + 0.9, 0.7),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)

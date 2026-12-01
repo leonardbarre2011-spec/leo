@@ -70,6 +70,7 @@ export function kit(A, L) {
 
   // finalize: cut energy, per-frame resets, global pops
   K.finalize = (emph, reset) => {
+    A.SHOTS.sort((x, y) => x.start - y.start);
     A.SHOTS.forEach((sh, i) => {
       const c = sh.cam, s = i % 2 ? 1 : -1;
       sh.cam = (u, lt) => { const r = c(u, lt); const k = 1 - easeOut(clamp(lt / 0.14)); r.fov = r.fov * (1 + 0.16 * k); r.p = [r.p[0] + s * 0.45 * k, r.p[1] + 0.22 * k, r.p[2]]; return r; };
