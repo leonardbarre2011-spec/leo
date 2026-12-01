@@ -524,6 +524,21 @@ C["fan"] = lambda: [
     (clang(), tw(16, 3) + 0.4, 0.5), (pop(), tw(17), 0.5),
 ]
 
+
+def rope_passes():
+    P = [tw(0, 8) + 0.2, tw(2, 6) + 0.9, tw(4, 2) + 0.2, tw(5, 2), tw(5, 3) + 0.1, tw(5, 6), tw(6, 3), tw(6, 9), tw(7, 7) + 0.1, tw(10, 2) + 0.2, tw(11) + 0.35, tw(12) + 0.35]
+    t = tw(13) + 0.3
+    while t < tw(14): P.append(t); t += 0.85
+    t = tw(14)
+    while t < tw(20, 5) + 0.6: P.append(t); t += 2.4
+    return sorted(P)
+
+C["rope"] = lambda: (lambda P: [
+    (breeze(seg(0, D['duration'] + 0.8)), 0.0, 0.35), (hum(seg(0, tw(9))), 0.0, 0.22), (hum(seg(tw(9), tw(15))), tw(9), 0.35), (hum(seg(tw(15), D['duration'] + 0.8)), tw(15), 0.45),
+    (crickets(seg(0, tw(9))), 0.0, 0.18), (taps(int(seg(tw(9), tw(14)) / 0.5), 0.5), tw(9), 0.25), (chant(seg(tw(16, 6), tw(19))), tw(16, 6), 0.3),
+    (pop(), tw(20), 0.35),
+] + [(whoosh(1.2, False), p - 0.7, 0.55) for p in P] + [(boom(), p, 0.5) for p in P] + [(steps(0.3, 4), p + 0.35, 0.3) for p in P])(rope_passes())
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
