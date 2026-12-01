@@ -37,6 +37,9 @@ et pitchée, une coupe toutes les 1-2 s.
 | Storytime #7 : la dame du buffet | `output/in-this-town-buffet.mp4` | 50 s |
 | La ville est contrôlée par une télécommande géante (Gerald s'endort dessus) | `output/in-this-town-remote.mp4` | 53 s |
 | Un thermostat géant contrôle la météo (Gary aux commandes) | `output/in-this-town-thermo.mp4` | 53 s |
+| La lune est accrochée à une corde (Walter éternue) | `output/in-this-town-moon.mp4` | 47 s |
+| La pluie vient d'un robinet géant dans le ciel | `output/in-this-town-faucet.mp4` | 43 s |
+| Le vent vient d'un ventilateur géant (DO NOT TOUCH) | `output/in-this-town-fan.mp4` | 47 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -80,7 +83,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
