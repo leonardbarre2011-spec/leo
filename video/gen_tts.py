@@ -1,8 +1,8 @@
 """Generate narration (edge-tts) per shot + timeline.json with word timings.
 
-Usage: python3 gen_tts.py   (writes build/tts/*.mp3, build/timeline.json)
+Usage: python3 gen_tts.py [story.json] [build]   (writes <build>/tts/*.mp3, <build>/timeline.json)
 """
-import asyncio, json, os, subprocess
+import asyncio, json, os, subprocess, sys
 
 try:  # route TLS through the sandbox proxy CA when present
     import certifi
@@ -13,7 +13,9 @@ except ImportError:
 import edge_tts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "build", "tts")
+STORY = sys.argv[1] if len(sys.argv) > 1 else "story.json"
+BUILD = os.path.join(HERE, sys.argv[2] if len(sys.argv) > 2 else "build")
+OUT = os.path.join(BUILD, "tts")
 GAP = 0.32          # silence after each line (s)
 LEAD_IN = 0.35      # silence before the first line
 TAIL = {"rule": 0.55, "note": 0.7, "night": 2.6, "empty": 0.15}
@@ -40,12 +42,20 @@ def duration(path):
 
 async def main():
     os.makedirs(OUT, exist_ok=True)
-    story = json.load(open(os.path.join(HERE, "story.json")))
+    story = json.load(open(os.path.join(HERE, STORY)))
     t = LEAD_IN
     shots = []
     for s in story["shots"]:
         p = os.path.join(OUT, s["id"] + ".mp3")
-        words = await synth(s["text"], story["voice"], story["rate"], p)
+        for attempt in range(5):
+            try:
+                words = await synth(s["text"], story["voice"], story["rate"], p)
+                break
+            except Exception as e:  # transient service errors
+                print("retry", s["id"], e.__class__.__name__)
+                await asyncio.sleep(2 + attempt * 3)
+        else:
+            raise SystemExit("TTS failed for " + s["id"])
         d = duration(p)
         start = t if shots else 0.0
         audio_at = t
@@ -55,7 +65,7 @@ async def main():
                       "words": [dict(w, t=w["t"] + audio_at) for w in words]})
         t = end
     json.dump({"duration": t, "shots": shots},
-              open(os.path.join(HERE, "build", "timeline.json"), "w"),
+              open(os.path.join(BUILD, "timeline.json"), "w"),
               ensure_ascii=False, indent=1)
     print(f"total {t:.2f}s")
     for s in shots:

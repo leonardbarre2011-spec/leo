@@ -1,9 +1,10 @@
 """Synthesize an eerie ambient bed (pad + music box + final hit) -> build/music.wav"""
-import json, os, wave
+import json, os, sys, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-tl = json.load(open(os.path.join(HERE, "build", "timeline.json")))
+BUILD = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "build")
+tl = json.load(open(os.path.join(BUILD, "timeline.json")))
 SR = 44100
 D = tl["duration"] + 0.5
 N = int(SR * D)
@@ -113,6 +114,6 @@ fe = int(0.4 * SR)
 out[-fe:] *= np.linspace(1, 0, fe)[:, None]
 out /= max(1e-6, np.abs(out).max()) / 0.8
 pcm = (out * 32767).astype(np.int16)
-with wave.open(os.path.join(HERE, "build", "music.wav"), "wb") as w:
+with wave.open(os.path.join(BUILD, "music.wav"), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 print("music", D)

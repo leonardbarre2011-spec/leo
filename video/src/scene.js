@@ -12,6 +12,7 @@ import { rng } from './textures.js';
 const params = new URLSearchParams(location.search);
 const W = +params.get('w') || 720, H = +params.get('h') || 1280;
 const LOW = params.has('low');
+const EN = params.get('lang') === 'en';
 
 // ------------------------------------------------------------ renderer
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
@@ -127,14 +128,14 @@ for (let i = 0; i < 10; i++) {
 // well, stele, bucket, rope
 const well = B.makeWell(ropeT); scene.add(well);
 const STELE = new THREE.Vector3(2.6, 0, 1.9);
-const stele = B.makeStele(['NE', 'JAMAIS', 'REGARDER', 'EN BAS']);
+const stele = B.makeStele(EN ? ['NEVER', 'LOOK', 'DOWN'] : ['NE', 'JAMAIS', 'REGARDER', 'EN BAS']);
 stele.position.copy(STELE); stele.rotation.y = -0.35; scene.add(stele);
 
 const bucket = B.makeBucket(); scene.add(bucket);
 const bread = B.makeBread(); bucket.add(bread);
 const key = B.makeKey(); bucket.add(key);
 key.position.set(0.02, 0.07, 0.03); key.rotation.set(-Math.PI / 2, 0, 0.5);
-const tag = B.makeTag([{ t: 'Merci.' }, { t: 'Demain,' }, { t: "c'est vous" }, { t: 'qui' }, { t: 'descendez.', size: 100 }]);
+const tag = B.makeTag(EN ? [{ t: 'Thank you.' }, { t: 'Tomorrow,' }, { t: 'you come' }, { t: 'down.' }] : [{ t: 'Merci.' }, { t: 'Demain,' }, { t: "c'est vous" }, { t: 'qui' }, { t: 'descendez.', size: 100 }]);
 bucket.add(tag);
 tag.position.set(-0.05, 0.075, -0.06); tag.rotation.set(-Math.PI / 2, 0, -0.35);
 const keyGlint = new THREE.PointLight('#ffd890', 0, 1.2, 2); bucket.add(keyGlint);
@@ -469,7 +470,7 @@ function buildChunks(tl) {
     let cur = null;
     for (const w of s.words) {
       const txt = w.w;
-      const newSent = cur && /^[A-ZÀÂÉÈ]/.test(txt) && !/^(J|C)'/.test(txt);
+      const newSent = cur && /^[A-ZÀÂÉÈ]/.test(txt) && !/^(J|C|I)'/.test(txt) && txt !== 'I';
       if (!cur || newSent || cur.words.length >= 3 || (cur.text + ' ' + txt).length > 17) {
         cur = { start: w.t, words: [], text: '' }; out.push(cur);
       }
@@ -511,7 +512,7 @@ window.setup = async (tl) => {
   for (const s of tl.shots) {
     s.dur = s.end - s.start;
     if (s.id === 'days') {
-      const i = s.words.findIndex((w, k) => k > 0 && w.w.toLowerCase() === 'le');
+      const i = s.words.findIndex((w, k) => k > 0 && /^(le|the)$/.test(w.w.toLowerCase()));
       s.cut = i > 0 ? (s.words[i].t - s.start - 0.05) / s.dur : 0.5;
     }
     if (s.id === 'night') {

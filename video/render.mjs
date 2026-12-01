@@ -1,5 +1,5 @@
 // Render frames with headless Chromium and pipe them into ffmpeg.
-// node render.mjs [--fps 30] [--w 720 --h 1280] [--from s --to s] [--stills 1,5,10] [--low] [--out build/frames.mp4]
+// node render.mjs [--build build_en --lang en] [--fps 30] [--w 720 --h 1280] [--from s --to s] [--stills 1,5,10] [--low] [--out build/frames.mp4]
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { spawn } from 'node:child_process';
@@ -14,7 +14,9 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => {
   return a;
 }, []));
 const fps = +(args.fps || 30), W = +(args.w || 720), H = +(args.h || 1280);
-const timeline = JSON.parse(fs.readFileSync(path.join(here, 'build/timeline.json'), 'utf8'));
+const BUILD = args.build || 'build';
+const LANG = args.lang || 'fr';
+const timeline = JSON.parse(fs.readFileSync(path.join(here, BUILD, 'timeline.json'), 'utf8'));
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
@@ -29,7 +31,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-await page.goto(`http://localhost:${port}/index.html?w=${W}&h=${H}${args.low ? '&low' : ''}`);
+await page.goto(`http://localhost:${port}/index.html?lang=${LANG}&w=${W}&h=${H}${args.low ? '&low' : ''}`);
 await page.waitForFunction(() => window.ready === true, null, { timeout: 300000 });
 await page.evaluate((tl) => window.setup(tl), timeline);
 
@@ -40,17 +42,17 @@ async function frameAt(t, i) {
 }
 
 if (args.stills) {
-  fs.mkdirSync(path.join(here, 'build/stills'), { recursive: true });
+  fs.mkdirSync(path.join(here, BUILD, 'stills'), { recursive: true });
   for (const s of String(args.stills).split(',')) {
     const t = +s; const t0 = Date.now();
     const buf = await frameAt(t, Math.round(t * fps));
-    const f = path.join(here, `build/stills/t${t.toFixed(2)}.jpg`);
+    const f = path.join(here, `${BUILD}/stills/t${t.toFixed(2)}.jpg`);
     fs.writeFileSync(f, buf);
     console.log(f, `${Date.now() - t0}ms`);
   }
 } else {
   const from = +(args.from || 0), to = +(args.to || timeline.duration);
-  const out = path.join(here, args.out || 'build/frames.mp4');
+  const out = path.join(here, args.out || `${BUILD}/frames.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(from * fps), n1 = Math.round(to * fps);

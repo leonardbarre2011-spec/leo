@@ -1,0 +1,22 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "shots": [
+    { "id": "village", "text": "In my village, there's a well." },
+    { "id": "deep",    "text": "It's so deep, nobody has ever seen the bottom." },
+    { "id": "bread",   "text": "Every morning, for over a hundred years, we lower a bucket full of bread into it." },
+    { "id": "empty",   "text": "And every night, when we pull it back up... it's empty." },
+    { "id": "me",      "text": "This year, I was the one they chose." },
+    { "id": "elders",  "text": "The elders gave me just one rule." },
+    { "id": "stone",   "text": "It's carved into the stone of the well." },
+    { "id": "rule",    "text": "Never look down." },
+    { "id": "days",    "text": "The first day, everything went fine. The second day too." },
+    { "id": "stuck",   "text": "But on the third night, the rope wouldn't come back up." },
+    { "id": "pull",    "text": "It took the whole village to pull it." },
+    { "id": "out",     "text": "The bucket finally came out." },
+    { "id": "key",     "text": "Inside, there was no bread. Just an old key." },
+    { "id": "tag",     "text": "With a tag that said:" },
+    { "id": "note",    "text": "Thank you. Tomorrow, you come down." },
+    { "id": "night",   "text": "That night... I looked down." }
+  ]
+}
