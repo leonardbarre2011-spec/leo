@@ -18,7 +18,7 @@ BUILD = os.path.join(HERE, sys.argv[2] if len(sys.argv) > 2 else "build")
 OUT = os.path.join(BUILD, "tts")
 GAP = 0.32          # silence after each line (s)
 LEAD_IN = 0.35      # silence before the first line
-TAIL = {"rule": 0.55, "note": 0.7, "night": 2.6, "empty": 0.15}
+TAIL = {"rule": 0.55, "note": 0.7, "night": 2.6, "empty": 0.15, "rang": 0.4, "except": 0.5, "behind": 0.4, "smile": 2.8, "hat": 0.4, "freeze": 0.2}
 
 
 async def synth(text, voice, rate, path):

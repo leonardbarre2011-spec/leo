@@ -267,6 +267,34 @@ export function roofTex(color, seed = 31) {
 export function faceTex(kind = 'smile') {
   const [c, x] = canvas(256);
   x.clearRect(0, 0, 256, 256);
+  if (kind === 'look' || kind === 'scared') {
+    for (const ex of [88, 168]) {
+      x.fillStyle = '#f4f1ea'; x.beginPath(); x.ellipse(ex, 108, 20, 24, 0, 0, 7); x.fill();
+      x.fillStyle = '#111'; x.beginPath(); x.ellipse(ex + (kind === 'look' ? 9 : 0), 110, 10, kind === 'scared' ? 9 : 13, 0, 0, 7); x.fill();
+    }
+    x.strokeStyle = '#111'; x.lineWidth = 7; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(64, 72); x.lineTo(106, 80); x.moveTo(192, 72); x.lineTo(150, 80); x.stroke();
+    x.lineWidth = 8; x.beginPath();
+    if (kind === 'scared') { x.fillStyle = '#3a0c0c'; x.ellipse(128, 178, 14, 18, 0, 0, 7); x.fill(); }
+    else { x.moveTo(106, 176); x.quadraticCurveTo(128, 168, 150, 178); x.stroke(); }
+    const tt = tex(c); tt.wrapS = tt.wrapT = THREE.ClampToEdgeWrapping; return tt;
+  }
+  if (kind === 'creepy') {
+    x.fillStyle = '#050505';
+    x.beginPath(); x.ellipse(90, 92, 15, 15, 0, 0, 7); x.ellipse(166, 92, 15, 15, 0, 0, 7); x.fill();
+    x.fillStyle = 'rgba(255,255,255,0.9)'; x.beginPath(); x.arc(93, 88, 3, 0, 7); x.arc(169, 88, 3, 0, 7); x.fill();
+    // huge smile with teeth
+    x.fillStyle = '#1a0606';
+    x.beginPath(); x.moveTo(30, 140); x.quadraticCurveTo(128, 250, 226, 140); x.quadraticCurveTo(128, 192, 30, 140); x.fill();
+    x.fillStyle = '#e9e2cf';
+    for (let i = 0; i < 13; i++) {
+      const tx = 44 + i * 13.5, ty = 150 + Math.sin((i / 12) * Math.PI) * 30;
+      x.fillRect(tx, ty - 2, 10, 14);
+    }
+    x.strokeStyle = '#000'; x.lineWidth = 3;
+    x.beginPath(); x.moveTo(30, 140); x.quadraticCurveTo(128, 250, 226, 140); x.stroke();
+    const tt = tex(c); tt.wrapS = tt.wrapT = THREE.ClampToEdgeWrapping; return tt;
+  }
   x.fillStyle = '#111';
   const eye = (ex) => { x.beginPath(); x.ellipse(ex, 105, 13, 21, 0, 0, Math.PI * 2); x.fill(); };
   eye(88); eye(168);

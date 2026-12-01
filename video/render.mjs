@@ -18,7 +18,7 @@ const BUILD = args.build || 'build';
 const LANG = args.lang || 'fr';
 const timeline = JSON.parse(fs.readFileSync(path.join(here, BUILD, 'timeline.json'), 'utf8'));
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
+const types = { '.hdr': 'application/octet-stream', '.jpg': 'image/jpeg', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   const p = path.join(here, decodeURIComponent(req.url.split('?')[0]));
   if (!p.startsWith(here) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -31,9 +31,10 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-await page.goto(`http://localhost:${port}/index.html?lang=${LANG}&w=${W}&h=${H}${args.low ? '&low' : ''}`);
+await page.goto(`http://localhost:${port}/index.html?scene=${args.scene || 'scene'}&lang=${LANG}&w=${W}&h=${H}${args.low ? '&low' : ''}`);
 await page.waitForFunction(() => window.ready === true, null, { timeout: 300000 });
 await page.evaluate((tl) => window.setup(tl), timeline);
+if (args.debugsun) { for (const pr of ['day', 'golden', 'dusk']) { const b = await page.evaluate((pr) => window.debugSun(pr), pr); fs.writeFileSync(path.join(here, BUILD, `sun_${pr}.jpg`), Buffer.from(b.split(',')[1], 'base64')); } }
 
 async function frameAt(t, i) {
   await page.evaluate(([t, i]) => window.renderAt(t, i), [t, i]);

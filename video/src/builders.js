@@ -166,22 +166,22 @@ export function makeCharacter(opts = {}) {
   const root = new THREE.Group();
   const body = new THREE.Group(); root.add(body); // lean pivot at hips
   body.position.y = 0.8;
-  const box = (w, h, d, color, rad = 0.05) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, rad), std({ color, roughness: 0.7 }));
+  const box = (w, h, d, color, rad = 0.05, part = 'misc') => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, rad), std({ color, roughness: 0.7 })); m.userData.part = part; return m; };
 
-  const torso = box(2 * U, 2 * U, U, shirt); torso.position.y = U; body.add(torso);
+  const torso = box(2 * U, 2 * U, U, shirt, 0.05, 'shirt'); torso.position.y = U; body.add(torso);
   if (opts.hoodie) {
-    const pocket = box(1.2 * U, 0.5 * U, 0.06, new THREE.Color(shirt).multiplyScalar(0.8).getStyle(), 0.02);
+    const pocket = box(1.2 * U, 0.5 * U, 0.06, new THREE.Color(shirt).multiplyScalar(0.8).getStyle(), 0.02, 'shirt');
     pocket.position.set(0, 0.55 * U, U / 2 + 0.02); body.add(pocket);
   }
   const headPivot = new THREE.Group(); headPivot.position.y = 2 * U; body.add(headPivot);
-  const head = box(1.25 * U, 1.2 * U, 1.2 * U, skin, 0.12); head.position.y = 0.62 * U; headPivot.add(head);
+  const head = box(1.25 * U, 1.2 * U, 1.2 * U, skin, 0.12, 'skin'); head.position.y = 0.62 * U; headPivot.add(head);
   const fm = new THREE.Mesh(new THREE.PlaneGeometry(1.15 * U, 1.15 * U),
     new THREE.MeshStandardMaterial({ map: face(opts.face || 'smile'), transparent: true, roughness: 0.6, depthWrite: false }));
   fm.position.set(0, 0.6 * U, 0.6 * U + 0.006); headPivot.add(fm);
   root.userData.faceMesh = fm;
 
   // hair
-  const hm = std({ color: hair, roughness: 0.6 });
+  const hm = std({ color: hair, roughness: 0.6 }); hm.userData.part = 'hair';
   const hairStyle = opts.hairStyle || pick(['short', 'short', 'messy', 'cap', 'long']);
   const addHair = (w, h, d, x, y, z, rx = 0, rz = 0) => {
     const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.04), hm);
@@ -204,7 +204,7 @@ export function makeCharacter(opts = {}) {
     for (let i = 0; i < 4; i++) addHair(0.32 * U, 0.4 * U, 0.15, (-0.45 + i * 0.3) * U, 1.02 * U, 0.55 * U, 0.3, (r() - 0.5) * 0.5);
   }
   if (hairStyle === 'cap') {
-    const cc = std({ color: opts.capColor || pick(shirtCols), roughness: 0.7 });
+    const cc = std({ color: opts.capColor || pick(shirtCols), roughness: 0.7 }); cc.userData.part = 'cap';
     const cap = new THREE.Mesh(new RoundedBoxGeometry(1.35 * U, 0.42 * U, 1.32 * U, 2, 0.06), cc); cap.position.y = 1.24 * U; headPivot.add(cap);
     const brim = new THREE.Mesh(new RoundedBoxGeometry(1.2 * U, 0.06, 0.5 * U, 2, 0.02), cc); brim.position.set(0, 1.08 * U, 0.75 * U); headPivot.add(brim);
   }
@@ -215,24 +215,24 @@ export function makeCharacter(opts = {}) {
   }
 
   // limbs (pivots at shoulder / hip)
-  const limb = (color, x, y, len = 2 * U) => {
+  const limb = (color, x, y, len = 2 * U, part = 'misc') => {
     const piv = new THREE.Group(); piv.position.set(x, y, 0);
-    const m = box(U * 0.98, len, U * 0.98, color); m.position.y = -len / 2 + 0.1 * U; piv.add(m);
+    const m = box(U * 0.98, len, U * 0.98, color, 0.05, part); m.position.y = -len / 2 + 0.1 * U; piv.add(m);
     return piv;
   };
   const sleeve = opts.sleeves === false ? skin : shirt;
-  const armL = limb(sleeve, -1.5 * U, 1.9 * U); body.add(armL);
-  const armR = limb(sleeve, 1.5 * U, 1.9 * U); body.add(armR);
+  const armL = limb(sleeve, -1.5 * U, 1.9 * U, 2 * U, opts.sleeves === false ? 'skin' : 'shirt'); body.add(armL);
+  const armR = limb(sleeve, 1.5 * U, 1.9 * U, 2 * U, opts.sleeves === false ? 'skin' : 'shirt'); body.add(armR);
   // hands
   for (const a of [armL, armR]) {
-    const h = box(U * 0.92, 0.4 * U, U * 0.92, skin, 0.06); h.position.y = -1.75 * U; a.add(h);
+    const h = box(U * 0.92, 0.4 * U, U * 0.92, skin, 0.06, 'skin'); h.position.y = -1.75 * U; a.add(h);
   }
-  const legL = limb(pants, -0.5 * U, 0); body.add(legL);
-  const legR = limb(pants, 0.5 * U, 0); body.add(legR);
+  const legL = limb(pants, -0.5 * U, 0, 2 * U, 'pants'); body.add(legL);
+  const legR = limb(pants, 0.5 * U, 0, 2 * U, 'pants'); body.add(legR);
   legL.position.y = legR.position.y = 0;
   // put legs under body origin (hips) but they should not lean with the torso fully; keep simple
   for (const lg of [legL, legR]) {
-    const shoe = box(U, 0.25 * U, 1.15 * U, '#f2f2f2', 0.05); shoe.position.set(0, -1.9 * U + 0.08, 0.05); lg.add(shoe);
+    const shoe = box(U, 0.25 * U, 1.15 * U, opts.shoe || '#f2f2f2', 0.05, 'shoe'); shoe.position.set(0, -1.9 * U + 0.08, 0.05); lg.add(shoe);
   }
   if (opts.cane) {
     const cane = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 8), std({ color: '#5a3a1e' }));

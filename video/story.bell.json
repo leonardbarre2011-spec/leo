@@ -1,0 +1,21 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "shots": [
+    { "id": "tower",    "text": "In my town, there's a bell that only rings once a year." },
+    { "id": "freeze",   "text": "When it rings, everyone has to freeze. Wherever they are." },
+    { "id": "bell",     "text": "Nobody moves until the sound completely fades." },
+    { "id": "grandpa",  "text": "My grandpa says the rule is older than the town." },
+    { "id": "sneeze",   "text": "Last year, a man sneezed." },
+    { "id": "hat",      "text": "Nobody ever saw him again." },
+    { "id": "field",    "text": "This year, I was out in the fields when it started." },
+    { "id": "froze",    "text": "So I froze. Just like everyone else." },
+    { "id": "rang",     "text": "The bell rang... and rang... and rang." },
+    { "id": "long",     "text": "It had never rung this long before." },
+    { "id": "noticed",  "text": "Then I noticed something." },
+    { "id": "facing",   "text": "Everyone in the field was frozen, facing the town." },
+    { "id": "except",   "text": "Everyone except one." },
+    { "id": "behind",   "text": "Someone standing right behind me." },
+    { "id": "smile",    "text": "And he was smiling." }
+  ]
+}

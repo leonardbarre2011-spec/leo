@@ -16,7 +16,8 @@
   // fonts must be ready before canvas textures are drawn
   await document.fonts.load('40px "Caveat"');
   await document.fonts.load('900 40px "Nunito"');
-  await import('./src/scene.js');
+  const sc = new URLSearchParams(location.search).get('scene') || 'scene';
+  await import(`./src/${sc}.js`);
 </script>
 </body>
 </html>
