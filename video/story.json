@@ -1,0 +1,22 @@
+{
+  "voice": "fr-FR-HenriNeural",
+  "rate": "+6%",
+  "shots": [
+    { "id": "village",   "text": "Dans mon village, il y a un puits." },
+    { "id": "deep",      "text": "Il est tellement profond que personne n'en a jamais vu le fond." },
+    { "id": "bread",     "text": "Chaque matin, depuis plus de cent ans, on y descend un seau rempli de pain." },
+    { "id": "empty",     "text": "Et chaque soir, quand on le remonte... il est vide." },
+    { "id": "me",        "text": "Cette année, c'est moi qui ai été choisi." },
+    { "id": "elders",    "text": "Les anciens m'ont donné une seule règle." },
+    { "id": "stone",     "text": "Elle est gravée sur la pierre du puits." },
+    { "id": "rule",      "text": "Ne jamais regarder en bas." },
+    { "id": "days",      "text": "Le premier jour, tout s'est bien passé. Le deuxième aussi." },
+    { "id": "stuck",     "text": "Mais le troisième soir, la corde a refusé de remonter." },
+    { "id": "pull",      "text": "Il a fallu tout le village pour tirer dessus." },
+    { "id": "out",       "text": "Le seau est enfin sorti." },
+    { "id": "key",       "text": "À l'intérieur, pas de pain. Juste une vieille clé." },
+    { "id": "tag",       "text": "Avec une étiquette, où il était écrit :" },
+    { "id": "note",      "text": "Merci. Demain, c'est vous qui descendez." },
+    { "id": "night",     "text": "Cette nuit-là... j'ai regardé en bas." }
+  ]
+}
