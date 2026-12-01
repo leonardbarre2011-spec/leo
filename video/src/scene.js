@@ -298,7 +298,7 @@ const SHOTS = {
   bread(t, T, u) {
     applyPreset('morning', V(0, 0, 0)); focusExtent = 8;
     bucket.visible = true; bread.visible = true; bucket.position.copy(BUCKET_RIM); bucket.rotation.y = 0.4;
-    me.visible = true; me.position.set(1.4, 0, 3.0); me.rotation.y = -2.6; B.pose(me, 'idle', t); meFace('smile');
+    me.visible = true; me.position.set(0.6, 0, -2.4); me.rotation.y = 0.1; B.pose(me, 'idle', t); meFace('smile');
     const c = BUCKET_RIM.clone().add(V(0, 0.4, 0));
     cam(V(1.5, 1.85, 3.4), V(-0.7, 1.75, 3.2), c, c, u, 40);
     dof(camera.position.distanceTo(c), 0.012, 0.012);

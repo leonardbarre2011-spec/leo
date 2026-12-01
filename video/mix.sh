@@ -17,10 +17,10 @@ filt.append("".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0
 subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt),
                        "-map", "[out]", "-ac", "2", "build/voice.wav"])
 EOF
-ls $B/parts/*.mp4 | sort | sed "s/^/file '/; s/$/'/; s#build/##" > $B/parts.txt
+echo "file '${VIDEO:-frames.mp4}'" > $B/parts.txt
 sed -i "s#file '#file '#" $B/parts.txt
 ffmpeg -y -loglevel error -f concat -safe 0 -i $B/parts.txt -c copy $B/video_raw.mp4
 ffmpeg -y -loglevel error -i $B/video_raw.mp4 -i $B/voice.wav -i $B/music.wav \
-  -filter_complex "[1:a]highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=1.6,asplit=2[v][v2];[2:a]volume=0.55[m];[m][v]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a];[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.4[vv]" \
-  -map "[vv]" -map "[a]" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart le-puits.mp4
+  -filter_complex "[1:a]highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=1.6,asplit=2[v][v2];[2:a]volume=0.55[m];[m][v]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[md];[md][v2]amix=inputs=2:normalize=0,volume=1.75,alimiter=limit=0.95[a];[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.4[vv]" \
+  -map "[vv]" -map "[a]" -c:v libx264 -preset slow -crf 24 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart le-puits.mp4
 echo done: le-puits.mp4
