@@ -495,11 +495,40 @@ C["thermo"] = lambda: [
     (piano(seg(tw(17, 1), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(17, 1), 0.35), (trombone(), tw(18, 8), 0.3), (pop(), tw(19), 0.5),
 ]
 
+C["moon"] = lambda: [
+    (beat(96, seg(0, tw(4)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (shimmer(1.4), tw(0, 7), 0.35), (taps(10, 0.12), tw(1), 0.3), (taps(12, 0.08), tw(1, 10), 0.3), (bell(660, 0.8), tw(2), 0.25),
+    (trombone(), tw(3, 6), 0.25), (hum(seg(tw(4), tw(4, 4))), tw(4), 0.3), (bigpop(), tw(4, 4), 0.6), (taps(14, 0.05), tw(4, 7), 0.4), (whoosh(1.6, False), tw(5), 0.5),
+    (boom(), tw(6, 1), 0.8), (clang(), tw(6, 1), 0.4), (boom(), tw(6, 5) + 0.15, 0.8), (boom(), tw(6, 8) + 0.2, 0.8), (clang(), tw(6, 8) + 0.2, 0.5),
+    (beat(140, seg(tw(7), tw(13, 8)), 'trap', 45, (0, 1, 5, 7, 8)), tw(7), 0.3), (jet(seg(tw(7), tw(13, 8))), tw(7), 0.2), (boing(0.5), tw(8), 0.35), (clang(), tw(8, 4) + 0.4, 0.4),
+    (whoosh(0.6), tw(11) + 0.4, 0.5), (scratch(), tw(12), 0.4), (bigpop(), tw(12, 7) + 0.3, 0.4), (cheer(0.8), tw(12, 7), 0.25), (scratch(), tw(13), 0.6),
+    (crickets(seg(tw(13, 8), tw(14))), tw(13, 8), 0.35), (taps(16, 0.1), tw(14), 0.3),
+    (piano(seg(tw(15), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(15), 0.35), (clang(), tw(15, 5), 0.3), (trombone(), tw(16, 4), 0.25), (pop(), tw(17), 0.5),
+]
+
+C["faucet"] = lambda: [
+    (beat(100, seg(0, tw(6)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (bubbles(1.4), tw(0, 7), 0.3), (shimmer(1.2), tw(1), 0.3), (zipper(0.4), tw(2), 0.4), (breeze(1.0), tw(2, 3), 0.3),
+    (zipper(0.6), tw(2, 5), 0.4), (boom(), tw(2, 8) + 0.1, 0.6), (boom(), tw(2, 8) + 0.6, 0.5), (cheer(1.2), tw(3), 0.25), (steps(1.2, 3), tw(4), 0.3), (trombone(), tw(5), 0.2),
+    (zipper(1.2), tw(6), 0.5), (splash(), tw(6, 6), 0.8), (beat(132, seg(tw(6, 6), tw(14)), 'trap', 43, (0, 1, 5, 7, 8)), tw(6, 6), 0.3), (bubbles(3.0), tw(7), 0.4), (splash(), tw(8), 0.4), (boing(0.6), tw(9), 0.3),
+    (clang(), tw(10, 5) + 0.35, 0.7), (splash(), tw(10, 5) + 0.4, 0.6), (steps(1.6, 6), tw(11), 0.35), (bigpop(), tw(12), 0.5), (zipper(0.6), tw(13), 0.4), (zipper(0.6), tw(13) + 0.6, 0.4), (zipper(0.6), tw(13) + 1.2, 0.4),
+    (shimmer(1.6), tw(14), 0.5), (cheer(1.6), tw(14, 3), 0.4), (piano(seg(tw(15), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(15), 0.35),
+    (plink(), tw(16), 0.5), (plink(), tw(16, 7) + 0.7, 0.6), (pop(), tw(17), 0.5),
+]
+
+C["fan"] = lambda: [
+    (beat(104, seg(0, tw(5)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (breeze(seg(0, tw(5))), 0.0, 0.2), (shimmer(1.2), tw(0, 7), 0.3), (click(), tw(1, 5), 0.5), (click(), tw(1, 6), 0.5), (click(), tw(1, 8), 0.5),
+    (cheer(1.0), tw(2, 4), 0.2), (hum(seg(tw(3), tw(5))), tw(3), 0.3), (bell(1200, 0.5), tw(3, 8), 0.25),
+    (click(), tw(5) + 0.2, 0.9), (jet(seg(tw(5) + 0.2, tw(13))), tw(5) + 0.2, 0.45), (beat(140, seg(tw(5, 1), tw(13)), 'trap', 45, (0, 1, 5, 7, 8)), tw(5, 1), 0.3), (breeze(seg(tw(5, 1), tw(13))), tw(5, 1), 0.5),
+    (boing(0.5), tw(6, 5), 0.3), (boing(0.5), tw(6, 5) + 0.4, 0.3), (whoosh(0.8), tw(6, 8) + 0.3, 0.4), (whoosh(1.2), tw(7), 0.4), (scrape(), tw(8), 0.5), (scrape(), tw(8) + 1.0, 0.4),
+    (steps(1.6, 2), tw(10), 0.35), (clang(), tw(12) + 0.4, 0.5), (bigpop(), tw(12) + 0.45, 0.5), (slide(400, 60, 1.6), tw(13), 0.4),
+    (piano(seg(tw(13, 4), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(13, 4), 0.35), (boing(0.4), tw(14), 0.3), (pop(), tw(14, 6) + 0.6, 0.5),
+    (clang(), tw(16, 3) + 0.4, 0.5), (pop(), tw(17), 0.5),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
