@@ -18,10 +18,25 @@ BUILD = os.path.join(HERE, "..", "build", EP)
 os.makedirs(BUILD, exist_ok=True)
 
 
+# per-line special voices: "[ice] text" (squeaky alien ice cream), "[huss] text" (deep deity)
+TAGS = {"ice": ("en-US-AnaNeural", "+25%", "+60Hz"), "huss": ("en-US-GuyNeural", "-5%", "-25Hz")}
+FX = {"ice": "aecho=0.8:0.6:60:0.35", "huss": "aecho=0.8:0.7:90:0.3,bass=g=6"}
+
+
+def split_tag(text):
+    if text.startswith("[") and "]" in text:
+        tag = text[1:text.index("]")]
+        if tag in TAGS:
+            return tag, text[text.index("]") + 1:].strip()
+    return None, text
+
+
 async def tts_line(i, text):
     mp3 = os.path.join(BUILD, f"line{i:02d}.mp3")
     words = []
-    c = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="WordBoundary")
+    tag, text = split_tag(text)
+    voice, rate, pitch = TAGS[tag] if tag else (VOICE, RATE, "+0Hz")
+    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     with open(mp3, "wb") as f:
         async for ch in c.stream():
             if ch["type"] == "audio":
@@ -58,7 +73,8 @@ async def main():
             if not (os.path.exists(cache) and json.load(open(cache)).get("text") == line):
                 raise RuntimeError(f"TTS failed for line {i}: {line}")
         wav = mp3.replace(".mp3", ".wav")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
+        tag, _ = split_tag(line)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3] + (["-af", FX[tag]] if tag else []) + ["-ar", str(SR), "-ac", "1", wav], check=True)
         d = dur(wav)
         for w in words:
             allw.append({"w": w["w"], "t0": t + w["t0"], "t1": t + w["t1"], "line": i})
