@@ -48,6 +48,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Le ciel est une télé géante : le logo de l'économiseur d'écran n'a jamais touché le coin (Gary débranche le ciel) | `output/in-this-town-sky.mp4` | 59 s |
 | Clavier géant sur la place (copier / coller / annuler) : Gary se colle 200 fois | `output/in-this-town-keyboard.mp4` | 53 s |
 | (Enfants) Une machine à bulles géante : un petit oiseau fait tout éclater, puis la plus grosse bulle du monde | `output/in-this-town-bubble.mp4` | 49 s |
+| (Court, 18 s) Les nuages sont en barbe à papa ; Gary mange un gris : pluie de lait chocolaté | `output/in-this-town-candy.mp4` | 18 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -91,7 +92,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg

@@ -613,11 +613,17 @@ C["bubble"] = lambda: [
     (trombone(), tw(17), 0.25), (bell(1320, 0.8), tw(18), 0.3), (pop(), tw(19, 3), 0.7), (cheer(1.2), tw(19, 5), 0.35), (pop(), tw(20), 0.5), (pop(), tw(21), 0.4),
 ]
 
+C["candy"] = lambda: [
+    (beat(112, seg(0, D['duration'] + 0.8), 'chill', 52, (0, 2, 4, 7, 9)), 0.0, 0.26), (piano(seg(0, tw(3)), 64, ((0, 4, 7), (5, 9, 12)), 0.5), 0.0, 0.25), (shimmer(1.2), tw(0, 5), 0.3),
+    (boing(0.4), tw(1, 5), 0.4), (bigpop(), tw(1, 5) + 0.65, 0.5), (boing(0.4), tw(2), 0.35), (plink(), tw(2) + 0.7, 0.5), (boing(0.4), tw(2, 5), 0.35), (plink(), tw(2, 5) + 0.7, 0.5),
+    (slide(500, 200, 1.0), tw(3), 0.3), (boing(0.4), tw(4), 0.4), (bigpop(), tw(4) + 0.65, 0.5), (trombone(), tw(4) + 0.8, 0.25), (bubbles(2.4), tw(5), 0.4), (cheer(1.0), tw(6, 1), 0.25), (pop(), tw(7), 0.5),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard", "bubble") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard", "bubble", "candy") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))

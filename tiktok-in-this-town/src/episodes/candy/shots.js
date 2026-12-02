@@ -17,7 +17,7 @@ export default function (A) {
     { col: '#ffb3d9', emi: '#ff70a6', p: H(-8, 4, 15) }, { col: '#a8d8ff', emi: '#4aa3ff', p: H(8, 8, 16) }, { col: '#ffb3d9', emi: '#ff70a6', p: H(10, -10, 18) },
     { col: '#a8d8ff', emi: '#4aa3ff', p: H(-12, -12, 19) }, { col: '#e0c8ff', emi: '#c77dff', p: H(0, -24, 20) },
   ].map((c, i) => { const g = mkCloud(c.col, c.emi, i + 3); g.position.set(...c.p); g.home = c.p; return g; });
-  const gray = mkCloud('#8a8f9a', '#3a3f4a', 99, 11); const GP = H(2, 14, 15); gray.position.set(...GP); gray.home = GP;
+  const gray = mkCloud('#8a8f9a', '#3a3f4a', 99, 11); const GP = H(12, -2, 16); gray.position.set(...GP); gray.home = GP;
   const drift = (t) => [...CL, gray].forEach((g, i) => { g.position.set(g.home[0] + Math.sin(t * 0.4 + i) * 0.8, g.home[1] + Math.sin(t * 0.9 + i) * 0.3, g.home[2]); g.puffs.forEach(p => (p.visible = true)); });
   // chocolate milk rain (only on Gary)
   const choco = (() => { const n = 70; const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 0.7, 5), new THREE.MeshStandardMaterial({ color: '#7a4a2a', roughness: 0.2, emissive: '#3a1a0a', emissiveIntensity: 0.2 }), n); im.frustumCulled = false; prop(im); scene.add(im); const r = rand(7); const d = Array.from({ length: n }, () => [(r() - 0.5) * 5, (r() - 0.5) * 3, r()]); const m4 = new THREE.Matrix4(); im.update = (t, o, h) => { im.visible = true; d.forEach(([x, z, ph], i) => { const k = (t * 10 / h + ph) % 1; m4.makeTranslation(o[0] + x, o[1] - k * h, o[2] + z); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; }; return im; })();
@@ -37,18 +37,18 @@ export default function (A) {
   S(tw(0, 5), st({ set(lt, u, t) { drift(t); }, cam: u => ({ p: H(0, 34, 3), l: H(0, 0, mix(10, 18, ease(u))), fov: 62 }), overlay: pop('COTTON CANDY', 0.5, 0.78, -0.06, 0.85, '#ff70a6') }));
   // L1 jump and bite
   S(tw(1), st({ set(lt, u, t) { drift(t); play(t); }, cam: u => ({ p: H(mix(-6, 4, u), 30, 8), l: H(0, 4, 9), fov: 58 }), overlay: pop('HUNGRY?', 0.5, 0.2, -0.06, 0.9, '#ffffff') }));
-  S(tw(1, 5), st({ set(lt, u, t) { drift(t); jumpBite(hero, CL[0], 4, lt, 0.05, 0.9); }, cam: () => { const g = CL[0].home; return { p: [g[0] + 4, g[1] - 4, g[2] + 14], l: [g[0], g[1] - 4, g[2]], fov: 54 }; }, overlay: (ctx, lt, W, H, SC) => pop('CHOMP', 0.5, 0.2, -0.08, 1.1, '#ffd23f')(ctx, lt - 0.5, W, H, SC) }));
+  S(tw(1, 5), st({ set(lt, u, t) { drift(t); jumpBite(hero, CL[0], 4, lt, 0.0, 1.3); }, cam: () => { const g = CL[0].home; return { p: [g[0] + 4, g[1] - 4, g[2] + 14], l: [g[0], g[1] - 4, g[2]], fov: 54 }; }, overlay: (ctx, lt, W, H, SC) => pop('CHOMP', 0.5, 0.2, -0.08, 1.1, '#ffd23f')(ctx, lt - 0.5, W, H, SC) }));
   // L2 strawberry / blueberry
-  S(tw(2), st({ set(lt, u, t) { drift(t); const c = kids[0]; jumpBite(c, CL[0], 2, lt, 0, 0.9); }, cam: () => { const g = CL[0].home; return { p: [g[0] - 3, g[1] - 1, g[2] + 9], l: [g[0] - 1, g[1] - 1.5, g[2]], fov: 52 }; }, overlay: pop('STRAWBERRY', 0.5, 0.2, -0.06, 0.9, '#ff70a6') }));
-  S(tw(2, 5), st({ set(lt, u, t) { drift(t); const c = kids[1]; jumpBite(c, CL[1], 5, lt, 0, 0.9, 'grin', crumbsB); }, cam: () => { const g = CL[1].home; return { p: [g[0] + 3, g[1] - 1, g[2] + 9], l: [g[0] + 1, g[1] - 1.5, g[2]], fov: 52 }; }, overlay: pop('BLUEBERRY', 0.5, 0.2, 0.06, 0.9, '#4aa3ff') }));
+  S(tw(2), st({ set(lt, u, t) { drift(t); const c = kids[0]; jumpBite(c, CL[0], 2, lt, 0, 1.4); }, cam: () => { const g = CL[0].home; return { p: [g[0] - 3, g[1] - 1, g[2] + 9], l: [g[0] - 1, g[1] - 1.5, g[2]], fov: 52 }; }, overlay: pop('STRAWBERRY', 0.5, 0.2, -0.06, 0.9, '#ff70a6') }));
+  S(tw(2, 5), st({ set(lt, u, t) { drift(t); const c = kids[1]; jumpBite(c, CL[1], 5, lt, 0, 1.4, 'grin', crumbsB); }, cam: () => { const g = CL[1].home; return { p: [g[0] + 3, g[1] - 1, g[2] + 9], l: [g[0] + 1, g[1] - 1.5, g[2]], fov: 52 }; }, overlay: pop('BLUEBERRY', 0.5, 0.2, 0.06, 0.9, '#4aa3ff') }));
   // L3 never the gray ones
   S(tw(3), st({ set(lt, u, t) { drift(t); }, cam: u => ({ p: [GP[0] + 2, GP[1] - 8, GP[2] + mix(18, 12, ease(u))], l: GP, fov: 50 }), overlay: K.all(K.vignette('rgba(40,40,60,0.55)'), pop('NEVER!', 0.5, 0.2, -0.06, 1.1, '#ff4d6d')) }));
   // L4 Gary ate a gray one
-  S(tw(4), st({ set(lt, u, t) { drift(t); jumpBite(gary, gray, 6, lt, 0.05, 0.9, 'grin', crumbsG); }, cam: () => ({ p: [GP[0] + 5, GP[1] - 5, GP[2] + 14], l: [GP[0], GP[1] - 4, GP[2]], fov: 54 }), overlay: (ctx, lt, W, H, SC) => pop('GULP', 0.5, 0.2, 0.06, 1.1, '#9aa0aa')(ctx, lt - 0.5, W, H, SC) }));
+  S(tw(4), st({ set(lt, u, t) { drift(t); jumpBite(gary, gray, 6, lt, 0, 1.3, 'grin', crumbsG); }, cam: () => ({ p: [GP[0] + 5, GP[1] - 5, GP[2] + 14], l: [GP[0], GP[1] - 4, GP[2]], fov: 54 }), overlay: (ctx, lt, W, H, SC) => pop('GULP', 0.5, 0.2, 0.06, 1.1, '#9aa0aa')(ctx, lt - 0.5, W, H, SC) }));
   // L5 chocolate milk rain, only on Gary
   const soaked = (t, face = 'shock') => { pose(gary, { pos: [GP[0], 0.1, GP[2] + 1], rot: 0, face }); const p = gray.position; gray.puffs[6].visible = false; choco.update(t, [GP[0], p.y - 1, GP[2] + 1], p.y - 1); puddle.visible = true; puddle.position.set(GP[0], 0.13, GP[2] + 1); puddle.scale.setScalar(2.6); };
   S(tw(5), st({ set(lt, u, t) { drift(t); soaked(t, 'shock'); }, cam: headCam(gary, 6, 0.8, 1.6, 50), overlay: pop('CHOCOLATE MILK', 0.5, 0.2, -0.06, 0.8, '#a0602a') }));
-  S(tw(5, 4), st({ set(lt, u, t) { drift(t); soaked(t, 'tired'); kids.forEach((c, i) => { pose(c, { pos: H(-12 + i * 4.5, 22 + (i % 2) * 2), rot: Math.PI - (i - 2.5) * 0.15, face: 'grin' }); }); }, cam: u => ({ p: H(0, 40, 8), l: H(0, 16, 6), fov: 58 }), overlay: pop('ONLY GARY', 0.5, 0.2, 0.06, 0.95, '#ffffff') }));
+  S(tw(5, 7), st({ set(lt, u, t) { drift(t); soaked(t, 'tired'); kids.forEach((c, i) => { pose(c, { pos: H(-12 + i * 4.5, 22 + (i % 2) * 2), rot: Math.PI - (i - 2.5) * 0.15, face: 'grin' }); }); }, cam: u => ({ p: H(-2, 38, 9), l: H(6, 6, 5), fov: 58 }), overlay: pop('ONLY GARY', 0.5, 0.2, 0.06, 0.95, '#ffffff') }));
   // L6 he looks happy
   S(tw(6), st({ set(lt, u, t) { drift(t); soaked(t, 'grin'); V2.talker(gary, t, 0.2 + Math.abs(Math.sin(t * 8)) * 0.4, 'happy', 'both', 3); gary.head.rotation.x = -0.35; }, cam: headCam(gary, 4.6, -0.6, 0.6, 46), overlay: pop('YUM', 0.5, 0.2, -0.06, 1.1, '#ffd23f') }));
   // L7 CTA
