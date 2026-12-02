@@ -44,6 +44,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Creepy : à 3 h du matin toutes les portes changent de place | `output/in-this-town-doors.mp4` | 53 s |
 | Creepy : quand la sirène sonne, interdit de cligner des yeux (les statues bougent) | `output/in-this-town-blink.mp4` | 48 s |
 | Chaque « non » fait grandir tes pieds (Max ne dit jamais non) | `output/in-this-town-feet.mp4` | 59 s |
+| Chaque plainte fait pousser un nuage de pluie au-dessus de ta tête (tempête du lundi, compliments = soleils) | `output/in-this-town-cloud.mp4` | 60 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -87,7 +88,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
