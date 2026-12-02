@@ -582,11 +582,32 @@ C["cloud"] = lambda: [
     (trombone(), tw(20) + 0.9, 0.25), (bigpop(), tw(20, 5) + 0.4, 0.5), (breeze(1.4), tw(21), 0.25), (pop(), tw(22), 0.5),
 ]
 
+C["sky"] = lambda: [
+    (beat(100, seg(0, tw(8)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (shimmer(1.2), tw(0, 7), 0.3), (bell(880, 1.0), tw(1, 4), 0.25), (click(), tw(1, 7) + 0.35, 0.6), (hum(seg(tw(1, 7), tw(6))), tw(1, 7), 0.15),
+    (boing(0.4), tw(2), 0.3), (boing(0.4), tw(2, 4), 0.3), (boing(0.4), tw(3, 11) + 0.55, 0.3), (trombone(), tw(4, 5), 0.25), (bigpop(), tw(6, 8) + 0.3, 0.4), (kaching(), tw(7, 8), 0.3),
+    (steps(1.0, 4), tw(8), 0.3), (boom(), tw(8, 5) + 0.35, 0.5), (clang(), tw(9) + 0.1, 0.5), (hiss(seg(tw(9, 2), tw(13))), tw(9, 2) + 0.2, 0.3), (flap(1.2), tw(11), 0.3), (zipper(0.6), tw(11, 7), 0.4),
+    (click(), tw(12, 5), 0.6), (click(), tw(12, 5) + 0.25, 0.6), (breeze(seg(tw(13), tw(14))), tw(13), 0.25), (steps(2.4, 4), tw(13), 0.3), (click(), tw(14) + 0.8, 0.8), (shimmer(1.4), tw(14) + 0.8, 0.4),
+    (piano(seg(tw(15), tw(16)), 60, ((0, 4, 7), (5, 9, 12)), 0.7), tw(15), 0.35), (cheer(1.6), tw(15, 5), 0.4),
+    (hum(seg(tw(16), tw(17))), tw(16), 0.25), (boing(0.5), tw(17) + 0.5, 0.4), (boom(), tw(17) + 0.5, 0.5), (cheer(2.0), tw(17) + 0.6, 0.5), (whoosh(0.6), tw(18) + 0.1, 0.4), (bigpop(), tw(18, 4), 0.4),
+    (beat(108, seg(tw(19), D['duration'] + 0.8), 'chill', 52, (0, 2, 4, 7, 9)), tw(19), 0.28), (boom(), tw(20) + 0.6, 0.4), (pop(), tw(21), 0.5), (pop(), tw(22), 0.4),
+]
+
+C["keyboard"] = lambda: [
+    (beat(104, seg(0, tw(6)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.28), (shimmer(1.0), tw(0, 4), 0.3), (click(), tw(1, 4) + 0.05, 0.7), (click(), tw(1, 4) + 0.15, 0.7), (click(), tw(1, 6) + 0.05, 0.7), (click(), tw(1, 6) + 0.15, 0.7),
+    (click(), tw(1, 9) + 0.05, 0.7), (click(), tw(1, 9) + 0.15, 0.7), (boing(0.4), tw(2), 0.3), (boing(0.4), tw(2, 1), 0.3), (boing(0.4), tw(2, 3), 0.3), (click(), tw(3, 3), 0.7), (click(), tw(3, 3) + 0.4, 0.7), (bigpop(), tw(3, 5) + 0.05, 0.5),
+    (pop(), tw(4, 8), 0.3), (pop(), tw(4, 8) + 0.2, 0.3), (pop(), tw(4, 8) + 0.4, 0.3), (pop(), tw(4, 8) + 0.6, 0.3), (clang(), tw(5) + 0.55, 0.5), (zipper(0.6), tw(5, 2) + 0.25, 0.4),
+    (bell(330, 1.0), tw(6), 0.25), (shimmer(0.8), tw(6, 4), 0.4), (click(), tw(7) + 0.3, 0.7), (beat(130, seg(tw(8), tw(17)), 'trap', 43, (0, 1, 5, 7, 8)), tw(8), 0.28),
+    (bigpop(), tw(8), 0.4), (bigpop(), tw(8, 3), 0.4), (bigpop(), tw(8, 5), 0.4), (cheer(1.4), tw(9), 0.35), (taps(6, 0.12), tw(10), 0.4), (trombone(), tw(10, 4), 0.25), (cheer(1.2), tw(11), 0.3),
+    (steps(1.6, 7), tw(12), 0.35), (scratch(), tw(13), 0.5), (steps(1.0, 7), tw(13, 5), 0.3), (boom(), tw(14, 4), 0.4), (click(), tw(15) + 0.4, 0.7), (zipper(0.3), tw(15, 3) + 0.2, 0.4),
+    (zipper(0.3), tw(16) + 0.35, 0.4), (zipper(0.3), tw(16) + 0.9, 0.4), (zipper(1.0), tw(17) + 0.1, 0.4),
+    (piano(seg(tw(18), D['duration'] + 0.8), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.8), tw(18), 0.35), (plink(), tw(19, 3), 0.4), (cheer(1.2), tw(20, 3), 0.3), (pop(), tw(21), 0.5), (pop(), tw(22), 0.4),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
