@@ -19,7 +19,7 @@ os.makedirs(BUILD, exist_ok=True)
 
 
 # per-line special voices: "[ice] text" (squeaky alien ice cream), "[huss] text" (deep deity)
-TAGS = {"ice": ("en-US-AnaNeural", "+25%", "+60Hz"), "huss": ("en-US-GuyNeural", "-5%", "-25Hz")}
+TAGS = {"ice": ("en-US-AnaNeural", "+25%", "+60Hz"), "huss": ("en-US-GuyNeural", "-5%", "-25Hz"), "baby": ("en-US-AnaNeural", "-5%", "+45Hz")}
 FX = {"ice": "aecho=0.8:0.6:60:0.35", "huss": "aecho=0.8:0.7:90:0.3,bass=g=6"}
 
 
@@ -74,7 +74,7 @@ async def main():
                 raise RuntimeError(f"TTS failed for line {i}: {line}")
         wav = mp3.replace(".mp3", ".wav")
         tag, _ = split_tag(line)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3] + (["-af", FX[tag]] if tag else []) + ["-ar", str(SR), "-ac", "1", wav], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3] + (["-af", FX[tag]] if tag in FX else []) + ["-ar", str(SR), "-ac", "1", wav], check=True)
         d = dur(wav)
         for w in words:
             allw.append({"w": w["w"], "t0": t + w["t0"], "t1": t + w["t1"], "line": i})
