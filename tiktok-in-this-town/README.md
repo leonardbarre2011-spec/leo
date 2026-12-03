@@ -55,6 +55,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | L'horloge tourne à l'envers : tout le monde rajeunit (on lit l'heure dans le reflet du lac) ; mamie a 17 ans, le maire est un bébé | `output/in-this-town-backwards.mp4` | 66 s |
 | Interdit de s'asseoir : le banc géant hurle… parce qu'il est jaloux ; Max s'assoit, le banc ronronne | `output/in-this-town-bench.mp4` | 59 s |
 | Tout le monde a un nombre au-dessus de la tête : les mensonges qu'il te reste. Le mien vient d'atteindre 1 (compteurs holographiques, chapeau de mamie) | `output/in-this-town-lies.mp4` | 57 s |
+| Ma ville est construite sur le dos d'une baleine géante (monde marin immersif texturé : phare, quais, océan animé, brume) | `output/in-this-town-whale.mp4` | 57 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -98,7 +99,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
