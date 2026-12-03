@@ -19,8 +19,8 @@ os.makedirs(BUILD, exist_ok=True)
 
 
 # per-line special voices: "[ice] text" (squeaky alien ice cream), "[huss] text" (deep deity)
-TAGS = {"ice": ("en-US-AnaNeural", "+25%", "+60Hz"), "huss": ("en-US-GuyNeural", "-5%", "-25Hz"), "baby": ("en-US-AnaNeural", "-5%", "+45Hz")}
-FX = {"ice": "aecho=0.8:0.6:60:0.35", "huss": "aecho=0.8:0.7:90:0.3,bass=g=6"}
+TAGS = {"ice": ("en-US-AnaNeural", "+25%", "+60Hz"), "huss": ("en-US-GuyNeural", "-5%", "-25Hz"), "baby": ("en-US-AnaNeural", "-5%", "+45Hz"), "bench": ("en-US-GuyNeural", "-15%", "-35Hz")}
+FX = {"ice": "aecho=0.8:0.6:60:0.35", "huss": "aecho=0.8:0.7:90:0.3,bass=g=6", "bench": "aecho=0.8:0.6:120:0.4,lowpass=f=3500"}
 
 
 def split_tag(text):
