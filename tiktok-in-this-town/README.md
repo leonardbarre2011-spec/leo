@@ -53,6 +53,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | (Court, 18 s) Les glaces ne fondent pas, elles s'enfuient ; Gary achète du brocoli | `output/in-this-town-icecream.mp4` | 18 s |
 | Les glaces attaquent : cousines des keys venues d'Europe (lune de Jupiter), Huss Huss Sahur gèle, le brocoli de Gary sauve la ville (voix spéciales [ice]/[huss]) | `output/in-this-town-europa.mp4` | 61 s |
 | L'horloge tourne à l'envers : tout le monde rajeunit (on lit l'heure dans le reflet du lac) ; mamie a 17 ans, le maire est un bébé | `output/in-this-town-backwards.mp4` | 66 s |
+| Interdit de s'asseoir : le banc géant hurle… parce qu'il est jaloux ; Max s'assoit, le banc ronronne | `output/in-this-town-bench.mp4` | 59 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -96,7 +97,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg

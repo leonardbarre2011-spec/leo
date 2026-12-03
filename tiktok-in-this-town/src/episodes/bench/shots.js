@@ -28,7 +28,7 @@ export default function (A) {
   for (let i = 0; i < 5; i++) mesh(rb(BW, 1.15, 0.45, 0.15), wood, 0, 1.0 + i * 1.45, 0, backG);
   // cast-iron side frames with scrolls
   const tube = (pts, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 48, r, 10), iron);
-  for (const x of [-BW / 2 + 1.2, BW / 2 - 1.2, 0]) {
+  for (const x of [-BW / 2 + 1.2, BW / 2 - 1.2]) {
     const f = new THREE.Group(); f.position.x = x; body.add(f);
     f.add(tube([[0, 0.2, 2.6], [0, 1.6, 2.2], [0, 3.4, 2.4], [0, SEAT - 0.5, 2.0]], 0.28));
     f.add(tube([[0, 0.2, -2.8], [0, 2.0, -2.6], [0, SEAT - 0.5, -2.6], [0, SEAT + 3, -3.4], [0, SEAT + 7.6, -4.4]], 0.3));
@@ -90,7 +90,7 @@ export default function (A) {
   // L1 giant bench
   S(tw(1), pl({ set(lt, u, t) { benchFace('look', t); }, cam: orbit([BN[0], 6, BN[2]], 34, 9, 0.9, 1.9, 54, 7), overlay: (ctx, lt, W, H, SC) => pop('GIANT BENCH', 0.5, 0.2, -0.06, 0.9, '#c9a227')(ctx, lt - (tw(1, 9) - tw(1)), W, H, SC) }));
   // L2 someone sits anywhere -> bench screams
-  S(tw(2), pl({ set(lt, u, t) { benchFace('idle', t); const c = folk[3]; crate.visible = true; crate.position.set(...H(14, 22, 0.8)); const k = clamp((lt - 0.3) / 0.5); pose(c, { pos: H(14, 23.6), rot: Math.PI, face: 'smile', sit: k > 0.5 }); c.root.position.y += k > 0.5 ? -0.6 : 0; }, cam: () => ({ p: H(10, 32, 5), l: H(14, 22, 3), fov: 50 }), overlay: pop('SOMEONE SITS…', 0.5, 0.2, -0.06, 0.8, '#ffffff') }));
+  S(tw(2), pl({ set(lt, u, t) { benchFace('idle', t); const c = folk[3]; crate.visible = true; crate.position.set(...H(3, 30, 0.8)); const k = clamp((lt - 0.3) / 0.5); pose(c, { pos: H(3, 31.6), rot: Math.PI, face: 'smile', sit: k > 0.5 }); c.root.position.y += k > 0.5 ? -0.6 : 0; }, cam: () => ({ p: H(0, 22, 5), l: H(3, 31, 3), fov: 50 }), overlay: pop('SOMEONE SITS…', 0.5, 0.2, -0.06, 0.8, '#ffffff') }));
   S(tw(2, 8), pl({ set(lt, u, t) { benchFace('scream', t, clamp(lt / 0.2)); standAll(t, 'shock', ears); }, cam: benchCam(34, 4, 0, 54), shake: 0.15 }));
   // L3 SQUEEEEAK
   S(tw(3), pl({ set(lt, u, t) { benchFace('scream', t); }, cam: benchCam(16, 1, 0, 50), shake: 0.3, overlay: K.all(K.flash(0, 0.2), pop('SQUEEEEAK!', 0.5, 0.82, -0.06, 1.0, '#ff4d6d')) }));
@@ -101,7 +101,7 @@ export default function (A) {
   S(tw(5, 3), pl({ set(lt, u, t) { benchFace('idle', t); folk.slice(3, 6).forEach((c, i) => { pose(c, { pos: H(-6 + i * 4, 18), rot: 0.1, face: 'sleep' }); c.root.rotation.z = Math.sin(t * 1.4 + i) * 0.06; c.head.rotation.z = 0.3; }); }, cam: () => ({ p: H(-2, 27, 5), l: H(-2, 18, 4.5), fov: 50 }), overlay: K.all(pop('SLEEP', 0.5, 0.2, -0.06, 1.0, '#9fd8ff'), pop('Zzz', 0.72, 0.36, 0.1, 0.8, '#ffffff')) }));
   S(tw(5, 6), pl({ set(lt, u, t) { benchFace('idle', t); pose(grandma, { pos: H(-4, 16), rot: 0.3, face: 'smile' }); grandma.legR.rotation.x = -1.4; grandma.armL.rotation.x = -1.3; grandma.armR.rotation.x = -1.3; grandma.armL.rotation.z = 0.3; grandma.armR.rotation.z = -0.3; grandma.root.rotation.z = Math.sin(t * 3) * 0.05; needles.visible = true; needles.position.copy(wpos(grandma.body, [0, 2.8, 1.6])); needles.rotation.set(0, 0.3, Math.sin(t * 12) * 0.15); }, cam: () => ({ p: H(-1, 25, 5), l: H(-4, 16, 4), fov: 48 }), overlay: K.all(pop('KNIT', 0.5, 0.2, -0.06, 1.0, '#ff6a9a'), (ctx, lt, W, H, SC) => pop('ONE LEG', 0.5, 0.3, 0.08, 0.9, '#ffffff')(ctx, lt - 0.9, W, H, SC)) }));
   // L6 Gary sat on a rock -> screamed for three days
-  S(tw(6), pl({ set(lt, u, t) { benchFace('idle', t); rock.visible = true; rock.position.set(...H(12, 16, 0.6)); const k = clamp((lt - 0.5) / 0.4); pose(gary, { pos: H(12, 17.4), rot: Math.PI, face: k > 0.5 ? 'shock' : 'tired', sit: k > 0.5 }); gary.root.position.y -= k > 0.5 ? 0.6 : 0; }, cam: () => ({ p: H(9, 25, 4), l: H(12, 16, 2.5), fov: 50 }), overlay: pop('OOPS', 0.5, 0.2, -0.06, 1.0, '#ffffff') }));
+  S(tw(6), pl({ set(lt, u, t) { benchFace('idle', t); rock.visible = true; rock.position.set(...H(-3, 26, 0.6)); const k = clamp((lt - 0.5) / 0.4); pose(gary, { pos: H(-3, 27.4), rot: Math.PI, face: k > 0.5 ? 'shock' : 'tired', sit: k > 0.5 }); gary.root.position.y -= k > 0.5 ? 0.6 : 0; }, cam: () => ({ p: H(-6, 18, 4), l: H(-3, 27, 2.5), fov: 50 }), overlay: pop('OOPS', 0.5, 0.2, -0.06, 1.0, '#ffffff') }));
   S(tw(6, 8), pl({ set(lt, u, t) { benchFace('scream', t); standAll(t, 'shock', ears); }, cam: benchCam(28, 8, 8, 56), shake: 0.2, overlay: (ctx, lt, W, H, SC) => pop(`${Math.min(3, 1 + Math.floor(lt / 0.5))} DAYS`, 0.5, 0.2, 0, 1.0, '#ff4d6d')(ctx, 0.5, W, H, SC) }));
   // L7 nobody knows why
   S(tw(7), pl({ set(lt, u, t) { benchFace('look', t); standAll(t, 'tired'); folk.forEach((c, i) => (c.head.rotation.y = Math.sin(t * 2 + i) * 0.4)); }, cam: u => ({ p: H(mix(-8, 8, u), -2, 6), l: H(0, 10, 5), fov: 56 }), overlay: pop('WHY?', 0.5, 0.2, -0.06, 1.0, '#ffffff') }));
@@ -129,7 +129,7 @@ export default function (A) {
   S(tw(17), ni({ set(lt, u, t) { benchFace(lt > 0.3 ? 'smile' : 'idle', t); sitBench(hero, 0, 'smile'); }, cam: benchCam(16, 2, 3, 50), overlay: (ctx, lt, W, H, SC) => pop('SMILE', 0.5, 0.2, -0.06, 1.0, '#ffd23f')(ctx, lt - 0.3, W, H, SC) }));
   S(tw(17, 4), ni({ set(lt, u, t) { benchFace('smile', t); sitBench(hero, 0, 'grin'); hearts.update(lt % 1.4, FACE().toArray()); }, cam: u => ({ p: H(mix(6, 10, u), 14, 6), l: H(0, -8, 6), fov: 52 }), overlay: pop('LIKE A CAT', 0.5, 0.2, 0.06, 0.9, '#ff70a6') }));
   // L18 purrrr
-  S(tw(18), ni({ set(lt, u, t) { benchFace('smile', t); sitBench(hero, 0, 'grin'); hearts.update(lt % 1.4, FACE().toArray()); }, cam: benchCam(10, 0, 0, 46), shake: 0.04, overlay: pop('PURRRR', 0.5, 0.82, -0.06, 1.0, '#ff70a6') }));
+  S(tw(18), ni({ set(lt, u, t) { benchFace('smile', t); sitBench(hero, 0, 'grin'); hearts.update(lt % 1.4, FACE().toArray()); }, cam: benchCam(15, 3, 6, 46), shake: 0.04, overlay: pop('PURRRR', 0.5, 0.82, -0.06, 1.0, '#ff70a6') }));
   // L19 next morning: grandma, gary, whole town
   S(tw(19), { light: 'dawnB', center: SQ, span: 40, fog: [90, 600], set(lt, u, t) { benchFace('smile', t); sitBench(hero, 0, 'grin'); const k = clamp((lt - 0.4) / 0.5); if (k > 0) { pose(grandma, { pos: [BN[0] - 3, mix(0.1, SEAT - 1.8, k), mix(BN[2] + 4, BN[2] + 0.2, k)], rot: 0, face: 'grin', sit: k > 0.6 }); } }, cam: () => ({ p: H(-1, 10, 6), l: H(-1.5, -8, 5), fov: 50 }), overlay: pop('GRANDMA', 0.5, 0.2, -0.06, 0.9, '#c77dff') });
   S(tw(19, 8), { light: 'dawnB', center: SQ, span: 40, fog: [90, 600], set(lt, u, t) { benchFace('smile', t); sitBench(hero, 0, 'grin'); sitBench(grandma, -3, 'grin'); const k = clamp(lt / 0.5); pose(gary, { pos: [BN[0] + 3, mix(0.1, SEAT - 1.8, k), mix(BN[2] + 4, BN[2] + 0.2, k)], rot: 0, face: 'grin', sit: k > 0.6 }); }, cam: () => ({ p: H(2, 10, 6), l: H(0.5, -8, 5), fov: 50 }), overlay: pop('GARY', 0.5, 0.2, 0.06, 0.9, '#7dff7a') });

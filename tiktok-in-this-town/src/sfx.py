@@ -652,11 +652,20 @@ C["backwards"] = lambda: [
     (beat(108, seg(tw(20), D['duration'] + 0.8), 'chill', 52, (0, 2, 4, 7, 9)), tw(20), 0.26), (kaching(), tw(21, 6) + 0.6, 0.35), (boing(0.5), tw(22) + 1.4, 0.4),
 ]
 
+C["bench"] = lambda: [
+    (beat(100, seg(0, tw(8)), 'chill', 50, (0, 2, 4, 7, 9)), 0.0, 0.26), (shimmer(1.0), tw(1, 9), 0.3), (scrape(), tw(2) + 0.6, 0.4), (boom(), tw(2, 8), 0.4), (siren(1.2), tw(3), 0.25),
+    (steps(1.0, 3), tw(4), 0.25), (bubbles(0.8), tw(5), 0.25), (snore(1.2), tw(5, 3), 0.4), (taps(6, 0.15), tw(5, 6), 0.3), (scrape(), tw(6) + 0.7, 0.4), (boom(), tw(6, 8), 0.5), (trombone(), tw(7), 0.2),
+    (crickets(seg(tw(8), tw(14))), tw(8), 0.35), (hum(seg(tw(8), tw(15))), tw(8), 0.12), (piano(seg(tw(9), tw(14)), 48, ((0, 3, 7), (5, 8, 12), (3, 7, 10), (0, 3, 7)), 0.9), tw(9), 0.3),
+    (steps(1.6, 3), tw(10), 0.3), (piano(seg(tw(13), tw(14)), 55, ((0, 4, 7), (5, 9, 12)), 0.8), tw(13), 0.2), (scrape(), tw(15, 3), 0.5),
+    (shimmer(1.6), tw(17), 0.4), (hum(1.8), tw(18), 0.4), (piano(seg(tw(19), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.7), tw(19), 0.35),
+    (beat(108, seg(tw(19, 10), D['duration'] + 0.8), 'chill', 52, (0, 2, 4, 7, 9)), tw(19, 10), 0.24), (cheer(1.6), tw(19, 10), 0.35), (kaching(), tw(20, 12), 0.35), (pop(), tw(21), 0.5),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard", "bubble", "candy", "float", "icecream", "europa", "backwards") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard", "bubble", "candy", "float", "icecream", "europa", "backwards", "bench") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
