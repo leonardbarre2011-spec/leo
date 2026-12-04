@@ -58,6 +58,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Ma ville est construite sur le dos d'une baleine géante (monde marin immersif texturé : phare, quais, océan animé, brume) | `output/in-this-town-whale.mp4` | 57 s |
 | Ma ville est dans une boule à neige ; un enfant géant la secoue (village enneigé texturé, chambre géante) | `output/in-this-town-globe.mp4` | 43 s |
 | Ma ville est un train qui ne s'est jamais arrêté ; on tournait en rond autour de Steve, l'arbre (locomotive à vapeur texturée, plaine, montagnes) | `output/in-this-town-train.mp4` | 53 s |
+| Ma ville est au fond de l'océan, dans une bulle géante ; une pieuvre répare la fissure… et veut entrer (fond marin texturé, coraux, algues, poissons) | `output/in-this-town-bubbletown.mp4` | 55 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -101,7 +102,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale | globe | train
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale | globe | train | bubbletown
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
