@@ -709,22 +709,17 @@ C["bubbletown"] = lambda: [
     (bell(1046, 0.8), tw(17), 0.3), (trombone(), tw(18, 7), 0.25), (pop(), tw(19), 0.5),
 ]
 
-C["leaf"] = lambda: [
-    (breeze(seg(0, tw(4))), 0.0, 0.3), (piano(seg(0, tw(4)), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), 0.0, 0.3), (shimmer(1.2), tw(0, 9), 0.3),
-    (whoosh(1.4), tw(1, 4), 0.4), (cheer(1.6), tw(1, 8), 0.35), (whoosh(1.0), tw(2, 4), 0.35), (cheer(1.2), tw(2, 6), 0.3), (pop(), tw(3, 2), 0.5),
-    (slide(900, 300, 1.0), tw(4, 5), 0.35), (breeze(seg(tw(5), tw(8))), tw(5), 0.3), (boing(0.4), tw(6, 1), 0.4), (boing(0.4), tw(6, 1) + 0.35, 0.35), (scrape(), tw(6, 3), 0.4), (trombone(), tw(6, 5), 0.3),
-    (whoosh(0.6), tw(7, 1), 0.4), (piano(seg(tw(8), tw(12)), 48, ((0, 3, 7), (5, 8, 12), (3, 7, 10), (0, 3, 7)), 1.2), tw(8), 0.28), (shimmer(1.4), tw(11, 6), 0.35),
-    (breeze(seg(tw(12), tw(14))), tw(12), 0.4), (zipper(1.0), tw(13, 2), 0.35), (bell(784, 1.0), tw(13, 7), 0.35), (pop(), tw(14, 4), 0.6), (pop(), tw(14, 4) + 0.15, 0.5),
-    (slide(300, 900, 0.6), tw(15, 3), 0.3), (slide(300, 1000, 0.6), tw(15, 5), 0.3), (slide(300, 1200, 0.6), tw(15, 7), 0.35),
-    (piano(seg(tw(16), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), tw(16), 0.32), (whoosh(1.4), tw(16, 6), 0.4), (cheer(1.6), tw(16, 7), 0.35),
-    (bell(1046, 0.8), tw(17, 4), 0.3), (pop(), tw(18), 0.5),
+C["leaf"] = lambda: [  # music only: no sound effects (they broke the immersion)
+    (piano(seg(0, tw(8)), 55, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), 0.0, 0.3),
+    (piano(seg(tw(8), tw(14)), 48, ((0, 3, 7), (5, 8, 12), (3, 7, 10), (0, 3, 7)), 1.2), tw(8), 0.28),
+    (piano(seg(tw(14), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), tw(14), 0.32),
 ]
 
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
 SJ = os.path.join(B, "shots.json")
-if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard", "bubble", "candy", "float", "icecream", "europa", "backwards", "bench", "lies", "whale", "globe", "train", "bubbletown", "leaf") and os.path.exists(SJ):
+if EP in ("cows", "banana", "hypergamy", "hole", "aura", "huss", "knocker", "higher", "trend", "nostalgia", "tuesday", "forest", "scratch", "views", "sleeper", "slide", "school", "thumbs", "card", "prayer", "detector", "bar", "buffet", "remote", "thermo", "moon", "faucet", "fan", "feet", "cloud", "sky", "keyboard", "bubble", "candy", "float", "icecream", "europa", "backwards", "bench", "lies", "whale", "globe", "train", "bubbletown") and os.path.exists(SJ):
     for i, st in enumerate(json.load(open(SJ))[1:]):
         add(swish(), st - 0.08, 0.16 + 0.04 * (i % 2))
 out /= max(1.0, np.max(np.abs(out)))
