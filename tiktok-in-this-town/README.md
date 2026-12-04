@@ -59,6 +59,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Ma ville est dans une boule à neige ; un enfant géant la secoue (village enneigé texturé, chambre géante) | `output/in-this-town-globe.mp4` | 43 s |
 | Ma ville est un train qui ne s'est jamais arrêté ; on tournait en rond autour de Steve, l'arbre (locomotive à vapeur texturée, plaine, montagnes) | `output/in-this-town-train.mp4` | 53 s |
 | Ma ville est au fond de l'océan, dans une bulle géante ; une pieuvre répare la fissure… et veut entrer (fond marin texturé, coraux, algues, poissons) | `output/in-this-town-bubbletown.mp4` | 55 s |
+| Dans ma ville, chaque maison est construite sur une feuille ; à l'automne tout le monde tombe… sauf moi, à cause d'un nid (arbre géant, feuilles texturées, oiseaux qui grandissent) | `leaf` | `output/in-this-town-leaf.mp4` |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
