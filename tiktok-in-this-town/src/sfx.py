@@ -715,6 +715,12 @@ C["leaf"] = lambda: [  # music only: no sound effects (they broke the immersion)
     (piano(seg(tw(14), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.9), tw(14), 0.32),
 ]
 
+C["lava"] = lambda: [  # music only, no sound effects
+    (piano(seg(0, tw(6)), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.7), 0.0, 0.3),
+    (piano(seg(tw(6), tw(13)), 55, ((0, 3, 7), (5, 8, 12), (7, 10, 14), (0, 3, 7)), 0.6), tw(6), 0.3),
+    (piano(seg(tw(13), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.7), tw(13), 0.32),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
