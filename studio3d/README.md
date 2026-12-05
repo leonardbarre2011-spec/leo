@@ -1,4 +1,4 @@
-# studio3d — environnement 3D pour Shorts (style blocs R15)
+# studio3d — environnement 3D pour Shorts (style blocs R6)
 
 Tout est généré en code (Remotion + Three.js) : personnages, décors, effets,
 sous-titres et synchro audio. Une vidéo = un dossier dans `src/videos/`.
@@ -7,7 +7,11 @@ sous-titres et synchro audio. Une vidéo = un dossier dans `src/videos/`.
 
 ```
 src/engine/            ← réutilisable par toutes les vidéos
-  Character.tsx        personnage R15 (15 parties articulées, visage, cheveux, accessoires)
+  CharacterR6.tsx      personnage R6 (6 blocs : tête, torse, 2 bras, 2 jambes) — rig par défaut
+  motion.ts            animations R6 réalistes : marche/course avec transfert de poids, torse qui pivote,
+                       tête en retard (headLag), gestes avec anticipation + dépassement (into/antic),
+                       respiration, sommeil, gestes de parole calés sur la voix
+  Character.tsx        ancien rig R15 (15 parties), gardé pour la 1re vidéo
   cast.ts              fiches des personnages (père, fils, bébé, infirmière, Kevin, braqueur, fille, prof)
   anim.ts              poses (idle, walk, run, raiseR, pointCam, smug, flex, sit, sneeze…) + easing
   faces.ts             expressions (neutral, smile, grin, smug, shock, angry, sad, sneeze, love, dizzy)

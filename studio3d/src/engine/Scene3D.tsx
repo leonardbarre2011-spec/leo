@@ -10,7 +10,7 @@ export const Scene3D: React.FC<{ children: React.ReactNode }> = ({ children }) =
     <ThreeCanvas
       width={width}
       height={height}
-      shadows={{ type: THREE.PCFSoftShadowMap }}
+      shadows={{ type: THREE.PCFShadowMap }}
       gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05, preserveDrawingBuffer: true }}
       camera={{ fov: 38, position: [0, 4, 12] }}
     >
