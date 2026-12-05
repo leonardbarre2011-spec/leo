@@ -1,0 +1,22 @@
+import React from "react";
+import { Composition, Folder } from "remotion";
+import { loadFonts } from "./engine/fonts";
+import { Lineup } from "./engine/Lineup";
+import { Magnet, MAGNET_DURATION_S } from "./videos/magnet/Magnet";
+
+loadFonts();
+
+const FPS = 30;
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Folder name="Engine">
+        <Composition id="Lineup" component={Lineup} width={1080} height={1920} fps={FPS} durationInFrames={90} />
+      </Folder>
+      <Folder name="Videos">
+        <Composition id="Magnet" component={Magnet} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(MAGNET_DURATION_S * FPS)} />
+      </Folder>
+    </>
+  );
+};
