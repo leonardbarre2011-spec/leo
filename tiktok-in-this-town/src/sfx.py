@@ -725,6 +725,12 @@ C["slide2"] = lambda: [  # music only, no sound effects; loop-friendly
     (piano(seg(0, D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.6), 0.0, 0.3),
 ]
 
+C["balloon"] = lambda: [  # music only, no sound effects
+    (piano(seg(0, tw(6)), 62, ((0, 4, 7), (5, 9, 12), (9, 12, 16), (7, 11, 14)), 0.7), 0.0, 0.3),
+    (piano(seg(tw(6), tw(10, 5)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.55), tw(6), 0.28),
+    (piano(seg(tw(10, 5), D['duration'] + 0.8), 62, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.75), tw(10, 5), 0.34),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)

@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EPDIR = os.path.join(HERE, "episodes", EP)
 CFG = json.load(open(os.path.join(EPDIR, "config.json")))
 RATE = CFG["rate"]
+VOICE = CFG.get("voice", VOICE)
+PITCH = CFG.get("pitch", "+0Hz")
 K = CFG["K"]      # speed+pitch factor (asetrate)
 BUILD = os.path.join(HERE, "..", "build", EP)
 os.makedirs(BUILD, exist_ok=True)
@@ -35,7 +37,7 @@ async def tts_line(i, text):
     mp3 = os.path.join(BUILD, f"line{i:02d}.mp3")
     words = []
     tag, text = split_tag(text)
-    voice, rate, pitch = TAGS[tag] if tag else (VOICE, RATE, "+0Hz")
+    voice, rate, pitch = TAGS[tag] if tag else (VOICE, RATE, PITCH)
     c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     with open(mp3, "wb") as f:
         async for ch in c.stream():

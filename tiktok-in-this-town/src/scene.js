@@ -585,7 +585,7 @@ window.renderAt = function (t) {
   scene.fog.far = sh.fog ? sh.fog[1] : (sh.room ? 2000 : (sh.beach ? 900 : 520));
   scene.fog.near = sh.fog ? sh.fog[0] : 150;
   if (sh.fogColor) scene.fog.color.set(sh.fogColor);
-  renderer.render(scene, camera);
+  if (window.__post) window.__post(t, sh); else renderer.render(scene, camera);
   // composite
   ctx.drawImage(renderer.domElement, 0, 0);
   // flash on clicks
