@@ -197,10 +197,12 @@ export const BankStreet: React.FC<{ children?: React.ReactNode }> = ({ children 
   </Outdoor>
 );
 
-export const Suburb: React.FC<{ children?: React.ReactNode; sunset?: boolean; satellite?: React.ReactNode }> = ({ children, sunset, satellite }) => (
+export const Suburb: React.FC<{ children?: React.ReactNode; sunset?: boolean; satellite?: React.ReactNode; houseX?: number; houseTilt?: number }> = ({ children, sunset, satellite, houseX = 0, houseTilt = 0 }) => (
   <Outdoor ground={grassTex([30, 30])} sunset={sunset}>
-    <House position={[0, 0, -8]} />
-    <Dish position={[4.5, 10.6, -6]} rotation={[0, 0.4, 0]} />
+    <group position={[houseX, 0, 0]} rotation={[0, 0, houseTilt]}>
+      <House position={[0, 0, -8]} />
+      <Dish position={[4.5, 10.6, -6]} rotation={[0, 0.4, 0]} />
+    </group>
     {satellite}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 3]} receiveShadow>
       <planeGeometry args={[3, 14]} />

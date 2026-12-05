@@ -137,6 +137,23 @@ const Hair: React.FC<{ look: Look }> = ({ look }) => {
           <Block size={[H * 1.08, 0.55 * H, H * 1.08]} color={c} position={[0, top + 0.02, 0]} r={0.25 * H} />
         </group>
       );
+    case "cowboy":
+      return (
+        <group position={[0, top - 0.05, 0]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[1.25 * H, 1.25 * H, 0.08, 32]} />
+            <meshStandardMaterial color={c} roughness={0.75} map={fabric()} />
+          </mesh>
+          <mesh position={[0, 0.35 * H, 0]} castShadow scale={[1, 1, 0.85]}>
+            <cylinderGeometry args={[0.5 * H, 0.62 * H, 0.7 * H, 24]} />
+            <meshStandardMaterial color={c} roughness={0.75} map={fabric()} />
+          </mesh>
+          <mesh position={[0, 0.08 * H, 0]}>
+            <cylinderGeometry args={[0.63 * H, 0.63 * H, 0.12 * H, 24]} />
+            <meshStandardMaterial color="#3a2414" />
+          </mesh>
+        </group>
+      );
     case "short":
     default:
       return (

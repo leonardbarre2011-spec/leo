@@ -24,7 +24,7 @@ export type Joint =
 
 export type Pose = Partial<Record<Joint, V3>> & { bob?: number };
 
-export type HairStyle = "short" | "spiky" | "long" | "bald" | "cap" | "beanie" | "baby" | "bun";
+export type HairStyle = "short" | "spiky" | "long" | "bald" | "cap" | "beanie" | "baby" | "bun" | "cowboy";
 
 export type Look = {
   skin: string;

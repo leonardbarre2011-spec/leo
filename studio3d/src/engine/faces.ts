@@ -12,7 +12,8 @@ export type Expression =
   | "sad"
   | "sneeze"
   | "love"
-  | "dizzy";
+  | "dizzy"
+  | "sleep";
 
 export type FaceOpts = {
   expression: Expression;
@@ -27,7 +28,7 @@ export type FaceOpts = {
 const S = 256;
 
 const eye = (ctx: CanvasRenderingContext2D, x: number, y: number, o: FaceOpts) => {
-  if (o.blink || o.expression === "sneeze") {
+  if (o.blink || o.expression === "sneeze" || o.expression === "sleep") {
     ctx.strokeStyle = "#151515";
     ctx.lineWidth = 7;
     ctx.lineCap = "round";
@@ -126,6 +127,14 @@ const mouth = (ctx: CanvasRenderingContext2D, o: FaceOpts) => {
   const e = o.expression;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+  if (e === "sleep") {
+    // snoring: small round mouth that breathes
+    ctx.fillStyle = "#3a0d0d";
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 4, 10 + o.mouth * 8, 6 + o.mouth * 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
   const open = Math.max(o.mouth, e === "shock" ? 0.8 : e === "sneeze" ? 0.9 : 0);
   const drawOpen = (wid: number, hgt: number, smileCurve: number) => {
     ctx.fillStyle = "#3a0d0d";
@@ -240,7 +249,7 @@ export const faceTex = (o: FaceOpts) => {
 /* Shirt decals                                                        */
 /* ------------------------------------------------------------------ */
 
-export type Decal = "magnet" | "dad" | "boss" | "nurse" | "heart" | "none";
+export type Decal = "magnet" | "dad" | "boss" | "nurse" | "heart" | "star" | "doctor" | "zzz" | "none";
 
 export const decalTex = (d: Decal) =>
   makeTexture(`decal-${d}`, 512, 512, (ctx, w, h) => {
@@ -287,6 +296,50 @@ export const decalTex = (d: Decal) =>
       ctx.fillStyle = "#e53935";
       ctx.fillRect(365, 130, 30, 80);
       ctx.fillRect(340, 155, 80, 30);
+    } else if (d === "star") {
+      // sheriff star on the left chest + vest edges
+      ctx.fillStyle = "#6b4226";
+      ctx.fillRect(0, 0, 150, h);
+      ctx.fillRect(w - 150, 0, 150, h);
+      ctx.fillStyle = "#e8c25a";
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        const r = i % 2 ? 26 : 62;
+        ctx.lineTo(370 + Math.cos(a) * r, 170 + Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+    } else if (d === "doctor") {
+      // lab coat lapels, pocket + pen
+      ctx.fillStyle = "#dfe6ea";
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 30, 0);
+      ctx.lineTo(w / 2 - 110, 0);
+      ctx.lineTo(w / 2 - 20, 230);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(w / 2 + 30, 0);
+      ctx.lineTo(w / 2 + 110, 0);
+      ctx.lineTo(w / 2 + 20, 230);
+      ctx.fill();
+      ctx.fillStyle = "#6fa8dc";
+      ctx.fillRect(w / 2 - 40, 0, 80, 200);
+      ctx.strokeStyle = "#b9c3c9";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(330, 230, 110, 90);
+      ctx.fillStyle = "#1d4ed8";
+      ctx.fillRect(350, 200, 12, 60);
+      // stethoscope
+      ctx.strokeStyle = "#333";
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.arc(w / 2, 60, 150, Math.PI * 0.2, Math.PI * 0.8);
+      ctx.stroke();
+    } else if (d === "zzz") {
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `110px "Luckiest Guy", sans-serif`;
+      ctx.fillText("ZZZ", w / 2, 260);
     } else if (d === "heart") {
       ctx.fillStyle = "#ff4f8b";
       const x = w / 2;
