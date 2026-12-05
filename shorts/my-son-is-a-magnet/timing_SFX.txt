@@ -1,16 +1,17 @@
 Placement des SFX sur VO_traitee.wav (temps = début du fichier son, volume relatif)
+BOOM = ciné boom (ffc4…), FAHHH = 733c…
 
-0:06.24  DING    -7 dB   …off the ceiling fan.
-0:09.58  DING    -7 dB   The spoon grabs him.
-0:09.83  WOOSH   -8 dB   → First day of school
-0:13.25  BOOM    -6 dB   It exploded. (coupé à 0,6 s)
-0:14.99  RISER   -2 dB   …cornered him / Kevin had braces (montée)
-0:17.44  BOOM    -5 dB   CLANK.
-0:23.67  WOOSH   -8 dB   → Then two robbers
-0:23.68  DING    -7 dB   …Congrats.
-0:31.73  DING    -7 dB   …like a fridge magnet.
-0:34.41  DING    -7 dB   …handed ME the money.
-0:34.55  WOOSH   -8 dB   → Then he sneezed
-0:40.18  DING    -7 dB   We get 400 channels.
-0:40.95  RISER   -2 dB   …never attract… (montée)
-0:43.40  BOOM    -5 dB   Girls.
+0:06.44  BOOM    -7 dB  (coupé à 0.9s)   …off the ceiling fan.
+0:09.78  BOOM    -8 dB  (coupé à 0.7s)   The spoon grabs him.
+0:09.83  WOOSH   -8 dB                   → First day of school
+0:13.25  BOOM    -6 dB  (coupé à 1.0s)   It exploded.
+0:14.99  RISER   -2 dB                   …cornered him / Kevin had braces (montée)
+0:17.44  BOOM    -5 dB                   CLANK. (complet)
+0:23.67  WOOSH   -8 dB                   → Then two robbers
+0:23.68  FAHHH   -7 dB                   …Congrats.  (le seul FAHHH)
+0:31.93  BOOM    -7 dB  (coupé à 0.9s)   …like a fridge magnet.
+0:34.55  WOOSH   -8 dB                   → Then he sneezed
+0:34.61  BOOM    -7 dB  (coupé à 0.9s)   …handed ME the money.
+0:40.38  BOOM    -7 dB  (coupé à 0.9s)   We get 400 channels.
+0:40.95  RISER   -2 dB                   …never attract… (montée)
+0:43.40  BOOM    -5 dB                   Girls. (complet)
