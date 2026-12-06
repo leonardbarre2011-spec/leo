@@ -66,6 +66,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Dans cette ville, les maisons marchent (baskets, chaussons, bottes de pluie, souliers en or) ; la nuit, la mienne regarde la mer… on part ensemble : forêt, collines, vagues — elle sait nager. Réveil sur une île avec un crabe très perplexe | `output/in-this-town-walkhouse.mp4` | 50 s |
 | Dans cette ville, plus tu es riche, plus ton bunker est profond : vue en coupe du sous-sol — cave du boulanger (2 m), panic room de Mr. Fig (50 m), méga-bunker de Nana (jardin, cinéma, stade de tricot), le Maire qui tombe sur un 2ᵉ Maire, le milliardaire qui creuse jusqu'au magma… et moi, ma cabane dans l'arbre et l'arc-en-ciel | `output/in-this-town-bunker.mp4` | 49 s |
 | Dans cette ville, il pleut quelque chose de différent chaque jour : lundi des pancakes, mardi des canards en plastique (la rivière devient jaune), mercredi des parapluies, jeudi des chaussettes dépareillées, vendredi des notes de musique au coucher du soleil, samedi… une vache. Dimanche, rien — et tout le monde déteste ça, sauf moi, en haut du moulin | `output/in-this-town-rain.mp4` | 45 s |
+| Dans cette ville, la lune a peur du noir : chaque nuit elle descend dormir dans notre parc — couvertures des enfants, bonnet de nuit tricoté par Nana, histoires (des lettres) lues par Mr. Fig, étoiles endormies dans les arbres… et le monstre qui fait peur ? C'était le Maire qui ronflait. Voix expressive (ralentis, pauses, chuchotement final) | `output/in-this-town-sleepmoon.mp4` | 39 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -109,7 +110,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale | globe | train | bubbletown | leaf | lava | slide2 | balloon | walkhouse
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale | globe | train | bubbletown | leaf | lava | slide2 | balloon | walkhouse | bunker | rain | sleepmoon
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
