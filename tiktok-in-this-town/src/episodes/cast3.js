@@ -294,7 +294,23 @@ export function cast3(A) {
   }
   const live = (c, t, expr) => { const blink = ((t * 1.1 + c.name.length) % 3.7) < 0.1; c.faceMat.map = faceTex(c.F, blink ? 'blink' : expr, 0); c.faceMat.needsUpdate = true; c.face = '_live'; c.anim(t); };
 
+  // ================================================================== STERLING — the billionaire (built on demand)
+  function makeRich() {
+    const suit = cloth('vstripes', '#f4f0e6', { c2: '#e8d8a8', n: 24 }), shirt = cloth('canvas', '#1a1a22');
+    const c = base({ skin: '#f0c4a0', F: { id: 'rich', eye: '#3aa0a0', brow: '#c8c8d0', browW: 44, browH: 10, blush: 'rgba(255,120,110,0.25)' }, torso: [suit, suit, suit, suit, shirt, suit] });
+    for (const s of [-1, 1]) { const lp = box(0.55, 1.6, 0.14, 0.05, suit, s * 0.62, 3.4, 0.55, c.body); lp.rotation.z = s * 0.25; }
+    for (let i = 0; i < 12; i++) { const a = Math.PI * (0.15 + 0.7 * i / 11); const l = tor(0.09, 0.035, gold, Math.cos(a) * 0.55, 4.0 - Math.sin(a) * 0.9, 0.58, c.body); l.rotation.y = i % 2 ? Math.PI / 2 : 0; }
+    const med = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24), new THREE.MeshStandardMaterial({ map: canvasTex(64, 64, (g) => { g.fillStyle = '#ffcc55'; g.beginPath(); g.arc(32, 32, 31, 0, 7); g.fill(); g.fillStyle = '#8a5a10'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.fillText('$', 32, 47); }), metalness: 0.8, roughness: 0.25 })); med.position.set(0, 3.08, 0.62); c.body.add(med);
+    box(0.36, 0.36, 0.1, 0.05, solid('#ff3a6a', { emissive: '#ff2050', ei: 0.4 }), 0.62, 3.75, 0.58, c.body);
+    for (const a of [c.armL, c.armR]) { box(1.0, 1.62, 1.0, 0.16, suit, 0, -0.7, 0, a); box(1.06, 0.2, 1.06, 0.05, gold, 0, -1.4, 0, a); c.hand(a); }
+    const phone = box(0.5, 0.85, 0.08, 0.06, solid('#141418', { clear: 1, rough: 0.1 }), 0, -2.0, 0.55, c.armR); const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.75), new THREE.MeshBasicMaterial({ color: '#7ad8ff' })); scr.position.set(0, -2.0, 0.6); c.armR.add(scr);
+    for (const lg of [c.legL, c.legR]) { box(1.0, 1.4, 1.0, 0.16, suit, 0, -0.7, 0, lg); box(1.05, 0.46, 1.25, 0.16, gold, 0, -1.75, 0.08, lg); box(1.08, 0.12, 1.28, 0.04, solid('#ffffff'), 0, -1.97, 0.08, lg); }
+    const hair = solid('#d8dce4', { rough: 0.25, clear: 1, metal: 0.2 }); box(1.62, 0.42, 1.48, 0.2, hair, 0, 1.38, -0.05, c.head); const qf = box(1.5, 0.35, 0.7, 0.16, hair, 0.1, 1.55, 0.35, c.head); qf.rotation.z = -0.12; box(1.62, 0.9, 0.3, 0.12, hair, 0, 0.95, -0.6, c.head);
+    const fr = gold; for (const s of [-1, 1]) { box(0.62, 0.42, 0.06, 0.08, solid('#0a0a10', { clear: 1, rough: 0.05, emissive: '#3a2a00', ei: 0.2 }), s * 0.36, 0.86, 0.72, c.head); box(0.66, 0.06, 0.04, 0.02, fr, s * 0.36, 1.08, 0.74, c.head); } box(0.2, 0.05, 0.04, 0.02, fr, 0, 0.98, 0.74, c.head);
+    c.name = 'Sterling'; return c;
+  }
+
   const pip = makePip(), nana = makeNana(), fig = makeFig(), lulu = makeLulu(), mayor = makeMayor();
   const folk = [makeChef(), makePainter(), makeTiko(), makeGus()];
-  return { pip, nana, fig, lulu, mayor, folk, all: [pip, nana, fig, lulu, mayor, ...folk], talk, live, fabric, cloth, solid, faceTex };
+  return { make: { makeMayor, makeRich, makeChef, makeFig }, pip, nana, fig, lulu, mayor, folk, all: [pip, nana, fig, lulu, mayor, ...folk], talk, live, fabric, cloth, solid, faceTex };
 }
