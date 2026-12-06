@@ -33,12 +33,35 @@ def split_tag(text):
     return None, text
 
 
-async def tts_line(i, text):
-    mp3 = os.path.join(BUILD, f"line{i:02d}.mp3")
+def pct(v): return f"{'+' if v >= 0 else ''}{int(round(v))}%"
+def hz(v): return f"{'+' if v >= 0 else ''}{int(round(v))}Hz"
+BASE_R = float(RATE.rstrip('%')); BASE_P = float(PITCH.rstrip('Hz'))
+
+
+def segments(text):
+    """'{r=-10 p=+6 v=-5 pause=0.2}' starts a new segment with prosody offsets (relative to the config base)."""
+    import re
+    out, cur = [], {"r": 0, "p": 0, "v": 0, "pause": 0}
+    pos = 0
+    for m in re.finditer(r"\{([^}]*)\}", text):
+        if text[pos:m.start()].strip(): out.append((dict(cur), text[pos:m.start()].strip()))
+        cur = {"r": 0, "p": 0, "v": 0, "pause": 0}
+        for kv in m.group(1).split():
+            k, v = kv.split("="); cur[k] = float(v)
+        if cur["pause"] and not text[m.end():].strip(): out.append((dict(cur), ""))
+        pos = m.end()
+    if text[pos:].strip(): out.append((dict(cur), text[pos:].strip()))
+    return out
+
+
+async def tts_line(i, text, seg=None, sub=""):
+    mp3 = os.path.join(BUILD, f"line{i:02d}{sub}.mp3")
     words = []
     tag, text = split_tag(text)
     voice, rate, pitch = TAGS[tag] if tag else (VOICE, RATE, PITCH)
-    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    vol = "+0%"
+    if seg: rate, pitch, vol = pct(BASE_R + seg["r"]), hz(BASE_P + seg["p"]), pct(seg["v"])
+    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=vol, boundary="WordBoundary")
     with open(mp3, "wb") as f:
         async for ch in c.stream():
             if ch["type"] == "audio":
@@ -57,8 +80,46 @@ def dur(path):
 
 async def main():
     lines = [l.strip() for l in open(os.path.join(EPDIR, "script.txt")) if l.strip()]
+    import re as _re
     allw, parts, t = [], [], 0.0
     for i, line in enumerate(lines):
+        if "{" in line:
+            wav = os.path.join(BUILD, f"line{i:02d}.wav"); cache = os.path.join(BUILD, f"line{i:02d}.json")
+            if os.path.exists(cache) and json.load(open(cache)).get("text") == line and os.path.exists(wav):
+                words = json.load(open(cache))["words"]
+            else:
+                words, pieces, tt = [], [], 0.0
+                for k, (sg, txt) in enumerate(segments(line)):
+                    if sg["pause"]:
+                        sp = os.path.join(BUILD, f"line{i:02d}_p{k}.wav")
+                        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(sg["pause"]), sp], check=True)
+                        pieces.append(sp); tt += sg["pause"]
+                    if not txt: continue
+                    for attempt in range(12):
+                        try:
+                            mp3, ws = await tts_line(i, txt, sg, f"_{k}")
+                            if ws: break
+                        except Exception as e:
+                            print("retry seg", i, k, type(e).__name__)
+                        await asyncio.sleep(2 + attempt * 2)
+                    else:
+                        raise RuntimeError(f"TTS failed for {txt}")
+                    sw = mp3.replace(".mp3", ".wav")
+                    # trim edge-tts leading/trailing silence so segments flow inside the sentence
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.06", "-ar", str(SR), "-ac", "1", sw], check=True)
+                    lead = ws[0]["t0"]
+                    for w in ws: words.append({"w": w["w"], "t0": tt + max(0, w["t0"] - lead), "t1": tt + max(0.05, w["t1"] - lead)})
+                    pieces.append(sw); tt += dur(sw)
+                lst = os.path.join(BUILD, f"line{i:02d}_c.txt")
+                with open(lst, "w") as f2:
+                    for p in pieces: f2.write(f"file '{p}'\n")
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af", "apad=pad_dur=0.12", wav], check=True)
+                json.dump({"text": line, "words": words}, open(cache, "w"))
+            d = dur(wav)
+            for w in words:
+                allw.append({"w": w["w"], "t0": t + w["t0"], "t1": t + w["t1"], "line": i})
+            parts.append(wav); t += d + GAP
+            continue
         cache = os.path.join(BUILD, f"line{i:02d}.json")
         if os.path.exists(cache) and json.load(open(cache)).get("text") == line:
             mp3, words = os.path.join(BUILD, f"line{i:02d}.mp3"), json.load(open(cache))["words"]
@@ -101,6 +162,7 @@ async def main():
     for w in allw:
         w["t0"] /= K; w["t1"] /= K
     total = dur(os.path.join(BUILD, "voice.wav"))
+    lines = [_re.sub(r"\s+", " ", _re.sub(r"\{[^}]*\}", " ", l)).strip() for l in lines]
     json.dump({"duration": total, "lines": lines, "words": allw},
               open(os.path.join(BUILD, "words.json"), "w"), indent=1)
     sp = allw[-1]["t1"] - allw[0]["t0"]
