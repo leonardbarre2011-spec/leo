@@ -18,9 +18,9 @@ export default function (A) {
   PRESETS.stormK = { top: '#1a2030', bot: '#4a5468', sun: '#a8b8d0', sunI: 0.9, hs: '#7a8aa8', hg: '#3a3a40', hI: 1.1, fog: '#3a4254', elev: 0.9, az: 0.4, night: false, exp: 1.05 };
   PRESETS.rainbowK = { top: '#2f7ae8', bot: '#fff2d8', sun: '#fff4dc', sunI: 3.2, hs: '#cfe8ff', hg: '#a8c080', hI: 1.35, fog: '#e8f0f8', elev: 0.4, az: 0.5, night: false, exp: 1.05 };
   post3(A, {
-    goldK: { bloom: 0.5, thr: 0.82, sat: 1.12, con: 1.06, sh: [-0.02, 0.005, 0.045], hi: [0.045, 0.015, -0.03], rim: 1.6, rimC: '#ffe0b0' },
-    crossK: { bloom: 0.55, thr: 0.78, sat: 1.12, con: 1.06, sh: [-0.01, 0.0, 0.03], hi: [0.04, 0.015, -0.02], rim: 1.2, rimC: '#fff0d8', vig: 0.25 },
-    deepK: { bloom: 1.0, thr: 0.6, sat: 1.18, con: 1.08, sh: [0.0, -0.01, 0.02], hi: [0.07, 0.02, -0.03], rim: 1.6, rimC: '#ff9a5a', vig: 0.35 },
+    goldK: { bloom: 0.45, thr: 0.86, sat: 1.12, con: 1.06, sh: [-0.02, 0.005, 0.045], hi: [0.045, 0.015, -0.03], rim: 1.6, rimC: '#ffe0b0' },
+    crossK: { fill: 0.25, bloom: 0.45, thr: 0.9, sat: 1.12, con: 1.06, sh: [-0.01, 0.0, 0.03], hi: [0.04, 0.015, -0.02], rim: 1.2, rimC: '#fff0d8', vig: 0.25 },
+    deepK: { fill: 0.25, bloom: 0.8, thr: 0.8, sat: 1.18, con: 1.08, sh: [0.0, -0.01, 0.02], hi: [0.07, 0.02, -0.03], rim: 1.6, rimC: '#ff9a5a', vig: 0.35 },
     stormK: { bloom: 0.6, thr: 0.75, sat: 0.9, con: 1.1, sh: [-0.02, 0.0, 0.05], hi: [0.0, 0.01, 0.03], rim: 1.2, rimC: '#a8c8ff', vig: 0.35 },
     rainbowK: { bloom: 0.55, thr: 0.8, sat: 1.18, con: 1.05, sh: [-0.02, 0.01, 0.04], hi: [0.04, 0.02, -0.02], rim: 1.6, rimC: '#fff0d0' },
   });
@@ -130,7 +130,7 @@ export default function (A) {
   const RC = room(ROOMS.cellar, stoneW, woodWall);
   const breadM = PM({ color: '#d8903a', roughness: 0.5, clearcoat: 0.5 });
   for (let k = 0; k < 2; k++) { box(10, 0.2, 1.4, woodWall, -66, -4.5 + k * 1.3, -6.5, W, false); for (let i = 0; i < 7; i++) { const b = mk(new THREE.CapsuleGeometry(0.25, 0.7, 4, 8), breadM, -70 + i * 1.3, -4.15 + k * 1.3, -6.5, W, false); b.rotation.z = PI / 2; } }
-  spr('#ffc070', 3, W, -66, -1.8, -4, 0.9);
+  spr('#ffc070', 3, W, -66, -1.6, -6.5, 0.5);
   // --- fig's "mail" bunker (panic room)
   const RF = room(ROOMS.fig, concM, PM({ map: concT, color: '#8a8a90' }));
   { for (let i = 0; i < 6; i++) { box(2.6, 7.5, 1.8, PM({ color: '#4a5a4a', metalness: 0.5, roughness: 0.5 }), -46 + i * 3.4, -48.2, -10.5, W, false); for (let k = 0; k < 5; k++) for (let j = 0; j < 3; j++) mk(new THREE.CylinderGeometry(0.3, 0.3, 0.7, 10), PM({ color: ['#e8483a', '#ffd040', '#5aa8e8'][j], metalness: 0.6, roughness: 0.3 }), -46.8 + i * 3.4 + j * 0.8, -51 + k * 1.5, -9.5, W, false); }
