@@ -65,6 +65,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Dans cette ville, tout le monde vit dans une montgolfière : nouveau casting détaillé (Pip, Nana Juniper, Mr. Fig, Lulu et son nuage, le Maire Puff), ponts de corde, mer de nuages, bloom + étalonnage ; sous les nuages… une ville qui fait des vœux sur nous | `output/in-this-town-balloon.mp4` | 57 s |
 | Dans cette ville, les maisons marchent (baskets, chaussons, bottes de pluie, souliers en or) ; la nuit, la mienne regarde la mer… on part ensemble : forêt, collines, vagues — elle sait nager. Réveil sur une île avec un crabe très perplexe | `output/in-this-town-walkhouse.mp4` | 50 s |
 | Dans cette ville, plus tu es riche, plus ton bunker est profond : vue en coupe du sous-sol — cave du boulanger (2 m), panic room de Mr. Fig (50 m), méga-bunker de Nana (jardin, cinéma, stade de tricot), le Maire qui tombe sur un 2ᵉ Maire, le milliardaire qui creuse jusqu'au magma… et moi, ma cabane dans l'arbre et l'arc-en-ciel | `output/in-this-town-bunker.mp4` | 49 s |
+| Dans cette ville, il pleut quelque chose de différent chaque jour : lundi des pancakes, mardi des canards en plastique (la rivière devient jaune), mercredi des parapluies, jeudi des chaussettes dépareillées, vendredi des notes de musique au coucher du soleil, samedi… une vache. Dimanche, rien — et tout le monde déteste ça, sauf moi, en haut du moulin | `output/in-this-town-rain.mp4` | 45 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
