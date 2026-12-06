@@ -757,7 +757,7 @@ C["rain"] = lambda: [  # music only, no sound effects
     (piano(seg(tw(10), D['duration'] + 0.8), 62, ((0, 4, 7), (7, 11, 14), (9, 12, 16), (5, 9, 12)), 0.9), tw(10), 0.34),
 ]
 
-C["moon"] = lambda: [  # lullaby piano, music only
+C["sleepmoon"] = lambda: [  # lullaby piano, music only
     (piano(seg(0, tw(6)), 64, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.55), 0.0, 0.3),
     (piano(seg(tw(6), tw(8)), 57, ((0, 3, 7), (5, 8, 12), (7, 11, 14)), 0.8), tw(6), 0.28),
     (piano(seg(tw(8), tw(10)), 60, ((0, 4, 7), (5, 9, 12), (0, 4, 7), (7, 11, 14)), 0.7), tw(8), 0.3),

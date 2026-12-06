@@ -1,13 +1,18 @@
-In this town, {r=-10}the moon{} is {r=-22 p=+12 v=+15}afraid{r=-8} of the dark.
-So every night, {r=-15 p=-6}she comes down{} to sleep in our park.
-The kids bring her blankets. {r=-10 p=+6}Big ones.{pause=0.15 r=+10 p=+14 v=+10}She's very big!
-Nana knits her a nightcap. {r=-25 p=-8 v=-10}It takes... all year.
-Mr. Fig reads her bedtime stories. {r=+18 p=-2 v=-12}Mostly letters.{pause=0.1 r=-5 p=+6}She doesn't mind.
-{r=-8 p=+4}The stars come too.{} They sleep in the trees, {r=-18 p=-4 v=-8}like little night-lights.
-But one night, {r=-15}the moon couldn't sleep.{pause=0.2 r=+12 p=+10 v=+5}She heard a scary noise!
-{r=+20 p=+6 v=+8}So everybody went looking for the monster!
-{pause=0.25 r=-15 p=-4}It was{pause=0.15 r=-5 p=+10 v=+15}the Mayor.{pause=0.3 r=-25 p=-10 v=-10}Snoring.
-So we gave the Mayor a pillow, {r=-12 p=+8}and the moon a big hug.
-{r=-15 p=-4 v=-10}And now, if you look up{r=-5} and the moon is missing...
-{r=-10 p=+4}she's not gone.{pause=0.15 r=-20 p=-4 v=-15}She's just sleeping in our park.
-{r=-5 p=+6}Follow me.{pause=0.15 r=-25 p=-6 v=-30}Shh. Don't wake her up.
+In this town, the moon is on a rope.
+Every night, old Walter cranks it up into the sky. Two thousand turns.
+Every morning, he lowers it back into his garden. Very carefully.
+It's the size of a bus. And it smells like cheese.
+But last Friday, Walter sneezed. And let go of the handle.
+The moon dropped out of the sky.
+It bounced off the church. Then the bank. Then Gary's car.
+Then it started rolling down Main Street. Like a giant bowling ball.
+People jumped into bushes. The mayor jumped into a trash can.
+It was heading straight for the lake.
+If the moon touches water, it melts. Everybody knows that.
+So I grabbed the rope as it rolled past.
+It dragged me through three backyards and one birthday party.
+But I dug my heels in. And it stopped. One inch from the water.
+Walter and I cranked it back up. All night.
+Now the moon has a seatbelt.
+And Gary's car still has a crater in it.
+Follow me if you think the moon smells like cheese.
