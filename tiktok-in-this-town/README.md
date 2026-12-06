@@ -63,6 +63,7 @@ et pitchée, une coupe toutes les 1-2 s.
 | Dans ma ville, tous les jours à midi, le sol devient de la lave ; un jour elle monte jusqu'aux cheminées… et il faut tirer un bouchon de baignoire géant (rue Roblox texturée, lave, canard géant) | `output/in-this-town-lava.mp4` | 47 s |
 | Dans ma ville, le toboggan du parc ne finit jamais ; je descends, je passe les nuages, la Lune, le stand de snacks de Gary… et j'atterris en haut du toboggan (vidéo en boucle parfaite, 24 s) | `output/in-this-town-slide2.mp4` | 24 s |
 | Dans cette ville, tout le monde vit dans une montgolfière : nouveau casting détaillé (Pip, Nana Juniper, Mr. Fig, Lulu et son nuage, le Maire Puff), ponts de corde, mer de nuages, bloom + étalonnage ; sous les nuages… une ville qui fait des vœux sur nous | `output/in-this-town-balloon.mp4` | 57 s |
+| Dans cette ville, les maisons marchent (baskets, chaussons, bottes de pluie, souliers en or) ; la nuit, la mienne regarde la mer… on part ensemble : forêt, collines, vagues — elle sait nager. Réveil sur une île avec un crabe très perplexe | `output/in-this-town-walkhouse.mp4` | 50 s |
 
 ### Montage rapide (épisodes 5-7)
 ~1 plan toutes les 0,75-0,9 s (46 et 52 plans), zoom d'impact + petit décalage caméra à chaque coupe,
@@ -106,7 +107,7 @@ In this town, one old man controls the sun ☀️🔌 #roblox #inthistown #roblo
 ```bash
 npm install                      # three.js
 pip install edge-tts numpy
-EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale | globe | train | bubbletown | leaf | lava | slide2 | balloon
+EP=gravity                                   # sun | gravity | snow | wish | cows | banana | hypergamy | hole | aura | huss | knocker | higher | trend | nostalgia | tuesday | forest | scratch | views | sleeper | slide | school | thumbs | card | prayer | detector | bar | buffet | remote | thermo | moon | faucet | fan | rope | doors | blink | feet | cloud | sky | keyboard | bubble | candy | float | icecream | europa | backwards | bench | lies | suncat | whale | globe | train | bubbletown | leaf | lava | slide2 | balloon | walkhouse
 python3 src/voice.py $EP                     # voix + timings -> build/$EP/voice.wav, words.json
 python3 src/sfx.py $EP                       # bruitages + mix -> build/$EP/mix.wav
 EP=$EP node src/render.mjs preview 1 10      # aperçus -> build/$EP/preview_*.jpg
