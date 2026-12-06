@@ -764,6 +764,13 @@ C["sleepmoon"] = lambda: [  # lullaby piano, music only
     (piano(seg(tw(10), D['duration'] + 0.8), 64, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (0, 4, 7)), 0.45), tw(10), 0.32),
 ]
 
+C["nosunset"] = lambda: [  # bright sunny piano, softer under the curtain; music only
+    (piano(seg(0, tw(6)), 67, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.42), 0.0, 0.3),
+    (piano(seg(tw(6), tw(8)), 62, ((0, 4, 7), (2, 5, 9), (7, 11, 14)), 0.38), tw(6), 0.3),
+    (piano(seg(tw(8), tw(10)), 60, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.6), tw(8), 0.3),
+    (piano(seg(tw(10), D['duration'] + 0.8), 57, ((0, 3, 7), (5, 8, 12), (0, 4, 7), (7, 11, 14)), 0.7), tw(10), 0.3),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)

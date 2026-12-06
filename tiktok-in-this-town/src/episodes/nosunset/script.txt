@@ -1,0 +1,13 @@
+In this town, the sun {r=-22 p=+8 v=+10}never{r=-5} goes down.
+{r=-15}Never.{pause=0.15 r=+12 p=+12 v=+8}Not even on Sundays!
+So everybody wears sunglasses. {r=-10 p=+6}Even the babies.{pause=0.15 r=-22 p=-6}Even the cows.
+Nana's ice cream melts {r=+22 p=+8}before she can even lick it!
+The owls are very confused. {r=-18 p=-6 v=-8}They wear tiny sleeping masks.
+And Mr. Fig's rooster {r=-5 p=+12 v=+10}never stops crowing.
+One day, the Mayor tried to put the sun to bed. {r=-15 p=-4}With a very long ladder.
+{pause=0.1 r=+15 p=+8}It did not go well.
+So now, every evening, {r=-8 p=+4}the whole town pulls a giant curtain across the sky.
+{r=-12 p=+6}Made of everybody's old blankets.
+{pause=0.2 r=-18 p=-4}And it's night.{pause=0.3 r=+8 p=+12 v=+10}Except for one little hole.
+{r=-12 p=+6}Because the sun{pause=0.15 r=-25 p=+2 v=-8}likes to peek.
+{r=-5 p=+6}Follow me.{pause=0.15 r=-15 p=+4 v=-10}The sun is watching.
