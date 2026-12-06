@@ -731,6 +731,13 @@ C["balloon"] = lambda: [  # music only, no sound effects
     (piano(seg(tw(10, 5), D['duration'] + 0.8), 62, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.75), tw(10, 5), 0.34),
 ]
 
+C["walkhouse"] = lambda: [  # music only, no sound effects
+    (piano(seg(0, tw(6)), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.85), 0.0, 0.3),
+    (piano(seg(tw(6), tw(9)), 57, ((0, 3, 7), (5, 8, 12), (8, 12, 15), (7, 11, 14)), 0.6), tw(6), 0.28),
+    (piano(seg(tw(9), tw(11)), 62, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (9, 12, 16)), 1.1), tw(9), 0.33),
+    (piano(seg(tw(11), D['duration'] + 0.8), 60, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.8), tw(11), 0.32),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)

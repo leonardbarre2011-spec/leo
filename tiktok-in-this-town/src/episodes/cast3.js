@@ -29,6 +29,7 @@ export function cast3(A) {
       else if (kind === 'gloss') { for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.03})`; g.fillRect(r() * w, r() * h, 2, 2); } }
       else if (kind === 'splatter') { for (let i = 0; i < 40; i++) { g.fillStyle = ['#e8402a', '#2a8ae8', '#ffd020', '#5ac85a', '#c85ae8'][i % 5]; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 9, 0, 7); g.fill(); } stitch(g, w, h); }
       else if (kind === 'yarn') { for (let y = 0; y < h; y += 8) { g.strokeStyle = shade(base, (y / 8) % 2 ? 0.1 : -0.08); g.lineWidth = 5; g.beginPath(); g.moveTo(0, y); for (let x = 0; x < w; x += 16) g.quadraticCurveTo(x + 8, y + 4, x + 16, y); g.stroke(); } }
+      if (kind !== 'gloss' && !o.noFold) { const r2 = rnd((o.seed || 7) + 99); for (let i = 0; i < 9; i++) { const x = r2() * w, y = r2() * h, l = 40 + r2() * 90, a = (r2() - 0.5) * 0.9 + (r2() > 0.5 ? Math.PI / 2 : 0); g.save(); g.translate(x, y); g.rotate(a); const gr = g.createLinearGradient(0, -6, 0, 6); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.13)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.10)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, l / 2, 5, 0, 0, 7); g.fill(); g.restore(); } const vg = g.createRadialGradient(w / 2, h / 2, w * 0.2, w / 2, h / 2, w * 0.75); vg.addColorStop(0, 'rgba(255,255,255,0.04)'); vg.addColorStop(1, 'rgba(0,0,0,0.12)'); g.fillStyle = vg; g.fillRect(0, 0, w, h); }
       if (o.stitch === true) stitch(g, w, h);
     }, o.rep || [1, 1]);
     tcache[key] = t; return t;
@@ -96,7 +97,7 @@ export function cast3(A) {
   }
 
   // ------------------------------------------------------------------ skeleton
-  const headGeo = rb(1.52, 1.32, 1.32, 0.34, 4); const faceGeo = new THREE.PlaneGeometry(1.32, 1.155);
+  const headGeo = rb(1.52, 1.32, 1.32, 0.4, 7); const faceGeo = new THREE.PlaneGeometry(1.32, 1.155);
   function base(o) {
     const c = { root: new THREE.Group(), body: new THREE.Group(), v3: true, face: 'smile', F: o.F, anims: [] };
     c.root.add(c.body); c.F.skin = o.skin;
@@ -106,11 +107,11 @@ export function cast3(A) {
     c.armL = new THREE.Group(); c.armL.position.set(-1.5 * (o.tw || 2) / 2, 3.85, 0); c.armR = new THREE.Group(); c.armR.position.set(1.5 * (o.tw || 2) / 2, 3.85, 0); c.body.add(c.armL, c.armR);
     c.head = new THREE.Group(); c.head.position.set(0, 4, 0); c.body.add(c.head);
     box(0.6, 0.3, 0.6, 0.12, skin, 0, -0.05, 0, c.head);
-    M_(headGeo, skin, 0, 0.72, 0, c.head);
+    M_(headGeo, skin, 0, 0.72, 0, c.head); for (const s of [-1, 1]) { const ear = M_(rb(0.16, 0.4, 0.3, 0.07, 3), skin, s * 0.79, 0.62, -0.02, c.head); ear.rotation.y = s * 0.15; }
     c.faceMat = new THREE.MeshStandardMaterial({ map: faceTex(c.F, 'smile', 0), transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 });
     c.faceMesh = new THREE.Mesh(faceGeo, c.faceMat); c.faceMesh.position.set(0, 0.66, 0.665); c.head.add(c.faceMesh);
     c.setFace = (f) => { if (f !== c.face) { c.face = f; c.faceMat.map = faceTex(c.F, f, 0); c.faceMat.needsUpdate = true; } };
-    c.hand = (a) => box(0.9, 0.5, 0.9, 0.16, skin, 0, -1.72, 0, a);
+    c.hand = (a) => { const h = box(0.88, 0.52, 0.88, 0.22, skin, 0, -1.74, 0, a); box(0.26, 0.42, 0.3, 0.12, skin, 0, -1.6, 0.5, a).rotation.x = 0.35; return h; };
     c.anim = (t) => c.anims.forEach(f => f(t));
     scene.add(c.root); prop(c.root);
     return c;
