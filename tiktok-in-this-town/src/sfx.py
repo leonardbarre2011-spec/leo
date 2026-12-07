@@ -798,6 +798,11 @@ C["dogs"] = lambda: [  # bouncy playful piano, a sneaky minor turn for the plott
     (piano(seg(tw(8), D['duration'] + 0.8), 67, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.3), tw(8), 0.3),
 ]
 
+C["creators"] = lambda: [  # slow tender piano: wistful minor for the story, hushed and low for the empty bench, a hopeful major lift at the end; music only
+    (piano(seg(0, tw(5)), 57, ((0, 3, 7), (8, 12, 15), (3, 7, 10), (10, 14, 17)), 0.95), 0.0, 0.3),
+    (piano(seg(tw(5), tw(7)), 52, ((0, 3, 7, 12), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 1.2), tw(5), 0.26),
+    (piano(seg(tw(7), D['duration'] + 0.8), 60, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12, 17)), 0.95), tw(7), 0.3),
+]
 C["shred"] = lambda: [  # big cheerful march-like piano, a mysterious minor dip for "it just appears"; music only
     (piano(seg(0, tw(3)), 64, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.28), 0.0, 0.28),
     (piano(seg(tw(3), tw(4)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.5), tw(3), 0.3),

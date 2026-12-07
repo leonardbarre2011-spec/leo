@@ -1,0 +1,9 @@
+In this town, {pause=0.2 r=-6}everybody makes "In this town" videos.
+{r=-6}And your views float above your head. {pause=0.25 r=-12 p=-4}For everyone to see.
+My dad had twelve million. {pause=0.3 r=-16 p=-6}He never once looked up from his phone.
+{r=-8}My grandma had forty-one. {pause=0.25 r=-14 p=-4}She filmed the same sunset, every evening.
+{r=-10 p=-2}I thought she was the loneliest person in town.
+{r=-16 p=-8 v=-6}Then one evening, {pause=0.3 r=-22 p=-10 v=-8}her number stopped moving.
+{r=-12 p=-4}I watched all her videos. {pause=0.3 r=-18 p=-6}At the end of every single one, {pause=0.2 r=-24 p=-8 v=-6}she whispered: look up, sweetheart.
+{r=-10 p=-2}So tonight, I filmed her sunset. {pause=0.3 r=-16 p=-6}Zero views. {pause=0.35 r=-20 p=-4}And my dad was sitting next to me.
+{r=-8 p=0}If this one reached you, {pause=0.2 r=-6 p=+2}follow me. {pause=0.3 r=-18 p=-4}And then, look up.
