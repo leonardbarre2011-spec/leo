@@ -5,6 +5,7 @@ import { kit } from '../kit.js';
 import { cast3 } from '../cast3.js';
 import { post3 } from '../post3.js';
 import { land } from '../land.js';
+import { towndeco } from '../towndeco.js';
 export const style = 'v2';
 
 export default function (A) {
@@ -53,7 +54,7 @@ export default function (A) {
   const chimneys = [], housesAll = [];
   function cottage(x, z, o) {
     const g = new THREE.Group(); g.position.set(x, H(x, z), z); g.rotation.y = o.yaw || 0; W.add(g); housesAll.push(g);
-    const w = o.w || 10, h = o.h || 8, d = o.d || 8;
+    const w = o.w || 10, h = o.h || 8, d = o.d || 8; g.userData = { w, h, d };
     mk(rb(w, h, d, 0.25, 2), PM({ map: plaster(o.wall, o.beam, o.seed || 3), roughness: 0.85 }), 0, h / 2, 0, g);
     box(w + 0.4, 1.0, d + 0.4, PM({ map: stoneT('#a89880', o.seed || 3, [3, 0.3]), roughness: 0.9 }), 0, 0.5, 0, g);
     const rm = PM({ map: shingles(o.roof), bumpMap: shingles(o.roof), bumpScale: 1.5, roughness: 0.55, clearcoat: 0.3 });
@@ -115,8 +116,11 @@ export default function (A) {
   const LD = land(A, W, { castle: [-300, -330], mill: [280, -250], castleRoof: '#5a3a8a', bannerCol: '#8a4ad8' });
   const UP = V(0, 1, 0);
   const rod = (a, b, r, mat, p, r2) => { const d = b.clone().sub(a); const m = mk(new THREE.CylinderGeometry(r, r2 ?? r, d.length(), 10), mat, 0, 0, 0, p); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(UP, d.normalize()); return m; };
+  // ================================================================= TOWN DRESSING (frames, flower boxes, ivy, hedges, lawns, cafés...)
+  { const gaps = []; for (let x = -128; x <= 128; x += 13) { if (Math.abs(x) < 12 || Math.abs(x + 13) < 12 || x + 13 > 128) continue; gaps.push([x + 6.5, 4.5, 2.6]); }
+    towndeco(A, W, { houses: housesAll, H: LD.H, gaps, planters: [[-70, -34, 33.2], [-6, 20, 33.2], [38, 70, 33.2]], lawns: [[-95, 95, 33.5, 62, 52000], [-160, -130, -120, 60, 6000], [130, 160, -120, 60, 6000]], cafes: [[36.5, -45], [36.5, -35.5], [-36.5, -46], [-36.5, -35.5]], barrels: [[-19.5, -53.5], [34.5, -53.5]], lamps: [[-120, 12.2], [-104, 12.2], [-88, 12.2], [-72, 12.2], [-56, 12.2], [-40, 12.2], [-24, 12.2], [-8, 12.2], [56, 12.2], [72, 12.2], [88, 12.2], [104, 12.2], [120, 12.2]] }); }
   // ================================================================= DOGS
-  const furTex = (base, kind, seed) => tex(128, 128, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); const r = rand(seed); if (kind === 'spots') { g.fillStyle = '#1a1a1e'; for (let i = 0; i < 22; i++) { g.beginPath(); g.ellipse(r() * w, r() * h, 4 + r() * 7, 3 + r() * 6, r() * 3, 0, 7); g.fill(); } } for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '40,25,10'},${r() * 0.14})`; g.fillRect(r() * w, r() * h, 1, 3 + r() * 2); } });
+  const furTex = (base, kind, seed) => tex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); const r = rand(seed); if (kind === 'spots') { g.fillStyle = '#1a1a1e'; for (let i = 0; i < 22; i++) { g.beginPath(); g.ellipse(r() * w, r() * h, 4 + r() * 7, 3 + r() * 6, r() * 3, 0, 7); g.fill(); } } for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '40,25,10'},${r() * 0.14})`; g.fillRect(r() * w, r() * h, 1.2, 4 + r() * 4); } });
   const BREEDS = {
     golden: { c: '#e0a850', c2: '#f4d8a0', ears: 'flop', earC: '#c88a38' },
     dalma: { c: '#ffffff', c2: '#ffffff', ears: 'flop', earC: '#1a1a1e', kind: 'spots' },
@@ -130,19 +134,22 @@ export default function (A) {
   const dogs = [];
   const makeDog = (breed, o = {}) => { const B = BREEDS[breed]; const d = { root: new THREE.Group(), breed }; W.add(d.root); const b = new THREE.Group(); d.root.add(b); d.b = b; d.root.scale.setScalar((o.sc || 1) * 0.62);
     const fur = PM({ map: furTex(B.c, B.kind, dogs.length + 3), bumpMap: furTex(B.c, B.kind, dogs.length + 3), bumpScale: 1.2, roughness: 0.85, sheen: 1, sheenColor: new THREE.Color(B.c2), sheenRoughness: 0.5 }); const fur2 = PM({ color: B.c2, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color('#ffffff') }); const earM = PM({ color: B.earC, roughness: 0.85, sheen: 0.8 });
-    const L = B.legs || 1, LY = 2.0 * L;
+    const L = B.legs || 1, LY = 2.0 * L; const toeM = PM({ color: shade(B.c2, -0.35), roughness: 0.8 });
     mk(rb(2.4, 2.1, 4.2, 0.7, 3), fur, 0, LY + 1.0, 0, b); mk(rb(1.9, 0.5, 3.0, 0.2, 2), fur2, 0, LY + 0.05, 0.1, b); mk(rb(1.8, 1.6, 0.4, 0.3, 2), fur2, 0, LY + 1.1, 2.05, b);
     if (B.fluffy) for (const [x, y, z, s] of [[0, LY + 2.2, -1.2, 1.3], [0, LY + 2.1, 1.0, 1.4], [0, LY + 0.6, -2.0, 1.1]]) mk(new THREE.IcosahedronGeometry(s, 1), fur, x, y, z, b);
-    d.legs = [[-0.72, 1.4], [0.72, 1.4], [-0.72, -1.4], [0.72, -1.4]].map(([x, z]) => { const g = new THREE.Group(); g.position.set(x, LY, z); b.add(g); mk(rb(0.72, LY, 0.72, 0.25, 2), fur, 0, -LY / 2, 0, g); mk(rb(0.86, 0.4, 1.0, 0.18, 2), B.fluffy ? fur : fur2, 0, -LY + 0.2, 0.08, g); return g; });
+    d.legs = [[-0.72, 1.4], [0.72, 1.4], [-0.72, -1.4], [0.72, -1.4]].map(([x, z]) => { const g = new THREE.Group(); g.position.set(x, LY, z); b.add(g); mk(rb(0.72, LY, 0.72, 0.25, 2), fur, 0, -LY / 2, 0, g); mk(rb(0.86, 0.4, 1.0, 0.18, 2), B.fluffy ? fur : fur2, 0, -LY + 0.2, 0.08, g); for (const tx of [-0.22, 0, 0.22]) mk(new THREE.BoxGeometry(0.05, 0.28, 0.04), toeM, tx, -LY + 0.25, 0.59, g, false); return g; });
     const hdG = new THREE.Group(); hdG.position.set(0, LY + 2.3, 2.1); b.add(hdG); d.head = hdG;
     mk(rb(2.0, 1.8, 1.8, 0.6, 3), fur, 0, 0, 0, hdG); const sn = B.snout ?? 1; mk(rb(1.1, 0.8, 0.9 * sn, 0.35, 2), B.mask ? PM({ color: B.mask, roughness: 0.8 }) : fur2, 0, -0.4, 0.9 + 0.4 * sn, hdG);
-    mk(new THREE.SphereGeometry(0.22, 14, 10), PM({ color: '#141010', roughness: 0.15, clearcoat: 1 }), 0, -0.12, 1.3 + 0.45 * sn, hdG);
-    for (const s of [-1, 1]) { mk(new THREE.SphereGeometry(0.2, 14, 10), PM({ color: B.eye || '#1a120c', roughness: 0.05, clearcoat: 1 }), s * 0.48, 0.25, 0.88, hdG); mk(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshStandardMaterial({ color: '#fff', emissive: '#fff', emissiveIntensity: 0.6 }), s * 0.48 - 0.06, 0.32, 1.05, hdG, false); box(0.38, 0.09, 0.1, PM({ color: shade(B.c, -0.25) }), s * 0.48, 0.52, 0.9, hdG, false);
+    mk(new THREE.SphereGeometry(0.26, 18, 12), PM({ color: '#141010', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }), 0, -0.1, 1.32 + 0.45 * sn, hdG).scale.set(1.25, 0.85, 0.9);
+    for (const s of [-1, 1]) mk(new THREE.SphereGeometry(0.42, 18, 12), B.mask ? PM({ color: B.mask, roughness: 0.8 }) : fur2, s * 0.3, -0.5, 0.95 + 0.35 * sn, hdG).scale.set(1, 0.8, 0.9);
+    mk(new THREE.SphereGeometry(0.75, 18, 12), fur, 0, 0.55, -0.15, hdG).scale.set(1.25, 0.7, 1.05);
+    for (let k = 0; k < 5; k++) mk(new THREE.IcosahedronGeometry(0.55, 1), fur2, (k - 2) * 0.32, LY + 1.0 - Math.abs(k - 2) * 0.15, 2.1 + (k % 2) * 0.1, b, false);
+    for (const s of [-1, 1]) { mk(new THREE.SphereGeometry(0.27, 20, 14), PM({ color: '#ffffff', roughness: 0.3 }), s * 0.48, 0.25, 0.8, hdG, false); mk(new THREE.SphereGeometry(0.235, 20, 14), PM({ color: B.eye || '#3a200c', roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 }), s * 0.48, 0.24, 0.87, hdG, false); mk(new THREE.SphereGeometry(0.14, 14, 10), PM({ color: '#080404', roughness: 0.05, clearcoat: 1 }), s * 0.48, 0.24, 1.0, hdG, false); for (const [gx, gy, gr] of [[-0.07, 0.09, 0.07], [0.06, -0.05, 0.035]]) mk(new THREE.SphereGeometry(gr, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' }), s * 0.48 + gx, 0.24 + gy, 1.1, hdG, false); box(0.38, 0.09, 0.1, PM({ color: shade(B.c, -0.25) }), s * 0.48, 0.52, 0.9, hdG, false);
       if (B.ears === 'flop') { const e = new THREE.Group(); e.position.set(s * 1.0, 0.6, -0.1); hdG.add(e); mk(rb(0.42, 1.5, 0.9, 0.2, 2), earM, 0, -0.65, 0, e); e.rotation.z = s * 0.15; (d.ears = d.ears || []).push(e); }
       else if (B.ears === 'up') { const e = mk(new THREE.ConeGeometry(0.45, 1.0, 4), earM, s * 0.6, 1.25, -0.2, hdG); e.rotation.y = PI / 4; }
       else { const e = mk(rb(0.5, 0.4, 0.3, 0.1, 2), earM, s * 0.85, 0.75, 0, hdG); e.rotation.z = s * -0.6; } }
     d.tongue = mk(rb(0.42, 0.08, 0.75, 0.04, 2), PM({ color: '#ff6a8a', roughness: 0.35, clearcoat: 0.6 }), 0, -0.82, 1.2 + 0.3 * sn, hdG); d.tongue.rotation.x = 0.45;
-    const tl = new THREE.Group(); tl.position.set(0, LY + 1.7, -2.0); b.add(tl); d.tail = tl; const tm = mk(rb(0.36, 0.36, 1.6, 0.15, 2), B.fluffy ? fur : fur, 0, 0.5, -0.6, tl); tm.rotation.x = 0.8;
+    const tl = new THREE.Group(); tl.position.set(0, LY + 1.7, -2.0); b.add(tl); d.tail = tl; for (let k = 0; k < 6; k++) { const q = k / 5; mk(new THREE.SphereGeometry(0.32 + (B.ears === 'flop' || B.fluffy ? 0.18 : 0.04) * Math.sin(q * PI), 14, 10), fur, 0, 0.2 + q * 1.3, -0.3 - q * 0.9 + q * q * 0.5, tl); }
     const collar = mk(rb(1.5, 0.3, 1.4, 0.12, 2), PM({ color: ['#e2443a', '#3a7ad8', '#2ab0a8', '#ffd040'][dogs.length % 4], roughness: 0.4, clearcoat: 0.6 }), 0, -0.75, -0.1, hdG); void collar;
     mk(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 12), PM({ color: '#ffd040', metalness: 1, roughness: 0.25 }), 0, -1.05, 0.62, hdG).rotation.x = PI / 2;
     d.hats = new THREE.Group(); hdG.add(d.hats);
@@ -214,7 +221,8 @@ export default function (A) {
   const TK = (c, t, expr = 'smile', gest = 'idle', seed = 1) => C3.talk(c, t, mouthAt(t), expr, gest, seed);
   const LV = (c, t, expr = 'smile') => C3.live(c, t, expr);
   const hd = (c) => { c.root.updateMatrixWorld(true); return K.wpos(c.head, [0, 0.7, 0]); };
-  const sht = (light, c, span, o) => ({ light, room: true, center: at(c[0], c[1] ?? 0, c[2]), span, fog: o.fogR || [220, 2700], noDust: true, set() {}, ...o });
+  const ENVI = { dayD: 0.28, goldH: 0.22, castleN: 0.08 };
+  const sht = (light, c, span, o) => { const s0 = o.set || (() => {}); return { light, room: true, center: at(c[0], c[1] ?? 0, c[2]), span, fog: o.fogR || [220, 2700], noDust: true, ...o, set(lt, u, t) { scene.environmentIntensity = ENVI[light] ?? 0.45; s0.call(this, lt, u, t); } }; };
   const lin = (p0, p1, l0, l1, fov0 = 50, fov1, e = ease) => (u) => { const k = e(u); return { p: wv(...p0.map((v, i) => mix(v, p1[i], k))).toArray(), l: wv(...l0.map((v, i) => mix(v, l1[i], k))).toArray(), fov: mix(fov0, fov1 ?? fov0, k) }; };
   const face = (c, d, side = 0, up = 0, fov = 42, dl = 0) => (u) => { const e = hd(c); const yaw = c.root.rotation.y; const dd = d + dl * u; return { p: [e.x + Math.sin(yaw) * dd + Math.cos(yaw) * side, e.y + up, e.z + Math.cos(yaw) * dd - Math.sin(yaw) * side], l: [e.x, e.y - 0.8, e.z], fov }; };
   const gp = (x, z, y = 0.05) => at(x, y, z);

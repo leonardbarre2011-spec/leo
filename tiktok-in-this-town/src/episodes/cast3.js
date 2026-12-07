@@ -40,10 +40,10 @@ export function cast3(A) {
   // hair: fine strand texture + bump, soft sheen and a clearcoat highlight band
   const hairM = (c, o = {}) => { const key = 'hair|' + c; if (!tcache[key]) tcache[key] = T(256, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); const r = rnd(c.length * 31 + 5); for (let i = 0; i < 520; i++) { const x = r() * w, l = 30 + r() * 90, y = r() * h; g.strokeStyle = r() > 0.5 ? `rgba(255,255,255,${0.05 + r() * 0.1})` : `rgba(0,0,0,${0.08 + r() * 0.14})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + (r() - 0.5) * 10, y + l * 0.3, x + (r() - 0.5) * 10, y + l * 0.6, x + (r() - 0.5) * 12, y + l); g.stroke(); } }, [1.5, 1.5]); const t = tcache[key]; return PM({ color: '#ffffff', map: t, bumpMap: t, bumpScale: 2.2, roughness: o.rough ?? 0.45, metalness: o.metal ?? 0, clearcoat: Math.max(o.clear ?? 0.3, 0.35), clearcoatRoughness: 0.3, sheen: o.sheen ?? 0.7, sheenColor: new THREE.Color(shade(c, 0.35)), sheenRoughness: 0.35 }); };
   // skin: soft pores + warm tone variation, darker toward the neck (baked occlusion)
-  const skinTex = (c) => { const key = 'skin|' + c; if (!tcache[key]) tcache[key] = T(256, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); const r = rnd(c.length * 17 + 3); for (let i = 0; i < 2600; i++) { g.fillStyle = r() > 0.55 ? `rgba(255,190,170,${r() * 0.06})` : `rgba(120,60,40,${r() * 0.045})`; g.beginPath(); g.arc(r() * w, r() * h, 0.8 + r() * 2.2, 0, 7); g.fill(); } const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,240,230,0.06)'); gr.addColorStop(0.7, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(90,30,20,0.16)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); return tcache[key]; };
+  const skinTex = (c) => { const key = 'skin|' + c; if (!tcache[key]) tcache[key] = T(512, 512, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); const r = rnd(c.length * 17 + 3); for (let i = 0; i < 9000; i++) { g.fillStyle = r() > 0.55 ? `rgba(255,190,170,${r() * 0.06})` : `rgba(120,60,40,${r() * 0.045})`; g.beginPath(); g.arc(r() * w, r() * h, 0.8 + r() * 2.2, 0, 7); g.fill(); } const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,240,230,0.06)'); gr.addColorStop(0.7, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(90,30,20,0.16)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); return tcache[key]; };
   const brass = solid('#e0a84a', { metal: 0.95, rough: 0.28, clear: 0.6 }), silver = solid('#d8dce4', { metal: 0.95, rough: 0.25 }), gold = solid('#ffcc55', { metal: 1, rough: 0.2, clear: 0.8 });
   const M_ = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
-  const box = (w, h, d, r, mat, x, y, z, p) => M_(rb(w, h, d, r), mat, x, y, z, p);
+  const box = (w, h, d, r, mat, x, y, z, p) => M_(rb(w, h, d, r, 5), mat, x, y, z, p);
   const sph = (r, mat, x, y, z, p, seg = 20) => M_(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.75)), mat, x, y, z, p);
   const cyl = (rt, rbt, h, mat, x, y, z, p, seg = 20) => M_(new THREE.CylinderGeometry(rt, rbt, h, seg), mat, x, y, z, p);
   const tor = (R, r, mat, x, y, z, p, arc = Math.PI * 2) => M_(new THREE.TorusGeometry(R, r, 10, 28, arc), mat, x, y, z, p);
@@ -52,7 +52,7 @@ export function cast3(A) {
   const fcache = {};
   function faceTex(F, expr, m) {
     const key = F.id + '|' + expr + '|' + m; if (fcache[key]) return fcache[key];
-    const t = canvasTex(512, 448, (g, w, h) => {
+    const t = canvasTex(1024, 896, (g, w2, h2) => { g.scale(2, 2); const w = 512, h = 448;
       g.clearRect(0, 0, w, h);
       const ex = [176, 336], ey = 196;
       // blush + freckles
@@ -102,7 +102,9 @@ export function cast3(A) {
   }
 
   // ------------------------------------------------------------------ skeleton
-  const headGeo = rb(1.52, 1.32, 1.32, 0.4, 7); const faceGeo = new THREE.PlaneGeometry(1.32, 1.155);
+  const headGeo = rb(1.52, 1.32, 1.32, 0.4, 7);
+  const eyeDome = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2); eyeDome.rotateX(Math.PI / 2);
+  const eyeLensM = new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, envMapIntensity: 1.6 }); const faceGeo = new THREE.PlaneGeometry(1.32, 1.155);
   function base(o) {
     const c = { root: new THREE.Group(), body: new THREE.Group(), v3: true, face: 'smile', F: o.F, anims: [] };
     c.root.add(c.body); c.F.skin = o.skin;
@@ -116,6 +118,8 @@ export function cast3(A) {
     if (!o.noNose) { const ns = M_(rb(0.2, 0.14, 0.12, 0.06, 3), skin, 0, 0.53, 0.68, c.head); ns.castShadow = false; }
     c.faceMat = new THREE.MeshStandardMaterial({ map: faceTex(c.F, 'smile', 0), transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 });
     c.faceMesh = new THREE.Mesh(faceGeo, c.faceMat); c.faceMesh.position.set(0, 0.66, 0.665); c.head.add(c.faceMesh);
+    // glossy eye lenses: an additive clear-coated dome over each painted eye -> real 3D specular catch-lights + depth
+    { const ew = (o.F.eyeW || 40) / 512 * 1.32, eh = (o.F.eyeH || 50) / 448 * 1.155; for (const px of [176, 336]) { const d = M_(eyeDome, eyeLensM, (px / 512 - 0.5) * 1.32, 0.66 + (0.5 - 196 / 448) * 1.155, 0.672, c.head); d.scale.set(ew, eh, Math.min(ew, eh) * 0.45); d.castShadow = false; d.receiveShadow = false; d.renderOrder = 2; } }
     c.setFace = (f) => { if (f !== c.face) { c.face = f; c.faceMat.map = faceTex(c.F, f, 0); c.faceMat.needsUpdate = true; } };
     c.hand = (a) => { const h = box(0.88, 0.52, 0.88, 0.22, skin, 0, -1.74, 0, a); box(0.26, 0.42, 0.3, 0.12, skin, 0, -1.6, 0.5, a).rotation.x = 0.35; return h; };
     c.anim = (t) => c.anims.forEach(f => f(t));
