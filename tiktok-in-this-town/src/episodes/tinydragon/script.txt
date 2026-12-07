@@ -1,0 +1,13 @@
+In this town, every kid gets a dragon {r=-15 p=+8}on their seventh birthday.
+Tiko got a big red one. {r=-10 p=-4 v=+5}It's very loud.
+Lulu's dragon breathes {r=+10 p=+12 v=+8}rainbows!
+Rosa's dragon breathes popcorn. {r=-15 p=+4}Extra butter.
+And mine was... {pause=0.3 r=-22 p=+12 v=-8}this big.
+He couldn't fly. {r=-8}He couldn't breathe fire. {pause=0.15 r=-25 p=+10}He just... hiccupped.
+Everybody laughed. {r=-15 p=-6 v=-10}Even the dragons.
+But then, it was Nana's hundredth birthday. {r=+10 p=+8 v=+5}With a hundred candles!
+Tiko's dragon tried. {r=+18 p=+6 v=+8}The cake exploded!
+Lulu's dragon tried. {r=-10 p=+8}Now the cake is a rainbow.
+{pause=0.1 r=-12 p=+4}Then my little dragon went... {pause=0.3 r=-20 p=+14 v=+10}hic.
+{r=-5 p=+6}And all the candles lit up. {r=-18 p=+8 v=-5}One by one.
+Now he lights every birthday cake in town. {r=-10 p=+6}Follow me.{pause=0.15 r=+5 p=+10 v=+5}It's someone's birthday every day!
