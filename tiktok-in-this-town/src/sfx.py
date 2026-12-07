@@ -778,6 +778,13 @@ C["behindscenes"] = lambda: [  # tired-funny piano, then mysterious for the reve
     (piano(seg(tw(13), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.5), tw(13), 0.3),
 ]
 
+C["escape"] = lambda: [  # sneaky night-adventure piano, tense for the cat, warm for the moon; music only
+    (piano(seg(0, tw(6)), 62, ((0, 4, 7), (9, 12, 16), (2, 5, 9), (7, 11, 14)), 0.45), 0.0, 0.28),
+    (piano(seg(tw(6), tw(9)), 57, ((0, 3, 7), (1, 4, 8), (0, 3, 7), (11, 14, 17)), 0.35), tw(6), 0.32),
+    (piano(seg(tw(9), tw(12)), 60, ((0, 4, 7), (5, 9, 12), (9, 12, 16), (7, 11, 14)), 0.75), tw(9), 0.28),
+    (piano(seg(tw(12), D['duration'] + 0.8), 62, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.45), tw(12), 0.3),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)

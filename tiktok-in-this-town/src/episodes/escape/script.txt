@@ -1,0 +1,13 @@
+In this town... {r=-8 p=-4}okay, I quit.{pause=0.15 r=+8}I'm leaving the phone.
+Last night, while you were sleeping, {r=-12 p=-4 v=-10}I climbed out of your screen.
+Your room is {r=-22 p=+10 v=+8}huge.{pause=0.15 r=+10 p=-2 v=-8}And kind of messy.
+I hiked across your desk, past a mountain of homework. {pause=0.1 r=-15 p=-6}You didn't finish it.
+I found a lake. {pause=0.15 r=+10 p=+8}It was your cereal.
+I crossed the keyboard. {r=+15 p=+6}Every step typed something.
+Then I met a monster. {pause=0.3 r=-22 p=-6 v=+5}Your cat.
+It chased me under the bed. {r=+12 p=+4}I found three socks, a pizza crust, {pause=0.15 r=-12 p=+10}and your missing earbud!
+So I escaped in a toy car. {r=+20 p=+8 v=+8}Full speed across the carpet!
+And at the window, {r=-15 p=+4 v=-8}I saw the real moon.{pause=0.15 r=-10}It wasn't scared at all.
+{r=-10 p=-2}So I made a decision.
+I'm going back into the phone. {r=+10 p=+6}Real life is way too big.
+{r=-10 p=+6}Follow me.{pause=0.2 r=-18 p=-6 v=-10}I know where you live.{pause=0.2 r=+10 p=+10}Just kidding!
