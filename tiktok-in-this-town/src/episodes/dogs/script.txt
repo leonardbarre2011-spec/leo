@@ -1,0 +1,11 @@
+In this town... {r=-10 p=+6}the dogs are in charge.
+The mayor is a golden retriever. {pause=0.15 r=+10 p=+8}He approves everything.
+The police chase every single car. {pause=0.2 r=-15 p=-6 v=-6}They have never caught one.
+The mailman moved away. {pause=0.2 r=-20 p=-8 v=-8}Nobody knows why.
+Every Friday, {r=+12 p=+10 v=+6}the fountain shoots tennis balls!
+The bakery only sells one thing. {pause=0.3 r=-15 p=+6}Bacon.
+Bath day is a national emergency. {pause=0.15 r=+10 p=+4}The whole town hides.
+And the cats? {pause=0.2 r=-12 p=-6 v=-8}They live in the castle on the hill. {pause=0.2 r=-20 p=-10}Plotting.
+Humans are allowed... {pause=0.2 r=+5 p=+4}but only to throw the ball.
+I've been throwing for six years. {pause=0.2 r=-18 p=-8 v=-6}I can't feel my arm.
+{r=-5 p=+6}Follow me, {pause=0.15 r=-10 p=+2}or the dogs will lick your face.

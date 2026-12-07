@@ -10,13 +10,13 @@ export function post3(A, GRADE) {
   const { THREE, renderer, scene, camera } = A;
   const sz = renderer.getSize(new THREE.Vector2());
   // MSAA render target: the composer otherwise drops the canvas antialiasing
-  const rt = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: 4 });
+  const rt = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: 8 });
   const comp = new EffectComposer(renderer, rt); comp.setPixelRatio(1); comp.setSize(sz.x, sz.y);
   comp.addPass(new RenderPass(scene, camera));
   // ground-truth ambient occlusion (contact shadows in creases, under chins, between props)
   const ao = new GTAOPass(scene, camera, sz.x, sz.y);
   ao.overrideVisibility = function () { const cache = this._visibilityCache; scene.traverse((o) => { cache.set(o, o.visible); const m = o.material; if (o.isPoints || o.isLine || o.isSprite || (m && !Array.isArray(m) && (m.depthWrite === false || m.blending === THREE.AdditiveBlending || (m.transparent && m.opacity < 0.9)))) o.visible = false; }); };
-  ao.updateGtaoMaterial({ radius: 1.4, distanceExponent: 1.6, thickness: 1.5, scale: 1.0, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+  ao.updateGtaoMaterial({ radius: 1.4, distanceExponent: 1.6, thickness: 1.5, scale: 1.0, samples: 16 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   ao.blendIntensity = 0.85; comp.addPass(ao);
   const bloom = new UnrealBloomPass(new THREE.Vector2(sz.x / 2, sz.y / 2), 0.5, 0.6, 0.85); comp.addPass(bloom);
   comp.addPass(new OutputPass());
@@ -25,7 +25,7 @@ export function post3(A, GRADE) {
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float time, sat, con, grain, vig; uniform vec3 shT, hiT; varying vec2 vUv;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-      void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float l = dot(c, vec3(0.299, 0.587, 0.114));
+      void main(){ vec2 px = vec2(1.0 / 1080.0, 1.0 / 1920.0); vec3 c0 = texture2D(tDiffuse, vUv).rgb; vec3 bl = (texture2D(tDiffuse, vUv + vec2(px.x, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, px.y)).rgb) * 0.25; vec3 c = max(c0 + (c0 - bl) * 0.35, 0.0); float l = dot(c, vec3(0.299, 0.587, 0.114));
         c = mix(vec3(l), c, sat); c = (c - 0.5) * con + 0.5;
         c += shT * (1.0 - smoothstep(0.0, 0.55, l)) + hiT * smoothstep(0.45, 1.0, l);
         vec2 d = vUv - 0.5; c *= 1.0 - vig * dot(d, d) * 2.0;

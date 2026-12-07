@@ -792,6 +792,12 @@ C["xmas"] = lambda: [  # jolly sleigh-bell-free festive piano, a sad minor turn 
     (piano(seg(tw(11), D['duration'] + 0.8), 65, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.38), tw(11), 0.32),
 ]
 
+C["dogs"] = lambda: [  # bouncy playful piano, a sneaky minor turn for the plotting cats; music only
+    (piano(seg(0, tw(7)), 67, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.3), 0.0, 0.28),
+    (piano(seg(tw(7), tw(8)), 57, ((0, 3, 7), (5, 8, 12), (7, 11, 14), (0, 3, 7)), 0.45), tw(7), 0.3),
+    (piano(seg(tw(8), D['duration'] + 0.8), 67, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.3), tw(8), 0.3),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)

@@ -199,7 +199,7 @@ const stars = (() => {
 
 const hemi = new THREE.HemisphereLight('#cfe8ff', '#5d7f45', 1); scene.add(hemi);
 const sunLight = new THREE.DirectionalLight('#fff3dc', 2.5); sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(2048, 2048); sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.04;
+sunLight.shadow.mapSize.set(4096, 4096); sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.04;
 scene.add(sunLight); scene.add(sunLight.target);
 scene.fog = new THREE.Fog('#cfe9ff', 150, 520);
 
