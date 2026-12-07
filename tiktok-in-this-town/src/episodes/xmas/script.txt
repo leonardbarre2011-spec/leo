@@ -1,0 +1,12 @@
+In this town... {r=-8 p=+6}it's Christmas.{pause=0.15 r=-18 p=-2 v=+6}Every. Single. Day.
+Santa hasn't slept in eleven years. {pause=0.1 r=+10 p=+4}He delivers presents at breakfast.
+The reindeer are so tired, {pause=0.15 r=-12 p=-6 v=-6}they take the bus.
+The snow never melts. {r=+12 p=+8}Kids go to school by sled.
+Every morning, there's a new present under the tree. {pause=0.3 r=-22 p=-8 v=-8}It's always socks.
+Nana has knitted four thousand sweaters. {pause=0.2 r=-10 p=+8}The cat has twelve.
+The town tree grew so tall, {r=+10 p=+10 v=+6}the star is in space.
+Last year, someone asked for one normal Tuesday.
+Santa cried. {pause=0.2 r=-10 p=-4}Then he wrapped a Tuesday in a box.
+We opened it. {pause=0.2 r=-15 p=-10 v=-10}Everything turned gray. No snow. No lights.
+{r=-10 p=+4}Nobody liked it.{pause=0.2 r=+12 p=+8}So we wrapped it back up.
+{r=-5 p=+8 v=+5}Merry Christmas!{pause=0.2 r=-8 p=+4}Follow me, {pause=0.1 r=-12 p=-4}before you get socks.
