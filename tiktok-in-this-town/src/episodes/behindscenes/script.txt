@@ -1,0 +1,14 @@
+In this town... {r=-10 p=-4}I don't even want to make these videos anymore.
+Every day it's, "In this town, the moon is scared of the dark." {r=+15 p=+8}"In this town, the sun never goes down."
+{r=-15 p=-6 v=-8}I'm so tired.
+Last week, it rained pancakes. {r=-10}I had syrup in my ears for three days.
+Nana had to knit a nightcap for the moon. {pause=0.1 r=-20 p=-6}Forty-seven takes.
+And the Mayor fell off a ladder. {r=+12 p=+6}Eleven times.{pause=0.15 r=-15 p=-4}He's fine.
+But here's the secret. {pause=0.2 r=-18 p=-6 v=-10}None of it is real.
+The sun? {r=+10 p=+8}A lamp.{pause=0.1}The river? {r=+10 p=+8}Blue plastic.
+The mountains? {r=-15 p=-4}Painted on a wall.
+{r=+10 p=+6}The whole town is a film set.{pause=0.15 r=-10}Inside a giant studio.
+So one day, I walked all the way to the edge of the studio...
+{pause=0.2 r=-20 p=+10 v=+5}and the studio was inside a phone.
+{pause=0.2 r=-15 p=-4 v=-5}Your phone.
+{r=-10 p=+6}So if you want me to keep going... {r=+5 p=+10}follow me.{pause=0.15 r=-20 p=-6 v=-10}Please. I need the views.

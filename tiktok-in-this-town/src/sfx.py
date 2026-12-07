@@ -771,6 +771,13 @@ C["nosunset"] = lambda: [  # bright sunny piano, softer under the curtain; music
     (piano(seg(tw(10), D['duration'] + 0.8), 57, ((0, 3, 7), (5, 8, 12), (0, 4, 7), (7, 11, 14)), 0.7), tw(10), 0.3),
 ]
 
+C["behindscenes"] = lambda: [  # tired-funny piano, then mysterious for the reveal; music only
+    (piano(seg(0, tw(6)), 60, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.5), 0.0, 0.28),
+    (piano(seg(tw(6), tw(10)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 10, 14)), 0.55), tw(6), 0.3),
+    (piano(seg(tw(10), tw(13)), 52, ((0, 3, 7), (1, 5, 8), (0, 3, 7), (7, 11, 14)), 0.9), tw(10), 0.32),
+    (piano(seg(tw(13), D['duration'] + 0.8), 60, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.5), tw(13), 0.3),
+]
+
 for sig, t, g in C[EP]():
     add(np.asarray(sig, dtype=float), t, g)
 # light swish on every cut (fast-cut episodes)
