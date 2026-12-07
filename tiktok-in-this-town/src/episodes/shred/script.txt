@@ -1,0 +1,10 @@
+In this town... {r=-10 p=+6}there's a mountain of money. {pause=0.2 r=+8 p=+8}And we shred all of it.
+Every morning, {r=+5 p=+4}the whole town lines up to feed the shredder.
+The counter says forty million. {pause=0.2 r=-12 p=-4}It goes up every day.
+Nobody knows where it comes from. {pause=0.25 r=-20 p=-8 v=-8}It just... appears.
+Grandma vacuums the mountain every Sunday. {pause=0.2 r=-15 p=-6}She's never finished.
+Once, a man tried to keep one dollar. {pause=0.2 r=-18 p=-8 v=-6}He's still in time-out.
+The shredder blows confetti over the town. {pause=0.15 r=+10 p=+8}We call it weather.
+Tourists come here to cry. {pause=0.2 r=-10 p=-4}We give them tissues. {pause=0.2 r=-20 p=+6}Made of money.
+I asked the mayor why we shred it. {pause=0.2 r=+10 p=+10}He said, because it's fun!
+{r=-5 p=+6}Follow me, {pause=0.15 r=-10 p=+2}before the shredder eats your follow button.
