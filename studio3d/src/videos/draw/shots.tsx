@@ -59,7 +59,7 @@ export const D02: React.FC<ShotProps> = ({ t, shake }) => {
     <BedroomHD>
       <Sketchbook position={DESK_BOOK} doodle="trex" p={1} glow={g} left="puppy" scale={0.55} />
       <C look={SON} position={SONB} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.35 + Math.sin(t * 20) * 0.05, 0.2, 0.1], lShoulder: [-1.1, -0.2, 0], neck: [0.35, 0, 0], torso: [0.12, 0, 0] })} expression="grin" holdR={<Pencil rotation={[1.2, 0, 0]} scale={0.6} />} blinkSeed={1} />
-      <Cam pos={[-0.8, 5.0, -10.6]} look={[-3.2, 3.2, -6.8]} fov={40} shake={shake} />
+      <Cam pos={[lerp(1.6, 1.2, t / 0.73), 5.6, -3.2]} look={[-3.2, 3.0, -7.4]} fov={42} shake={shake} />
     </BedroomHD>
   );
 };
@@ -76,7 +76,7 @@ export const D03: React.FC<ShotProps> = ({ t, shake }) => {
       </Materialize>
       <C look={SON} position={SONB} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), blend({}, m.armsUp(), into(t, hit, 0.25)), { root: [0, 0, -0.3 * prog(t, hit, hit + 0.2)] })} expression={t > hit ? "shock" : "grin"} blinkSeed={1} />
       <ShockRing t={t - hit} position={[DESK_BOOK[0] + 1, DESK_BOOK[1] + 0.2, DESK_BOOK[2]]} size={0.5} />
-      <Cam pos={[lerp(2, 1.2, t), lerp(4.8, 4.2, t), lerp(-1.5, -2.5, t)]} look={[-2.4, 4.0, -7.6]} fov={44} shake={shake} />
+      <Cam pos={[lerp(3.4, 2.8, t), lerp(5.4, 5.0, t), lerp(1.5, 0.8, t)]} look={[-2.4, 3.8, -7.0]} fov={46} shake={shake} />
     </BedroomHD>
   );
 };
@@ -183,7 +183,7 @@ export const D11: React.FC<ShotProps> = ({ t, shake }) => (
     <Easel position={[-3.5, 0, -2.5]} doodle="cookie" p={1} />
     <C look={SON} position={SONE} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-2.0 + Math.sin(t * 16) * 0.15, 0.2, 0.2 + Math.cos(t * 12) * 0.15] })} expression="grin" holdR={<Pencil rotation={[1.4, 0, 0]} scale={0.6} />} blinkSeed={1} />
     <C look={castHD.classmate} position={[-3.5, 0, 0.6]} rotation={[0, Math.PI - 0.5, 0]} pose={m.idle(t, 6)} expression="neutral" blinkSeed={6} />
-    <Cam pos={[lerp(8, 7, t), 5.6, -6.5]} look={[2.6, 3.4, -1]} fov={42} shake={shake} />
+    <Cam pos={[lerp(-2.5, -1.8, t), 5.2, 6.5]} look={[2.8, 3.6, -2.2]} fov={42} shake={shake} />
   </ClassroomHD>
 );
 
@@ -194,8 +194,8 @@ export const D12: React.FC<ShotProps> = ({ t, shake }) => {
     <ClassroomHD board="ART CLASS">
       <Easel position={[EASEL[0] + Math.sin(t * 50) * 0.04 * g, 0, EASEL[2]]} doodle="trex" p={1} glow={g} />
       <C look={SON} position={SONE} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), blend({}, m.cover(), into(t, 0.5, 0.3)))} expression="shock" blinkSeed={1} />
-      <C look={castHD.classmate} position={[0.4, 0, 1.2]} rotation={[0, Math.PI - 0.6, 0]} pose={m.idle(t, 6)} expression="shock" blinkSeed={6} />
-      <Cam pos={[lerp(5.5, 4.4, ease.in(g)), lerp(4.8, 4.4, g), lerp(4.5, 3.2, ease.in(g))]} look={[3.2, 3.6, -2.3]} fov={40} shake={shake + g * 0.05} />
+      <C look={castHD.classmate} position={[-2.6, 0, 0.6]} rotation={[0, Math.PI - 0.9, 0]} pose={m.idle(t, 6)} expression="shock" blinkSeed={6} />
+      <Cam pos={[lerp(-0.5, 0.6, ease.in(g)), lerp(5.2, 4.6, g), lerp(6.5, 5.0, ease.in(g))]} look={[3.2, 3.6, -2.3]} fov={40} shake={shake + g * 0.05} />
     </ClassroomHD>
   );
 };
@@ -264,7 +264,7 @@ export const D17: React.FC<ShotProps> = ({ t, shake }) => {
       <C look={castHD.teacher} position={TEACH} rotation={[0, 0.9, 0]} squash={[1, Math.max(0.02, 1 - e), 1]} pose={m.idle(t, 7)} expression="shock" blinkSeed={7} />
       <C look={SON} position={[TEACH[0] + 2.2, 0, TEACH[2] + 1.2]} rotation={[0, -2.1, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.5 + Math.sin(t * 30) * 0.35, 0.2, 0] })} expression="grin" holdR={<Eraser rotation={[0, Math.PI / 2, 0.3]} scale={0.7} />} blinkSeed={1} />
       <Crumbs t={t} position={[TEACH[0], 0, TEACH[2]]} />
-      <Cam pos={[TEACH[0] + 4, 4.6, TEACH[2] + 8]} look={[TEACH[0] + 0.8, 2.4, TEACH[2]]} fov={40} shake={shake} />
+      <Cam pos={[TEACH[0] - 2.5, 4.4, TEACH[2] + 8]} look={[TEACH[0] + 0.8, 2.6, TEACH[2]]} fov={40} shake={shake} />
     </ClassroomHD>
   );
 };
@@ -367,7 +367,7 @@ export const D25: React.FC<ShotProps> = ({ t, shake }) => {
     <BedroomHD night>
       <Sketchbook position={DESK_BOOK} doodle="dad" p={0.5 + t * 0.8} glow={g} left="jet" scale={0.55} />
       <C look={SON} position={SONB} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.35 + Math.sin(t * 22) * 0.06, 0.2, 0.1], neck: [0.3, 0, 0], torso: [0.12, 0, 0] })} expression="smug" holdR={<Pencil rotation={[1.2, 0, 0]} scale={0.6} />} glow={g * 0.5} blinkSeed={1} />
-      <Cam pos={[lerp(-1.2, -1.8, g), 4.6, lerp(-10.8, -10.2, g)]} look={[-3.3, 3.4, -6.4]} fov={38} shake={shake + g * 0.04} />
+      <Cam pos={[lerp(1.4, 0.9, g), 5.4, lerp(-3.0, -3.6, g)]} look={[-3.2, 3.0, -7.4]} fov={40} shake={shake + g * 0.04} />
     </BedroomHD>
   );
 };
