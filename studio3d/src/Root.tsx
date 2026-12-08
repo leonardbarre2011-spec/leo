@@ -8,6 +8,7 @@ import { Magnet, MAGNET_DURATION_S } from "./videos/magnet/Magnet";
 import { Sleep, SLEEP_DURATION_S } from "./videos/sleep/Sleep";
 import { Strong, STRONG_DURATION_S } from "./videos/strong/Strong";
 import { Draw, DRAW_DURATION_S } from "./videos/draw/Draw";
+import { Clone, CLONE_DURATION_S } from "./videos/clone/Clone";
 
 loadFonts();
 
@@ -30,6 +31,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Sleep" component={Sleep} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SLEEP_DURATION_S * FPS)} />
         <Composition id="Strong" component={Strong} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(STRONG_DURATION_S * FPS)} />
         <Composition id="Draw" component={Draw} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(DRAW_DURATION_S * FPS)} />
+        <Composition id="Clone" component={Clone} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(CLONE_DURATION_S * FPS)} />
       </Folder>
     </>
   );

@@ -17,5 +17,7 @@ export const castHD = {
   newDad: L({ skin: "#e3a77f", shirt: "#1d3557", sleeves: "short", pants: "#2b2d42", shoes: "#111111", hair: "short", hairColor: "#2b1a10", hat: "chef", decal: "chef", size: 1.22, head: 0.96, bulk: 1.18, iris: "#3f7fb5", beard: false }),
   artKid: L({ skin: "#f1c48f", shirt: "#2a9d8f", sleeves: "short", pants: "#264653", shoes: "#e76f51", hair: "spiky", hairColor: "#3f2614", decal: "none", size: 0.82, head: 1.12, iris: "#2e6fb5", freckles: true, pattern: "stripes" }),
   guard: L({ skin: "#c68642", shirt: "#1d3557", sleeves: "long", pants: "#14213d", shoes: "#111111", hair: "cap", hairColor: "#14213d", decal: "none", size: 1, head: 1, bulk: 1.15, iris: "#3b2414", tie: "#111111" }),
+  cloneKid: L({ skin: "#f1c48f", shirt: "#f77f00", sleeves: "short", pants: "#2b4c7e", shoes: "#ffffff", hair: "spiky", hairColor: "#c98b2b", decal: "star", size: 0.82, head: 1.12, iris: "#2e6fb5", freckles: true }),
+  grandma: L({ skin: "#f2cfb1", shirt: "#f4ecdf", sleeves: "long", pants: "#5b4a6b", shoes: "#3a2a20", hair: "bun", hairColor: "#ececec", decal: "none", lashes: true, lips: "#c46b7a", size: 0.9, head: 1.02, iris: "#5a7a9a", jacket: "#d77a9a" }),
   classmate: L({ skin: "#8d5524", shirt: "#3a86ff", sleeves: "short", pants: "#333333", shoes: "#ffffff", hair: "short", hairColor: "#0d0905", decal: "none", size: 0.8, head: 1.1, iris: "#2b1a10", pattern: "stripes" }),
 };

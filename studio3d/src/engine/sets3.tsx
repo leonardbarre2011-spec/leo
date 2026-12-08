@@ -159,7 +159,7 @@ const Cabinet: React.FC<{ position: V3; w?: number; color?: string }> = ({ posit
   </group>
 );
 
-export const HomeKitchen: React.FC<{ children?: React.ReactNode; jar?: boolean; jarLid?: number; table?: boolean }> = ({ children, jar = true, jarLid = 0, table = true }) => (
+export const HomeKitchen: React.FC<{ children?: React.ReactNode; jar?: boolean; jarLid?: number; table?: boolean; fridge?: boolean }> = ({ children, jar = true, jarLid = 0, table = true, fridge = true }) => (
   <RoomHD floor={tilesTex("#f4f4f2", "#2f3542", [6, 8])} wall={wallpaperTex("#fbeccf", "#f4ddb0", [6, 3])} warm window={[4, 6.6, 0]}>
     <Counter position={[-3, 0, -8.8]} w={12} />
     {/* backsplash tiles */}
@@ -167,7 +167,7 @@ export const HomeKitchen: React.FC<{ children?: React.ReactNode; jar?: boolean; 
     {[-7, -5, -3, -1, 1].map((x) => (
       <Cabinet key={x} position={[x, 7.6, -9.3]} />
     ))}
-    <Fridge position={[-10.4, 0, -8.5]} />
+    {fridge ? <Fridge position={[-10.4, 0, -8.5]} /> : null}
     {jar ? <CandyJar position={[-4, 2.8, -8.4]} lid={jarLid} scale={1.1} /> : null}
     {/* fruit bowl, kettle */}
     <group position={[0.5, 3.0, -8.6]}>

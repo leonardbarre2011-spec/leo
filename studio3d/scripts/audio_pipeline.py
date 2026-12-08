@@ -109,6 +109,13 @@ def run(cfg):
         return round(out_t / tempo, 3)
 
     new_words = [{"w": w, "s": nt(s), "e": nt(e)} for s, e, w in words]
+    # cfg["fixes"]: (first_word, occurrence, n_words, [replacement words]) – fix ASR misreads,
+    # replacement words share the original span evenly
+    for fw, occ, n, rep in cfg.get("fixes", []):
+        idx = [i for i, x in enumerate(new_words) if x["w"].lower().strip(".,?!\"") == fw][occ]
+        s0, e0 = new_words[idx]["s"], new_words[idx + n - 1]["e"]
+        d = (e0 - s0) / len(rep)
+        new_words[idx : idx + n] = [{"w": r, "s": round(s0 + i * d, 3), "e": round(s0 + (i + 1) * d, 3)} for i, r in enumerate(rep)]
     json.dump(new_words, open(cfg["words_json"], "w"))
 
     def find(word, occ=0, edge="e"):
