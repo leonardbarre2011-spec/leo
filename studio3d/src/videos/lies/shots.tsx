@@ -41,19 +41,20 @@ const SKYFOG: [number, number] = [700, 4000];
 /** shared hook / loop shot: giant face above the clouds, cookie crumbs on his lips, smug "nope" head shake */
 const AboveClouds: React.FC<{ t: number; frame: number; shake: number; speaking: boolean; jet?: number }> = ({ t, frame, shake, speaking, jet = -1 }) => {
   const L = big(GIANT);
-  const f = faceCam(GP, L, 3.2, 0.25);
   const H = hc(L);
+  const D = 300;
+  const f = { pos: [GP[0] + Math.sin(0.25) * D, H * 1.0, GP[2] + Math.cos(0.25) * D] as V3, look: [GP[0], H * 0.9, GP[2]] as V3 };
   return (
     <Driveway fog={SKYFOG} ground={4000}>
-      <CloudLayer y={H * 0.58} area={[2400, 2400]} count={140} size={150} center={GP} t={t} />
+      <CloudLayer y={H * 0.64} area={[2400, 2400]} count={200} size={140} center={GP} t={t} sea />
       <C look={L} position={GP} pose={layer(m.idle(t, 1), { neck: [0.12, Math.sin(t * 7) * 0.18, 0] })} expression={"smug"} mouth={speaking ? mouthAt(frame) : 0} blinkSeed={1} />
       <FaceCrumbs pos={GP} l={L} />
       {jet >= 0 && (
-        <group position={[GP[0] + lerp(-260, 260, jet), H + 40, GP[2] + 60]} rotation={[0, Math.PI / 2, 0.15]}>
-          <Jet flame={1} scale={1.4} />
+        <group position={[GP[0] + lerp(-160, 160, jet), H - 20, GP[2] + 80]} rotation={[0, Math.PI / 2, 0.15]}>
+          <Jet flame={1} scale={1.6} />
         </group>
       )}
-      <Cam pos={[f.pos[0], f.pos[1], f.pos[2]]} look={f.look} fov={42} shake={shake} />
+      <Cam pos={f.pos} look={f.look} fov={42} shake={shake} far={3000} />
     </Driveway>
   );
 };
@@ -68,7 +69,7 @@ export const L02: React.FC<ShotProps> = ({ t, frame, shake }) => {
     <Driveway fog={SKYFOG} ground={4000}>
       <C look={L} position={GP} pose={m.idle(t, 1)} expression="smug" blinkSeed={1} />
       <C look={DAD} position={[GP[0] + 40, 0, GP[2] + 58]} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 4), { neck: [-0.6, 0, 0] }, blend({}, m.shrug(), into(t, 0.3, 0.3)))} expression="sad" mouth={mouthAt(frame)} blinkSeed={4} />
-      <Cam pos={[GP[0] + 50, 2.2, GP[2] + 78]} look={[GP[0] + 20, lerp(14, 30, t), GP[2] + 20]} fov={50} shake={shake} />
+      <Cam pos={[GP[0] + 50, 2.2, GP[2] + 78]} look={[GP[0] + 20, lerp(14, 30, t), GP[2] + 20]} fov={50} shake={shake} far={3000} />
     </Driveway>
   );
 };
@@ -81,11 +82,11 @@ const JAR: V3 = [0, 2.62, 0];
 // 3 — "time he lies." : the kitchen – empty cookie jar, the kid with crumbs on his face
 export const L03: React.FC<ShotProps> = ({ t, shake }) => (
   <HomeKitchen jar={false}>
-    <CookieJar position={JAR} count={0} lid={1} scale={0.8} />
+    <CookieJar position={JAR} count={0} lid={0} scale={0.8} />
     <C look={KID} position={KP} rotation={[0, -0.6, 0]} pose={layer(m.idle(t, 1), m.nervous())} expression="smile" blinkSeed={1} />
     <Crumbs t={1.5} position={[KP[0], 0, KP[2]]} count={14} />
     <C look={DAD} position={DP} rotation={[0, 0.6, 0]} pose={layer(m.idle(t, 4), m.handsHips())} expression="angry" blinkSeed={4} />
-    <Cam pos={[lerp(0.6, 0.2, t), 5.2, lerp(11.5, 10.5, t / 1.24)]} look={[0, 3.2, 1.4]} fov={42} shake={shake} />
+    <Cam pos={[lerp(0.6, 0.2, t), 5.6, lerp(14, 13, t / 1.24)]} look={[0, 3.4, 1.4]} fov={44} shake={shake} />
   </HomeKitchen>
 );
 
@@ -137,7 +138,7 @@ export const L06: React.FC<ShotProps> = ({ t, frame, shake }) => (
   <HomeKitchen jar={false}>
     <C look={DAD} position={DP} rotation={[0, 0.6, 0]} pose={layer(m.idle(t, 4), { rShoulder: [-2.4, 0.2, -0.2] })} expression="angry" mouth={mouthAt(frame)} holdR={<Toothbrush rotation={[Math.PI, 0, 0]} position={[0, -0.3, 0.2]} scale={1.2} />} blinkSeed={4} />
     <C look={big(1.3)} position={KP} rotation={[0, -0.6, 0]} pose={layer(m.idle(t, 1), m.nervous())} expression="smile" blinkSeed={1} />
-    <Cam pos={[lerp(-1, -0.4, t / 1.26), 5.6, 10.5]} look={[-0.6, 4, 1.5]} fov={42} shake={shake} />
+    <Cam pos={[lerp(-4.2, -3.6, t / 1.26), 5.2, 9.5]} look={[-1.4, 4.2, 1.5]} fov={42} shake={shake} />
   </HomeKitchen>
 );
 
@@ -174,8 +175,8 @@ export const L09: React.FC<ShotProps> = ({ t, shake }) => {
     <HomeKitchen jar={false}>
       <C look={big(s)} position={KPb} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 1), { neck: [0.45 * (1 - prog(t, 0.42, 0.6)), 0, 0] })} expression={t > 0.48 ? "shock" : "grin"} blinkSeed={1} />
       <Debris t={t - 0.48} position={[KPb[0], 10.8, KPb[2]]} spread={3} up={-1} size={0.55} count={30} />
-      <Dust t={t - 0.48} position={[KPb[0], 9.5, KPb[2]]} color="#f2efe8" size={1.4} />
-      <Cam pos={[KPb[0] - 3, 3.2, KPb[2] + 8.5]} look={[KPb[0], 9.6, KPb[2]]} fov={52} shake={shake} />
+      <Dust t={t - 0.48} position={[KPb[0], 10.6, KPb[2]]} color="#f2efe8" size={0.7} />
+      <Cam pos={[KPb[0] - 5, 2.6, KPb[2] + 13]} look={[KPb[0], 8.4, KPb[2]]} fov={50} shake={shake} />
     </HomeKitchen>
   );
 };
@@ -193,7 +194,7 @@ export const L10: React.FC<ShotProps> = ({ t, shake }) => (
     </mesh>
     <C look={castHD.classmate} position={[-4.5, 0, 3]} rotation={[0, 0.9, 0]} pose={layer(m.idle(t, 6), { neck: [-0.3, 0, 0] })} expression="shock" blinkSeed={6} />
     <C look={castHD.promGirl} position={[4.6, 0, 3.4]} rotation={[0, -0.9, 0]} pose={layer(m.idle(t, 5), { neck: [-0.3, 0, 0] })} expression="shock" blinkSeed={5} />
-    <Cam pos={[lerp(1.5, 0.5, t / 0.49), 4.4, 13]} look={[0, 4.6, 0]} fov={48} shake={shake} />
+    <Cam pos={[lerp(1.5, 0.5, t / 0.49), 7.6, 13]} look={[0, 4.4, 0]} fov={48} shake={shake} />
   </ClassroomHD>
 );
 
@@ -213,11 +214,11 @@ export const L11: React.FC<ShotProps> = ({ t, frame, shake }) => {
 export const L12: React.FC<ShotProps> = ({ t, frame, shake }) => {
   const s = lerp(2.0, 2.4, ease.in(prog(t, 0.6, 1.4)));
   const L = big(s);
-  const f = faceCam(SEAT, big(2.0), 3.2, 0.3);
+  const f = faceCam(SEAT, big(2.0), 4.4, 0.3);
   return (
     <ClassroomHD board="HOMEWORK DUE TODAY">
       <C look={L} position={[SEAT[0], 0, SEAT[2]]} pose={layer(m.sit(), { lHip: [-1.9, 0, 0.3], rHip: [-1.9, 0, -0.3], root: [Math.sin(t * 40) * 0.03 * prog(t, 0.6, 1.4), -3.0, 0], neck: [0.1, 0, 0] }, m.nervous())} expression="smile" mouth={mouthAt(frame)} gaze={Math.sin(t * 6) > 0 ? 1 : -1} blinkSeed={1} />
-      <Cam pos={[f.pos[0], f.pos[1] - 3.2, f.pos[2]]} look={[f.look[0], f.look[1] - 2.6, f.look[2]]} fov={lerp(42, 34, prog(t, 0, 1.4))} shake={shake + prog(t, 0.6, 1.4) * 0.05} />
+      <Cam pos={[f.pos[0], f.pos[1] - 2.2, f.pos[2]]} look={[f.look[0], f.look[1] - 2.6, f.look[2]]} fov={lerp(42, 34, prog(t, 0, 1.4))} shake={shake + prog(t, 0.6, 1.4) * 0.05} />
     </ClassroomHD>
   );
 };
@@ -296,13 +297,13 @@ export const L18: React.FC<ShotProps> = ({ t, frame, shake }) => {
   const L = big(s);
   const f = faceCam(SP, big(5.5), 3.4, 0.15);
   const k = ease.out(prog(t, 0.2, 0.75));
-  const fb = faceCam(SP, big(GIANT), 5.5, 0.15);
+  const fb = { pos: [SP[0] + Math.sin(0.15) * 520, hc(big(GIANT)) * 0.97, SP[2] + Math.cos(0.15) * 520] as V3, look: [SP[0], hc(big(GIANT)) * 0.86, SP[2]] as V3 };
   return (
     <SchoolFront showDetector={false} fog={SKYFOG} groundSize={4000}>
       <CloudLayer y={hc(big(GIANT)) * 0.58} area={[2400, 2400]} count={120} size={150} center={SP} opacity={k} />
       <C look={L} position={SP} pose={layer(m.idle(t, 1), { neck: [0.2, 0, 0] })} expression={t > 0.25 ? "shock" : "smile"} mouth={mouthAt(frame)} blinkSeed={1} />
       <Debris t={t - 0.2} position={[0, 14, -15]} spread={14} up={18} size={1.6} count={40} colors={["#8a3b2c", "#b5523b", "#efe9df"]} seed={7} />
-      <Cam pos={[lerp(f.pos[0], fb.pos[0], k), lerp(f.pos[1], fb.pos[1], k), lerp(f.pos[2], fb.pos[2], k)]} look={[lerp(f.look[0], fb.look[0], k), lerp(f.look[1], fb.look[1], k), lerp(f.look[2], fb.look[2], k)]} fov={44} shake={shake} />
+      <Cam pos={[lerp(f.pos[0], fb.pos[0], k), lerp(f.pos[1], fb.pos[1], k), lerp(f.pos[2], fb.pos[2], k)]} look={[lerp(f.look[0], fb.look[0], k), lerp(f.look[1], fb.look[1], k), lerp(f.look[2], fb.look[2], k)]} fov={44} shake={shake} far={3000} />
     </SchoolFront>
   );
 };
@@ -318,7 +319,7 @@ export const L20: React.FC<ShotProps> = ({ t, shake }) => {
     <Driveway fog={SKYFOG} ground={4000}>
       <CloudLayer y={hc(L) * 0.58} area={[2400, 2400]} count={140} size={150} center={GP} t={t} opacity={0.75} />
       <C look={L} position={GP} pose={layer(m.idle(t, 1), m.handsHips())} expression="smug" blinkSeed={1} />
-      <Cam pos={[GP[0] + lerp(380, 420, k), lerp(70, 90, k), GP[2] + lerp(520, 560, k)]} look={[GP[0], 140, GP[2]]} fov={44} shake={shake} />
+      <Cam pos={[GP[0] + lerp(120, 150, k), lerp(14, 22, k), GP[2] + lerp(190, 220, k)]} look={[GP[0], 120, GP[2]]} fov={60} shake={shake} far={3000} />
     </Driveway>
   );
 };
@@ -327,8 +328,8 @@ export const L20: React.FC<ShotProps> = ({ t, shake }) => {
 export const L21: React.FC<ShotProps> = ({ t, frame, shake }) => (
   <Driveway fog={SKYFOG} ground={4000}>
     <C look={big(GIANT)} position={GP} pose={m.idle(t, 1)} expression="smug" blinkSeed={1} />
-    <C look={DAD} position={[4, 0, 14]} rotation={[0, -0.5, 0]} pose={layer(m.idle(t, 4), m.holdItem(), { neck: [-0.55, 0, 0] })} expression="angry" mouth={mouthAt(frame)} holdR={<CookieJar count={0} scale={0.55} position={[0, -0.6, 0.3]} rotation={[-Math.PI / 2, 0, 0]} />} blinkSeed={4} />
-    <Cam pos={[8.5, 2.6, 22]} look={[0, 6.5, 6]} fov={46} shake={shake} />
+    <C look={DAD} position={[GP[0] + 44, 0, GP[2] + 64]} rotation={[0, -0.5, 0]} pose={layer(m.idle(t, 4), m.holdItem(), { neck: [-0.55, 0, 0] })} expression="angry" mouth={mouthAt(frame)} holdR={<CookieJar count={0} scale={0.55} position={[0, -0.6, 0.3]} rotation={[-Math.PI / 2, 0, 0]} />} blinkSeed={4} />
+    <Cam pos={[GP[0] + 50, 2.4, GP[2] + 76]} look={[GP[0] + 30, 14, GP[2] + 30]} fov={50} shake={shake} far={3000} />
   </Driveway>
 );
 

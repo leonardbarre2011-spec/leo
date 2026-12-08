@@ -226,8 +226,32 @@ const cloudTex = () =>
     }
   });
 
+const seaTex = () =>
+  makeTexture(
+    "cloud-sea",
+    512,
+    512,
+    (ctx, w, h) => {
+      ctx.fillStyle = "#f4f8ff";
+      ctx.fillRect(0, 0, w, h);
+      const r = rng(41);
+      for (let i = 0; i < 260; i++) {
+        const x = r() * w,
+          y = r() * h,
+          rad = 18 + r() * 50;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        const c = r() > 0.5 ? "255,255,255" : "214,226,244";
+        g.addColorStop(0, `rgba(${c},0.8)`);
+        g.addColorStop(1, `rgba(${c},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+      }
+    },
+    { repeat: [8, 8] },
+  );
+
 /** A sea of soft billboard clouds at height y, spanning `area` (x,z). */
-export const CloudLayer: React.FC<{ y?: number; area?: [number, number]; count?: number; seed?: number; t?: number; center?: V3; size?: number; opacity?: number }> = ({
+export const CloudLayer: React.FC<{ y?: number; area?: [number, number]; count?: number; seed?: number; t?: number; center?: V3; size?: number; opacity?: number; sea?: boolean }> = ({
   y = 120,
   area = [600, 600],
   count = 90,
@@ -236,6 +260,7 @@ export const CloudLayer: React.FC<{ y?: number; area?: [number, number]; count?:
   center = [0, 0, 0],
   size = 60,
   opacity = 1,
+  sea = false,
 }) => {
   const cs = useMemo(() => {
     const r = rng(seed);
@@ -244,6 +269,12 @@ export const CloudLayer: React.FC<{ y?: number; area?: [number, number]; count?:
   const map = cloudTex();
   return (
     <group position={[center[0], y, center[2]]}>
+      {sea && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -size * 0.12, 0]}>
+          <planeGeometry args={[area[0] * 3, area[1] * 3]} />
+          <meshBasicMaterial map={seaTex()} color="#ffffff" fog={false} />
+        </mesh>
+      )}
       {cs.map((c, i) => (
         <sprite key={i} position={[c.x + t * 2, c.dy, c.z]} scale={[c.s, c.s * 0.6, 1]}>
           <spriteMaterial map={map} transparent opacity={opacity} depthWrite={false} fog={false} />

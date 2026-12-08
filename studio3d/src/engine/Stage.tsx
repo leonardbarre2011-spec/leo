@@ -77,7 +77,7 @@ export const Lights: React.FC<{
 };
 
 /** Camera. `shake` is in world units, driven by the frame. */
-export const Cam: React.FC<{ pos: V3; look: V3; fov?: number; shake?: number; roll?: number }> = ({ pos, look, fov = 38, shake = 0, roll = 0 }) => {
+export const Cam: React.FC<{ pos: V3; look: V3; fov?: number; shake?: number; roll?: number; far?: number }> = ({ pos, look, fov = 38, shake = 0, roll = 0, far = 400 }) => {
   const { camera } = useThree();
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -90,8 +90,8 @@ export const Cam: React.FC<{ pos: V3; look: V3; fov?: number; shake?: number; ro
     cam.lookAt(look[0] + sx * 0.5, look[1] + sy * 0.5, look[2]);
     cam.fov = fov;
     cam.aspect = width / height;
-    cam.near = 0.1;
-    cam.far = 400;
+    cam.near = far > 400 ? 0.5 : 0.1;
+    cam.far = far;
     cam.updateProjectionMatrix();
   });
   return null;
