@@ -21,17 +21,17 @@ const std = (color: string, rough = 0.6, metal = 0, extra: Record<string, unknow
 /* ------------------------------ sneeze ------------------------------ */
 
 const mistTex = () =>
-  makeTexture("sneeze-mist", 128, 128, (ctx, w, h) => {
+  makeTexture("sneeze-mist2", 128, 128, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    g.addColorStop(0, "rgba(255,255,255,0.95)");
-    g.addColorStop(0.45, "rgba(235,245,255,0.55)");
-    g.addColorStop(1, "rgba(235,245,255,0)");
+    g.addColorStop(0, "rgba(215,248,232,1)");
+    g.addColorStop(0.45, "rgba(170,225,215,0.7)");
+    g.addColorStop(1, "rgba(170,225,215,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   });
 
 /** A sneeze: a cone of soft mist puffs + droplets shooting along local +z. t in seconds since the sneeze. */
-export const SneezeBurst: React.FC<G & { t: number; size?: number; seed?: number }> = ({ t, size = 1, seed = 2, ...g }) => {
+export const SneezeBurst: React.FC<G & { t: number; size?: number; seed?: number; reach?: number }> = ({ t, size = 1, seed = 2, reach = 1, ...g }) => {
   const parts = useMemo(() => {
     const r = rng(seed);
     return Array.from({ length: 34 }, () => ({ a: r() * Math.PI * 2, s: r() * 0.55, v: 2.4 + r() * 4, sz: 0.5 + r() * 0.8, d: r() < 0.3 }));
@@ -42,7 +42,7 @@ export const SneezeBurst: React.FC<G & { t: number; size?: number; seed?: number
     <group {...g} scale={size}>
       {parts.map((p, i) => {
         const k = 1 - Math.exp(-t * 4);
-        const dist = p.v * k * 0.8;
+        const dist = p.v * k * 0.8 * reach;
         const spread = p.s * dist;
         const x = Math.cos(p.a) * spread;
         const y = Math.sin(p.a) * spread - (p.d ? t * t * 2 : 0);

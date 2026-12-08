@@ -41,9 +41,9 @@ const snapAt = (t: number, s: number) => (t < s ? 0 : Math.exp(-(t - s) * 6) * 1
 const windAt = (t: number, a: number, s: number) => (t < s ? ease.in(prog(t, a, s)) : 0);
 
 /** head-height sneeze burst for a character standing at pos facing ry */
-const Achoo: React.FC<{ t: number; pos: V3; ry: number; l?: LookHD; size?: number; seed?: number }> = ({ t, pos, ry, l = MAX, size = 1, seed }) => (
+const Achoo: React.FC<{ t: number; pos: V3; ry: number; l?: LookHD; size?: number; seed?: number; reach?: number }> = ({ t, pos, ry, l = MAX, size = 1, seed, reach }) => (
   <group position={[pos[0], pos[1] + hc(l) - 0.25, pos[2]]} rotation={[0, ry, 0]}>
-    <SneezeBurst t={t} position={[0, 0, 0.7]} rotation={[0.25, 0, 0]} size={size} seed={seed} />
+    <SneezeBurst t={t} position={[0, 0, 0.7]} rotation={[0.25, 0, 0]} size={size} seed={seed} reach={reach} />
   </group>
 );
 
@@ -66,12 +66,12 @@ export const K01: React.FC<ShotProps> = ({ t, shake }) => {
 // 2 — "sneezes," : ACHOO close-up, mist burst toward camera side
 export const K02: React.FC<ShotProps> = ({ t, shake }) => {
   const s = 0.12;
-  const f = faceCam(MAXP, MAX, 4.6, 0.9);
+  const f = faceCam(MAXP, MAX, 4.6, 1.45);
   return (
     <LivingRoomHD sign={false}>
-      <C look={MAX} position={MAXP} pose={layer(m.idle(t, 1), sneezePose(windAt(t, -0.5, s), snapAt(t, s)))} expression="sneeze" blinkSeed={1} />
-      <Achoo t={t - s} pos={MAXP} ry={0} size={1.5} />
-      <Cam pos={f.pos} look={f.look} fov={42} shake={shake + snapAt(t, s) * 0.15} />
+      <C look={MAX} position={MAXP} rotation={[0, 0, 0]} pose={layer(m.idle(t, 1), sneezePose(windAt(t, -0.5, s), snapAt(t, s)))} expression="sneeze" blinkSeed={1} />
+      <Achoo t={t - s} pos={MAXP} ry={0} size={0.9} reach={0.4} />
+      <Cam pos={f.pos} look={[f.look[0], f.look[1] + 0.3, f.look[2] + 0.8]} fov={48} shake={shake + snapAt(t, s) * 0.15} />
     </LivingRoomHD>
   );
 };
