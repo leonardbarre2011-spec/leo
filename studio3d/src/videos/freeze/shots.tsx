@@ -61,11 +61,11 @@ const Breakfast: React.FC<{ tf: number; frozen: boolean; momMouth?: number; cake
 
 // 1 — "My son freezes time" : HOOK – frozen kitchen, Leo strolls through and waves at mom's face
 export const Z01: React.FC<ShotProps> = ({ t, shake }) => {
-  const LP: V3 = [lerp(-1.2, -2.2, ease.inOut(prog(t, 0, 1.1))), 0, lerp(4.6, 3.6, ease.inOut(prog(t, 0, 1.1)))];
+  const LP: V3 = [lerp(-1.2, -2.6, ease.inOut(prog(t, 0, 1.1))), 0, lerp(-2.6, 0.2, ease.inOut(prog(t, 0, 1.1)))];
   return (
     <Breakfast tf={0} frozen>
-      <C look={LEO} position={LP} rotation={[0, -1.6, 0]} pose={layer(m.idle(t, 1), { lShoulder: [-1.6, -0.4, Math.sin(t * 14) * 0.35] })} expression="grin" blinkSeed={1} />
-      <Cam pos={[lerp(2.2, 1.2, t / 1.15), 4.6, 11]} look={[-1.6, 3.6, 2.2]} fov={44} shake={shake} />
+      <C look={LEO} position={LP} rotation={[0, -0.6, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.6, 0.4, Math.sin(t * 14) * 0.35] })} expression="grin" blinkSeed={1} />
+      <Cam pos={[lerp(1.2, 0.4, t / 1.15), 5.6, 14]} look={[-0.6, 3.4, 1.4]} fov={46} shake={shake} />
     </Breakfast>
   );
 };
@@ -114,8 +114,8 @@ export const Z04: React.FC<ShotProps> = ({ t, frame, shake }) => {
 // 5 — "The milk stops in mid-air." : the pour, frozen solid
 export const Z05: React.FC<ShotProps> = ({ t, shake }) => (
   <Breakfast tf={0} frozen>
-    <C look={LEO} position={[0.8, 0, 3.4]} rotation={[0, 0.5, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.5, 0.1, 0], neck: [0.15, 0.3, 0] })} expression="grin" blinkSeed={1} />
-    <Cam pos={[lerp(4.6, 4.0, t / 1.53), 4.4, lerp(5.2, 4.6, t / 1.53)]} look={[2.2, 3.7, 0.8]} fov={38} shake={shake} />
+    <C look={LEO} position={[-0.6, 0, 2.2]} rotation={[0, 1.2, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.5, 0.1, 0], neck: [0.15, 0.3, 0] })} expression="grin" blinkSeed={1} />
+    <Cam pos={[lerp(0.9, 1.1, t / 1.53), 4.4, lerp(5.2, 4.6, t / 1.53)]} look={[2.2, 3.7, 0.8]} fov={42} shake={shake} />
   </Breakfast>
 );
 
@@ -133,7 +133,7 @@ export const Z07: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <Breakfast tf={0} frozen cakeEaten={eaten}>
       <C look={LEO} position={[0.2, 0, -2.6]} pose={layer(m.idle(t, 1), { rShoulder: [-1.4 - Math.max(0, Math.sin(t * 14)) * 0.5, 0.1, 0], lShoulder: [-1.4 - Math.max(0, Math.sin(t * 14 + 1.5)) * 0.5, -0.1, 0], neck: [0.15, 0, 0] })} expression="grin" mouth={(Math.sin(t * 16) + 1) * 0.35} blinkSeed={1} />
-      <Cam pos={[lerp(0.8, 0.4, t / 1.5), 5, 6]} look={[0.2, 3.6, -1.6]} fov={44} shake={shake} />
+      <Cam pos={[lerp(-2.2, -1.8, t / 1.5), 5.4, 5.6]} look={[0.2, 3.4, -1.6]} fov={44} shake={shake} />
     </Breakfast>
   );
 };
@@ -191,7 +191,7 @@ export const Z09: React.FC<ShotProps> = ({ t, frame, shake }) => {
 export const Z10: React.FC<ShotProps> = ({ t, shake }) => (
   <Class tf={0} frozen>
     <C look={LEO} position={[NERD[0] + 1.4, 0, NERD[2] - 0.2]} rotation={[0, -2.4, 0]} pose={layer(m.idle(t, 1), { neck: [0.45, 0, 0], torso: [0.3, 0, 0], rShoulder: [-1.2 + Math.sin(t * 20) * 0.1, 0, 0] })} expression="smug" holdR={<TestPaper rotation={[-1.2, 0, 0]} position={[0, -0.4, 0.4]} grade="?" scale={0.8} />} blinkSeed={1} />
-    <Cam pos={[NERD[0] + 4.5, 5.6, NERD[2] + 5]} look={[NERD[0] + 0.6, 2.8, NERD[2] - 1]} fov={42} shake={shake} />
+    <Cam pos={[NERD[0] - 2.6, 5.2, NERD[2] - 5.6]} look={[NERD[0] + 0.6, 3.0, NERD[2]]} fov={42} shake={shake} />
   </Class>
 );
 
@@ -243,7 +243,7 @@ export const Z14: React.FC<ShotProps> = ({ t, shake }) => {
       <C look={castHD.bully} position={BULLY} rotation={[0, 0, 0]} pose={layer(m.idle(0, 8), m.pointCam())} expression="angry" mouth={0.8} frozen blinkSeed={8} />
       <C look={LEO} position={[BULLY[0] + 0.3, 0, BULLY[2] + 2.6]} rotation={[0, Math.PI, 0]} pose={layer(m.kneel(), { rShoulder: [-1.2 + Math.sin(t * 18) * 0.25, 0, 0], lShoulder: [-1.2 - Math.sin(t * 18) * 0.25, 0, 0], neck: [0.5, 0, 0], torso: [0.3, 0, 0] })} expression="smug" blinkSeed={1} />
       {t > 0.35 && <Shoelace a={a} b={b} />}
-      <Cam pos={[BULLY[0] + 3.4, 1.6, BULLY[2] + 5.2]} look={[BULLY[0], 0.9, BULLY[2] + 0.6]} fov={44} shake={shake} />
+      <Cam pos={[BULLY[0] - 5.5, 2.2, BULLY[2] + 3.4]} look={[BULLY[0], 1.0, BULLY[2] + 1]} fov={44} shake={shake} />
     </Hallway>
   );
 };
@@ -267,12 +267,13 @@ export const Z15: React.FC<ShotProps> = ({ t, shake }) => {
 
 /* ------------------------------ baby ------------------------------ */
 const MOML: V3 = [-1.4, 0, -3];
-const BABY_IN_ARMS = <C look={castHD.baby} position={[0, -0.9, 0.55]} rotation={[0, 0, 0]} pose={m.sit()} expression="smile" blinkSeed={11} />;
+const BABYP: V3 = [0.4, 0, -1.2];
 
 // 16 — "Then we had a baby…" : mom with the baby, Leo peeks over
 export const Z16: React.FC<ShotProps> = ({ t, shake }) => (
   <LivingRoomHD sign={false}>
-    <C look={MOM} position={MOML} pose={layer(m.idle(t, 2), m.hug())} expression="love" holdR={BABY_IN_ARMS} blinkSeed={2} />
+    <C look={MOM} position={MOML} pose={layer(m.idle(t, 2), m.handsHips())} expression="love" blinkSeed={2} />
+    <C look={castHD.baby} position={BABYP} rotation={[0, -0.2, 0]} pose={m.idle(t, 11)} expression="smile" blinkSeed={11} />
     <C look={LEO} position={[1.6, 0, -1.6]} rotation={[0, -0.8, 0]} pose={layer(m.idle(t, 1), { neck: [0.3, -0.2, 0] })} expression="smile" blinkSeed={1} />
     <C look={DAD} position={[-4.6, 0, -2]} rotation={[0, 0.6, 0]} pose={layer(m.idle(t, 4), m.crossArms())} expression="smile" blinkSeed={4} />
     <Cam pos={[lerp(0.5, 0, t / 1.71), 4.8, 8.5]} look={[-1, 3.4, -2.4]} fov={44} shake={shake} />
@@ -280,13 +281,13 @@ export const Z16: React.FC<ShotProps> = ({ t, shake }) => (
 );
 
 // 17 — "…and her first word was…" (riser) : baby close-up, mouth opening
-const BABYW: V3 = [-1.4, 3.05, -2.2];
-export const Z17: React.FC<ShotProps> = ({ t, shake }) => {
+export const Z17: React.FC<ShotProps> = ({ t, frame, shake }) => {
   const k = prog(t, 0, 0.89);
+  const f = faceCam(BABYP, castHD.baby, 3.2, -0.2);
   return (
     <LivingRoomHD sign={false}>
-      <C look={MOM} position={MOML} pose={layer(m.idle(t, 2), m.hug())} expression="love" holdR={BABY_IN_ARMS} blinkSeed={2} />
-      <Cam pos={[BABYW[0] + 0.3, BABYW[1] + 0.9, lerp(BABYW[2] + 4.2, BABYW[2] + 3, ease.in(k))]} look={[BABYW[0], BABYW[1] + 0.6, BABYW[2]]} fov={lerp(40, 32, k)} shake={shake + k * 0.03} />
+      <C look={castHD.baby} position={BABYP} rotation={[0, -0.2, 0]} pose={m.idle(t, 11)} expression={k > 0.6 ? "shock" : "smile"} mouth={k * 0.6 + mouthAt(frame) * 0} blinkSeed={11} />
+      <Cam pos={[f.pos[0], f.pos[1], lerp(f.pos[2] + 0.6, f.pos[2] - 0.6, ease.in(k))]} look={f.look} fov={lerp(40, 32, k)} shake={shake + k * 0.03} />
     </LivingRoomHD>
   );
 };
@@ -294,7 +295,8 @@ export const Z17: React.FC<ShotProps> = ({ t, shake }) => {
 // 18 — "LEO!" (boom 0 → FREEZE) : the baby yells… everyone locks, Leo facepalms
 export const Z18: React.FC<ShotProps> = ({ t, shake }) => (
   <LivingRoomHD sign={false}>
-    <C look={MOM} position={MOML} pose={layer(m.idle(0, 2), m.hug())} expression="shock" holdR={<C look={castHD.baby} position={[0, -0.9, 0.55]} pose={m.sit()} expression="angry" mouth={0.9} frozen blinkSeed={11} />} frozen blinkSeed={2} />
+    <C look={MOM} position={MOML} pose={layer(m.idle(0, 2), m.handsHips())} expression="shock" frozen blinkSeed={2} />
+    <C look={castHD.baby} position={BABYP} rotation={[0, -0.2, 0]} pose={layer(m.idle(0, 11), m.armsUp())} expression="angry" mouth={0.9} frozen blinkSeed={11} />
     <C look={DAD} position={[-4.6, 0, -2]} rotation={[0, 0.6, 0]} pose={layer(m.idle(0, 4), m.crossArms())} expression="shock" frozen blinkSeed={4} />
     <C look={LEO} position={[1.6, 0, -1.6]} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 1), blend({}, m.facepalm(), into(t, 0.15, 0.3)))} expression="sad" blinkSeed={1} />
     <Cam pos={[0.4, 4.6, lerp(8, 7.2, t / 0.72)]} look={[-0.6, 3.4, -2.2]} fov={44} shake={shake} />
@@ -307,7 +309,8 @@ export const Z19: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <LivingRoomHD sign={false}>
       <WallClock position={[-3, 7.4, -9.8]} time={3 + t * 3} scale={1.1} />
-      <C look={MOM} position={MOML} pose={layer(m.idle(0, 2), m.hug())} expression="shock" holdR={<C look={castHD.baby} position={[0, -0.9, 0.55]} pose={m.sit()} expression="angry" mouth={live ? 0.9 : 0.6} frozen blinkSeed={11} />} frozen blinkSeed={2} />
+      <C look={MOM} position={MOML} pose={layer(m.idle(0, 2), m.handsHips())} expression="shock" frozen blinkSeed={2} />
+      <C look={castHD.baby} position={BABYP} rotation={[0, -0.2, 0]} pose={layer(m.idle(0, 11), m.armsUp())} expression="angry" mouth={live ? 0.9 : 0.5} frozen blinkSeed={11} />
       <C look={LEO} position={[2, 0, -0.6]} rotation={[0, -0.5, 0]} pose={layer(m.idle(t, 1), m.sit(), { root: [0, -2.0, 0], neck: [0.2, 0, 0.25] }, m.crossArms())} expression="sad" blinkSeed={1} />
       <Cam pos={[1.2, 4.2, 9]} look={[-0.6, 4, -3]} fov={46} shake={shake} />
     </LivingRoomHD>
@@ -318,7 +321,8 @@ export const Z19: React.FC<ShotProps> = ({ t, shake }) => {
 export const Z20: React.FC<ShotProps> = ({ t, shake }) => (
   <LivingRoomHD sign={false}>
     <DustMotes t={t} position={[-1.5, 0.5, -2]} area={[9, 7, 5]} />
-    <C look={MOM} position={MOML} pose={layer(m.idle(0, 2), m.hug())} expression="shock" holdR={<C look={castHD.baby} position={[0, -0.9, 0.55]} pose={m.sit()} expression="angry" mouth={0.9} frozen blinkSeed={11} />} frozen blinkSeed={2} />
+    <C look={MOM} position={MOML} pose={layer(m.idle(0, 2), m.handsHips())} expression="shock" frozen blinkSeed={2} />
+    <C look={castHD.baby} position={BABYP} rotation={[0, -0.2, 0]} pose={layer(m.idle(0, 11), m.armsUp())} expression="angry" mouth={0.9} frozen blinkSeed={11} />
     <C look={DAD} position={[-4.6, 0, -2]} rotation={[0, 0.6, 0]} pose={layer(m.idle(0, 4), m.crossArms())} expression="shock" frozen blinkSeed={4} />
     <Cobweb position={[MOML[0] - 0.6, 5.6, MOML[2] + 0.6]} size={1.6} />
     <Cobweb position={[-5.4, 5.5, -1.6]} rotation={[0, 0.6, 0]} size={1.5} />

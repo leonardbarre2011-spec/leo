@@ -79,12 +79,12 @@ const FreezeHUD: React.FC<{ T: number; on: boolean }> = ({ T, on }) => {
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(120,170,255,0.05) 40%, rgba(40,80,170,0.35) 100%)" }} />
-      <div style={{ position: "absolute", top: 150, left: 70, display: "flex", alignItems: "center", gap: 18, opacity: 0.92, transform: `scale(${0.6 + 0.4 * pop})`, transformOrigin: "left center" }}>
+      <div style={{ position: "absolute", top: 170, left: 0, right: 0, justifyContent: "center", display: "flex", alignItems: "center", gap: 18, opacity: 0.92, transform: `scale(${0.6 + 0.4 * pop})`, transformOrigin: "center center" }}>
         <div style={{ display: "flex", gap: 12 }}>
-          <div style={{ width: 22, height: 74, background: "#fff", borderRadius: 4, boxShadow: "0 0 18px rgba(140,190,255,0.9)" }} />
-          <div style={{ width: 22, height: 74, background: "#fff", borderRadius: 4, boxShadow: "0 0 18px rgba(140,190,255,0.9)" }} />
+          <div style={{ width: 30, height: 100, background: "#fff", borderRadius: 4, boxShadow: "0 0 18px rgba(140,190,255,0.9)" }} />
+          <div style={{ width: 30, height: 100, background: "#fff", borderRadius: 4, boxShadow: "0 0 18px rgba(140,190,255,0.9)" }} />
         </div>
-        <div style={{ color: "#fff", fontFamily: "Arial Black, Arial, sans-serif", fontSize: 52, letterSpacing: 4, textShadow: "0 0 18px rgba(120,170,255,0.9), 0 4px 0 rgba(0,0,0,0.4)" }}>TIME STOPPED</div>
+        <div style={{ color: "#fff", fontFamily: "Arial Black, Arial, sans-serif", fontSize: 78, letterSpacing: 5, textShadow: "0 0 18px rgba(120,170,255,0.9), 0 4px 0 rgba(0,0,0,0.4)" }}>TIME STOPPED</div>
       </div>
     </AbsoluteFill>
   );
