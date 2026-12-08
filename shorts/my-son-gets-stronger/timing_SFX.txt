@@ -1,0 +1,15 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:02.40  boom    -6 dB  (coupé 0.9s) boom @ no
+0:03.64  woosh   -8 dB               woosh @ lifted
+0:05.15  boom    -6 dB  (coupé 0.9s) boom @ car
+0:08.81  woosh   -8 dB               woosh @ then
+0:08.87  boom    -6 dB  (coupé 1.0s) boom @ wall
+0:09.44  riser   -3 dB  (coupé 2.5s) riser @ punched
+0:12.35  boom    -4 dB               boom @ moon
+0:16.83  boom    -6 dB  (coupé 1.0s) boom @ mistake
+0:17.97  woosh   -8 dB               woosh @ so
+0:18.33  boom    -7 dB  (coupé 0.9s) boom @ general
+0:24.38  fahhh   -7 dB               fahhh @ ponies
+0:24.74  riser   -4 dB  (coupé 2.5s) riser @ drive
+0:27.40  boom    -6 dB  (coupé 0.9s) boom @ drive

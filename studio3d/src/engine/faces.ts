@@ -249,7 +249,7 @@ export const faceTex = (o: FaceOpts) => {
 /* Shirt decals                                                        */
 /* ------------------------------------------------------------------ */
 
-export type Decal = "magnet" | "dad" | "boss" | "nurse" | "heart" | "star" | "doctor" | "zzz" | "none";
+export type Decal = "magnet" | "dad" | "boss" | "nurse" | "heart" | "star" | "doctor" | "zzz" | "muscle" | "flower" | "none";
 
 export const decalTex = (d: Decal) =>
   makeTexture(`decal-${d}`, 512, 512, (ctx, w, h) => {
@@ -336,6 +336,46 @@ export const decalTex = (d: Decal) =>
       ctx.beginPath();
       ctx.arc(w / 2, 60, 150, Math.PI * 0.2, Math.PI * 0.8);
       ctx.stroke();
+    } else if (d === "muscle") {
+      // lightning bolt
+      ctx.fillStyle = "#ffcc00";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.moveTo(290, 70);
+      ctx.lineTo(170, 250);
+      ctx.lineTo(250, 250);
+      ctx.lineTo(210, 360);
+      ctx.lineTo(350, 180);
+      ctx.lineTo(268, 180);
+      ctx.lineTo(320, 70);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fill();
+      ctx.fillStyle = "#ffcc00";
+      ctx.font = `92px "Luckiest Guy", sans-serif`;
+      ctx.fillText("SAY NO.", w / 2, 420);
+      ctx.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < 900; i++) {
+        ctx.fillStyle = `rgba(0,0,0,${((i * 7919) % 100) / 250})`;
+        ctx.fillRect((i * 97) % w, (i * 53) % h, 3, 3);
+      }
+      ctx.globalCompositeOperation = "source-over";
+    } else if (d === "flower") {
+      for (let k = 0; k < 6; k++) {
+        const x = 90 + ((k * 137) % 340);
+        const y = 90 + ((k * 211) % 330);
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = "#fff59d";
+          ctx.beginPath();
+          ctx.ellipse(x + Math.cos(i) * 22, y + Math.sin(i) * 22, 16, 10, i, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#ff7043";
+        ctx.beginPath();
+        ctx.arc(x, y, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else if (d === "zzz") {
       ctx.fillStyle = "#ffffff";
       ctx.font = `110px "Luckiest Guy", sans-serif`;

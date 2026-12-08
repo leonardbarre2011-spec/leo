@@ -117,6 +117,23 @@ export const m = {
   facepalm: (): R6Pose => ({ rShoulder: [-2.35, 0, 0.55], neck: [0.35, 0, 0], torso: [0.12, 0, 0] }),
   flex: (): R6Pose => ({ lShoulder: [0, 0, 1.6], rShoulder: [0, 0, -1.6], torso: [-0.08, 0, 0], neck: [-0.1, 0, 0] }),
   cover: (): R6Pose => ({ lShoulder: [-2.4, 0, -0.35], rShoulder: [-2.4, 0, 0.35], neck: [0.3, 0, 0], torso: [0.2, 0, 0] }),
+  /** finger wag "no" (right arm forward, forearm wag via shoulder roll) */
+  wag: (t: number): R6Pose => ({ rShoulder: [-1.75, 0.25, -0.2 + Math.sin(t * 16) * 0.22], torso: [0.05, -0.1, 0], neck: [0.05, 0.08, Math.sin(t * 16) * 0.05] }),
+  crossArms: (): R6Pose => ({ lShoulder: [-1.25, -0.9, 0.2], rShoulder: [-1.15, 0.9, -0.2], torso: [-0.04, 0, 0], neck: [-0.06, 0, 0] }),
+  /** one knee down (proposal) — R6 has no knees: one leg forward, the other back, body lowered */
+  kneel: (): R6Pose => ({ root: [0, -0.95, 0], lHip: [-1.5, 0, 0.04], rHip: [1.2, 0, -0.04], torso: [0.06, 0, 0] }),
+  salute: (): R6Pose => ({ rShoulder: [-2.5, 0.2, 0.95], torso: [-0.05, 0, 0], neck: [-0.08, 0, 0] }),
+  /** both arms straight up holding something heavy */
+  lift: (): R6Pose => ({ lShoulder: [-3.05, 0, -0.08], rShoulder: [-3.05, 0, 0.08], torso: [-0.06, 0, 0], neck: [-0.25, 0, 0] }),
+  liftOne: (): R6Pose => ({ rShoulder: [-3.1, 0, 0.05], lShoulder: [0.1, 0, 0.35], torso: [-0.04, 0, -0.05], neck: [-0.2, 0, 0.05] }),
+  punchUp: (): R6Pose => ({ rShoulder: [-3.12, 0, 0.0], lShoulder: [0.5, 0, 0.3], lHip: [0.35, 0, 0.05], rHip: [-0.2, 0, -0.05], torso: [-0.08, 0, 0], neck: [-0.4, 0, 0] }),
+  reachUp: (): R6Pose => ({ lShoulder: [-2.2, 0, -0.2], rShoulder: [-2.2, 0, 0.2], neck: [-0.35, 0, 0], torso: [-0.06, 0, 0] }),
+  nervous: (): R6Pose => ({ lShoulder: [-0.6, -0.45, 0.1], rShoulder: [-0.6, 0.45, -0.1], neck: [0.12, 0, 0], torso: [0.06, 0, 0] }),
+  holdItem: (): R6Pose => ({ rShoulder: [-1.35, 0.1, -0.05], neck: [0.15, 0.08, 0] }),
+  hug: (): R6Pose => ({ lShoulder: [-1.5, -0.5, 0.1], rShoulder: [-1.5, 0.5, -0.1], torso: [0.1, 0, 0] }),
+  plead: (): R6Pose => ({ lShoulder: [-1.2, -0.55, 0.05], rShoulder: [-1.2, 0.55, -0.05], neck: [-0.15, 0, 0.12], torso: [0.08, 0, 0] }),
+  /** power stance: fists clenched down, chest out */
+  power: (t: number): R6Pose => ({ lShoulder: [0.1, 0, 0.45 + Math.sin(t * 30) * 0.02], rShoulder: [0.1, 0, -0.45 - Math.sin(t * 30) * 0.02], lHip: [0, 0, 0.18], rHip: [0, 0, -0.18], torso: [-0.1, 0, 0], neck: [0.08, 0, 0], root: [Math.sin(t * 40) * 0.02, -0.05, 0] }),
   /** sitting on a chair (legs forward) – place the character so the hips are on the seat */
   sit: (): R6Pose => ({ lHip: [-1.57, 0, 0.03], rHip: [-1.57, 0, -0.03] }),
   /** lying on the back; put the character at bed height, rotation x = -PI/2 handled here */

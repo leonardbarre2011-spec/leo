@@ -3,8 +3,10 @@ import { Composition, Folder } from "remotion";
 import { loadFonts } from "./engine/fonts";
 import { Lineup } from "./engine/Lineup";
 import { LineupR6 } from "./engine/LineupR6";
+import { LineupHD } from "./engine/LineupHD";
 import { Magnet, MAGNET_DURATION_S } from "./videos/magnet/Magnet";
 import { Sleep, SLEEP_DURATION_S } from "./videos/sleep/Sleep";
+import { Strong, STRONG_DURATION_S } from "./videos/strong/Strong";
 
 loadFonts();
 
@@ -16,10 +18,16 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Engine">
         <Composition id="Lineup" component={Lineup} width={1080} height={1920} fps={FPS} durationInFrames={90} />
         <Composition id="LineupR6" component={LineupR6} width={1080} height={1920} fps={FPS} durationInFrames={90} />
+        <Composition id="LineupHD" component={LineupHD} width={1080} height={1920} fps={FPS} durationInFrames={90} defaultProps={{ close: 0 }} />
+        <Composition id="LineupHD2" component={() => <LineupHD close={2} />} width={1080} height={1920} fps={FPS} durationInFrames={90} />
+        <Composition id="LineupHD1" component={() => <LineupHD close={1} />} width={1080} height={1920} fps={FPS} durationInFrames={90} />
+        <Composition id="LineupHD3" component={() => <LineupHD close={3} />} width={1080} height={1920} fps={FPS} durationInFrames={90} />
+        <Composition id="LineupHD4" component={() => <LineupHD close={4} />} width={1080} height={1920} fps={FPS} durationInFrames={90} />
       </Folder>
       <Folder name="Videos">
         <Composition id="Magnet" component={Magnet} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(MAGNET_DURATION_S * FPS)} />
         <Composition id="Sleep" component={Sleep} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SLEEP_DURATION_S * FPS)} />
+        <Composition id="Strong" component={Strong} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(STRONG_DURATION_S * FPS)} />
       </Folder>
     </>
   );

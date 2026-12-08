@@ -91,12 +91,22 @@ def run(cfg):
     voice_out = os.path.join(out, "VO_traitee.wav")
     sh(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", tight, "-af", f"atempo={tempo},{CHAIN},aresample={SR}", "-ar", str(SR), voice_out])
 
+    # piecewise map original time -> output time (times inside a cut gap snap to the gap's edge)
+    segs, acc = [], 0
+    for x, y in keep:
+        segs.append((x / SR, y / SR, acc / SR))
+        acc += y - x
+
     def nt(t):
-        r = 0
-        for end, rem in cum:
-            if t >= end - 1e-6:
-                r = rem
-        return round((t - r) / tempo, 3)
+        out_t = 0.0
+        for x, y, o in segs:
+            if t < x:
+                out_t = o
+                break
+            out_t = o + min(t, y) - x
+            if t <= y:
+                break
+        return round(out_t / tempo, 3)
 
     new_words = [{"w": w, "s": nt(s), "e": nt(e)} for s, e, w in words]
     json.dump(new_words, open(cfg["words_json"], "w"))
