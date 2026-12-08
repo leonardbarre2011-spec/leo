@@ -34,7 +34,7 @@ const mistTex = () =>
 export const SneezeBurst: React.FC<G & { t: number; size?: number; seed?: number }> = ({ t, size = 1, seed = 2, ...g }) => {
   const parts = useMemo(() => {
     const r = rng(seed);
-    return Array.from({ length: 34 }, () => ({ a: r() * Math.PI * 2, s: r() * 0.55, v: 4 + r() * 6, sz: 0.4 + r() * 0.7, d: r() < 0.3 }));
+    return Array.from({ length: 34 }, () => ({ a: r() * Math.PI * 2, s: r() * 0.55, v: 2.4 + r() * 4, sz: 0.5 + r() * 0.8, d: r() < 0.3 }));
   }, [seed]);
   if (t < 0 || t > 1.6) return null;
   const map = mistTex();

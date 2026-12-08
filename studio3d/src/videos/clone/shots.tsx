@@ -70,7 +70,7 @@ export const K02: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <LivingRoomHD sign={false}>
       <C look={MAX} position={MAXP} pose={layer(m.idle(t, 1), sneezePose(windAt(t, -0.5, s), snapAt(t, s)))} expression="sneeze" blinkSeed={1} />
-      <Achoo t={t - s} pos={MAXP} ry={0} />
+      <Achoo t={t - s} pos={MAXP} ry={0} size={1.5} />
       <Cam pos={f.pos} look={f.look} fov={42} shake={shake + snapAt(t, s) * 0.15} />
     </LivingRoomHD>
   );
@@ -170,14 +170,14 @@ const FR: V3 = [-10.2, 0, -8.6];
 
 // 8 — "They emptied the fridge" : clones swarm the open fridge
 export const K08: React.FC<ShotProps> = ({ t, shake }) => {
-  const spots = useMemo(() => crowdSpots(10, { center: [-6, 0, -1.5], rect: [9, 6], seed: 8, face: FR }), []);
+  const spots = useMemo(() => crowdSpots(9, { center: [-4, 0, -3.5], rect: [6, 5], seed: 8, face: FR }), []);
   return (
     <HomeKitchen fridge={false} jar={false}>
       <FridgeHD position={FR} open={prog(t, 0, 0.25)} full={1 - prog(t, 0.2, 0.69)} />
       <CloneCrowd look={MAX} spots={spots} t={t} jump={0.5} arms={0.4} />
       <C look={MAX} position={[-9.6, 0, -5.4]} rotation={[0, Math.PI - 0.2, 0]} pose={layer(m.idle(t, 1), m.reachUp())} expression="grin" blinkSeed={1} />
       <C look={MAX} position={[-7.4, 0, -5.8]} rotation={[0, -2.4, 0]} pose={layer(m.idle(t, 3), m.holdOut())} expression="grin" blinkSeed={3} />
-      <Cam pos={[-2.5, 6.2, 4]} look={[-8.6, 3.2, -6.6]} fov={44} shake={shake} />
+      <Cam pos={[-1, 8.5, 7]} look={[-8, 3.2, -6.6]} fov={46} shake={shake} />
     </HomeKitchen>
   );
 };
@@ -200,10 +200,10 @@ export const K10: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <SchoolFront showDetector={false}>
       <CloneCrowd look={MAX} spots={moved} t={t} jump={0.35} />
-      {[-2.4, 2.4].map((x, i) => (
+      {[-5.5, 5.5].map((x, i) => (
         <C key={x} look={MAX} position={[x, 0, 12.5 - t * 2.6]} rotation={[0, Math.PI, 0]} pose={m.walk(t + i * 0.3, 1.2)} expression="grin" blinkSeed={i} />
       ))}
-      <Cam pos={[lerp(5, 3, t / 1.31), 2.6, 21]} look={[0, 4.5, 0]} fov={46} shake={shake} />
+      <Cam pos={[lerp(5, 3, t / 1.31), 7.5, 26]} look={[0, 3.5, 0]} fov={46} shake={shake} />
     </SchoolFront>
   );
 };
@@ -217,7 +217,7 @@ export const K11: React.FC<ShotProps> = ({ t, shake }) => {
       {xs.map((x, i) => (
         <C key={x} look={MAX} position={[x, 0, 0.5]} pose={layer(m.idle(t, i), m.raiseR())} expression="grin" blinkSeed={1} />
       ))}
-      <Cam pos={[cx, hc(MAX) + 0.4, 5.6]} look={[cx + 0.6, hc(MAX) - 0.4, 0]} fov={40} shake={shake} />
+      <Cam pos={[cx, hc(MAX) + 0.6, 8.5]} look={[cx + 0.6, hc(MAX) - 0.6, 0]} fov={40} shake={shake} />
     </ClassroomHD>
   );
 };
@@ -250,7 +250,7 @@ export const K12: React.FC<ShotProps> = ({ t, shake }) => {
       {stack.map(([p, r], i) => (
         <C key={i} look={MAX} position={[p[0], p[1] + Math.abs(Math.sin(t * 5 + i)) * 0.06, p[2]]} rotation={r} pose={i >= 2 ? layer(m.sit(), { neck: [0, 0, Math.sin(t * 4 + i) * 0.1] }) : m.idle(t, i)} expression={i % 2 ? "grin" : "smug"} blinkSeed={1} />
       ))}
-      <Cam pos={[lerp(2, 1.2, t / 0.61), 6.2, 10.5]} look={[0, 4.3, 0]} fov={46} shake={shake} />
+      <Cam pos={[lerp(2, 1.2, t / 0.61), 6.6, 15]} look={[0, 5.2, 0]} fov={46} shake={shake} />
     </ClassroomHD>
   );
 };
@@ -304,7 +304,7 @@ export const K15: React.FC<ShotProps> = ({ t, shake }) => {
     <Driveway>
       <C look={castHD.grandma} position={[GMA[0], 0, z]} rotation={[0, Math.PI, 0]} pose={t < 0.8 ? layer(m.walk(t, 0.8), { rShoulder: [-1.2, 0, 0] }) : layer(m.idle(t, 9), m.holdItem())} expression="smile" holdR={<Bouquet rotation={[1.2, 0, 0]} scale={0.9} />} blinkSeed={9} />
       <C look={MAX} position={DOOR} pose={layer(m.idle(t, 1), m.raiseR())} expression="grin" blinkSeed={1} />
-      <Cam pos={[6, 4.6, 15]} look={[0.8, 3.2, 3.5]} fov={40} shake={shake} />
+      <Cam pos={[9, 6, 19]} look={[0.8, 3.2, 4]} fov={40} shake={shake} />
     </Driveway>
   );
 };
@@ -316,7 +316,7 @@ export const K16: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <Driveway>
       <Bouquet position={[DOOR[0] + 0.2, DOOR[1] + 3.3, DOOR[2] + 1.6]} rotation={[0.9, 0.3, 0]} scale={1.1} />
-      <Pollen t={t} position={[DOOR[0], DOOR[1] + 3, DOOR[2] + 1.2]} area={[2.4, 2.4, 2.4]} count={60} />
+      <Pollen t={t} position={[DOOR[0], DOOR[1] + 3, DOOR[2] + 1.2]} area={[2.4, 2.4, 2.4]} count={28} />
       <C look={MAX} position={DOOR} pose={layer(m.idle(t, 1), { neck: [Math.sin(t * 22) * 0.04 * k, 0, 0] })} expression={k > 0.5 ? "sneeze" : "shock"} blinkSeed={1} />
       <Cam pos={[f.pos[0], f.pos[1], lerp(f.pos[2], f.pos[2] - 1.2, ease.in(k))]} look={f.look} fov={lerp(40, 34, k)} shake={shake + k * 0.03} />
     </Driveway>
@@ -332,7 +332,7 @@ export const K17: React.FC<ShotProps> = ({ t, shake }) => {
       <CloneCrowd look={MAX} spots={spots} t={t} jump={0} expression="sneeze" />
       <C look={MAX} position={[0.8, 0, 9]} pose={layer(m.idle(t, 1), sneezePose(k, 0))} expression="sneeze" blinkSeed={1} />
       <C look={castHD.grandma} position={[0.8, 0, 14]} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 9), m.holdItem())} expression="shock" holdR={<Bouquet rotation={[1.2, 0, 0]} scale={0.9} />} blinkSeed={9} />
-      <Cam pos={[4.5, 3, 20]} look={[0.8, 3.6, 9]} fov={40} shake={shake} />
+      <Cam pos={[8, 3.6, 21]} look={[0.8, 3.6, 9]} fov={40} shake={shake} />
     </Driveway>
   );
 };
