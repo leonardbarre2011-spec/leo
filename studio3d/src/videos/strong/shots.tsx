@@ -25,8 +25,11 @@ const hc = (l: LookHD) => headCenterHD(l);
 
 /** camera framing a head: from `dist` in front (+ angle around y) */
 const faceCam = (pos: V3, l: LookHD, dist: number, yaw = 0, up = 0.15): { pos: V3; look: V3 } => {
+  // head sits in the upper third (captions are at 64% of the height), shoulders visible
   const h = pos[1] + hc(l);
-  return { pos: [pos[0] + Math.sin(yaw) * dist, h + up, pos[2] + Math.cos(yaw) * dist], look: [pos[0], h - 0.05, pos[2]] };
+  const sgn = dist < 0 ? -1 : 1;
+  const d = sgn * Math.max(Math.abs(dist) * 1.3, 4.6 * Math.max(0.75, l.size));
+  return { pos: [pos[0] + Math.sin(yaw) * d, h + up + 0.1, pos[2] + Math.cos(yaw) * d], look: [pos[0], h - 0.75 * l.size, pos[2]] };
 };
 
 const Rifle: React.FC = () => (
@@ -153,10 +156,10 @@ export const S07: React.FC<ShotProps> = ({ t, shake }) => {
   const g = prog(t, 0.1, 0.4);
   return (
     <HomeKitchen jar={false}>
-      <CandyJar position={[-3.1, 2.8, -7.9]} scale={1.1} />
+      <CandyJar position={[-5.6, 2.8, -8.2]} scale={1.1} />
       <C look={KID} position={p} rotation={[0, Math.PI, 0]} pose={layer(m.power(t), { root: [0, 0, 0] })} expression="angry" glow={g} blinkSeed={3} />
       <Aura t={t} position={p} strength={g * 0.6} height={3.4} radius={0.9} />
-      <Cam pos={[-3.3, 3.2, lerp(-8.3, -7.9, t / 0.53)]} look={[-4, 2.75, -6.1]} fov={42} shake={shake} />
+      <Cam pos={[-3.7, 3.7, lerp(-8.6, -8.3, t / 0.53)]} look={[-4, 2.3, -6.1]} fov={50} shake={shake} />
     </HomeKitchen>
   );
 };
@@ -188,7 +191,7 @@ export const S09: React.FC<ShotProps> = ({ t, shake }) => {
       <C look={KID} position={KIDP} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 3), m.liftOne())} expression="angry" glow={1} blinkSeed={3} />
       <Aura t={t} position={KIDP} strength={0.9} height={3.6} radius={0.9} />
       <ShockRing t={t - 0.27} position={[KIDP[0], 0.05, 9]} />
-      <Cam pos={[-6.6, 0.5, lerp(14.5, 13.6, t)]} look={[-9.6, 3.6, 9]} fov={52} shake={shake} roll={-0.08} />
+      <Cam pos={[-4.2, 0.8, lerp(18, 17, t)]} look={[-9.4, 3.6, 9]} fov={46} shake={shake} roll={-0.08} />
     </Driveway>
   );
 };
@@ -198,8 +201,8 @@ export const S10: React.FC<ShotProps> = ({ t, frame, shake }) => (
   <Driveway>
     <CarHD position={[KIDP[0], 2.75, 9]} />
     <C look={KID} position={KIDP} rotation={[0, 0.25, 0]} pose={layer(m.idle(t, 3), m.liftOne(), { lShoulder: [0, 0, 0.6 + Math.sin(t * 12) * 0.5] })} expression="grin" glow={0.6} blinkSeed={3} />
-    <C look={DADH} position={[-2.6, 0, 13.4]} rotation={[0, -0.9, 0]} pose={layer(m.idle(t, 4), blend({}, m.cover(), into(t, 0.05, 0.25)))} expression="shock" mouth={mouthAt(frame)} blinkSeed={4} />
-    <Cam pos={[lerp(3.8, 3, t / 0.73), 4.6, lerp(25, 23.5, t / 0.73)]} look={[-6.5, 3.4, 10]} fov={38} shake={shake} />
+    <C look={DADH} position={[-4.4, 0, 14]} rotation={[0, -0.6, 0]} pose={layer(m.idle(t, 4), blend({}, m.cover(), into(t, 0.05, 0.25)))} expression="shock" mouth={mouthAt(frame)} blinkSeed={4} />
+    <Cam pos={[lerp(-0.6, -1.4, t / 0.73), 4.4, lerp(25, 23.5, t / 0.73)]} look={[-7, 3.4, 10.5]} fov={40} shake={shake} />
   </Driveway>
 );
 
@@ -212,7 +215,7 @@ export const S11: React.FC<ShotProps> = ({ t, shake }) => (
     <C look={SON} position={SONC} rotation={[0, Math.PI - 0.25, 0]} pose={layer(m.idle(t, 1), blend({}, m.raiseR(), into(t, 0.1, 0.3)), { rShoulder: [0, 0, Math.sin(t * 14) * 0.12] })} expression="shock" blinkSeed={1} />
     <C look={castHD.classmate} position={[-3.5, 0, 4.8]} rotation={[0, Math.PI, 0]} pose={m.idle(t, 6)} expression="neutral" blinkSeed={6} />
     <C look={castHD.teacher} position={[-5.5, 0, -3.6]} rotation={[0, 0.45, 0]} pose={m.idle(t, 7)} expression="neutral" blinkSeed={7} />
-    <Cam pos={[lerp(7.5, 6.8, t / 0.8), 7.4, -7.5]} look={[-0.5, 3, 2]} fov={44} shake={shake} />
+    <Cam pos={[lerp(5.8, 5, t / 0.8), 6.2, -5.5]} look={[0.8, 3.2, 2.6]} fov={44} shake={shake} />
   </ClassroomHD>
 );
 
@@ -251,7 +254,7 @@ export const S14: React.FC<ShotProps> = ({ t, shake }) => {
       <C look={SON} position={[x, 0, z]} rotation={[0, Math.PI + 0.1, 0]} pose={m.walk(t, 1.15)} expression="angry" glow={0.9} blinkSeed={1} />
       <Aura t={t} position={[x, 0, z]} strength={0.6} height={4.5} radius={1.3} />
       <C look={castHD.teacher} position={[-5.5, 0, -3.6]} rotation={[0, 1.3, 0]} pose={layer(m.idle(t, 7), m.handsHips())} expression="shock" blinkSeed={7} />
-      <Cam pos={[x + 2.2, 4.6, z + 7]} look={[WALL_X, 3, -10]} fov={42} shake={shake} />
+      <Cam pos={[x + 2.6, 5.2, z + 9.5]} look={[WALL_X - 0.5, 3, -10]} fov={42} shake={shake} />
     </ClassroomHD>
   );
 };
@@ -375,7 +378,7 @@ export const S23: React.FC<ShotProps> = ({ t, frame, shake }) => {
 /* ---- army ---- */
 const SONA: V3 = [0, 0, -2];
 const soldiers = (t: number, aim: number, offset = 0) =>
-  [-6, -3.6, -1.2, 1.2, 3.6, 6].map((x, i) => {
+  [-6.8, -4.4, -2.2, 2.2, 4.4, 6.8].map((x, i) => {
     const z = 5 + Math.abs(x) * 0.25;
     const run = 1 - aim;
     return (
@@ -413,7 +416,7 @@ export const S25: React.FC<ShotProps> = ({ t, shake }) => (
     <TankHD position={[-11, 0, 9]} rotation={[0, Math.PI / 2, 0]} turret={-Math.PI / 2 + 0.3} />
     <TankHD position={[12, 0, 10]} rotation={[0, -Math.PI / 2, 0]} turret={Math.PI / 2 - 0.3} />
     {soldiers(t, 1)}
-    <Cam pos={[lerp(1.5, 0.6, t / 0.45), 3.4, 13.5]} look={[0, 3.1, -2]} fov={40} shake={shake} />
+    <Cam pos={[lerp(1.5, 0.6, t / 0.45), 7.5, 17]} look={[0, 2.6, -2]} fov={40} shake={shake} />
   </ArmyStreet>
 );
 
@@ -468,12 +471,15 @@ export const S29: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <ArmyStreet t={t + 3.5}>
       <C look={castHD.sonGeneral} position={SONA} pose={layer(m.idle(t, 1), blend({}, m.salute(), k))} expression="smug" blinkSeed={1} />
-      {[-6, -3.6, -1.2, 1.2, 3.6, 6].map((x, i) => (
-        <C key={i} look={castHD.soldier} position={[x, 0, 5 + Math.abs(x) * 0.25]} rotation={[0, Math.PI + x * 0.06, 0]} pose={layer(m.idle(t, i), blend({}, m.salute(), into(t, 0.25 + i * 0.05, 0.3)))} expression="neutral" blinkSeed={10 + i} />
-      ))}
-      <C look={castHD.general} position={[8.5, 0, -0.5]} rotation={[0, -0.6, 0]} pose={layer(m.idle(t, 9), m.nervous())} expression="sad" blinkSeed={9} />
+      {[-1, 1].map((side) =>
+        [0, 1, 2].map((j) => {
+          const i = (side + 1) * 2 + j;
+          return <C key={i} look={castHD.soldier} position={[side * 3.6, 0, 1 + j * 3]} rotation={[0, -side * Math.PI / 2, 0]} pose={layer(m.idle(t, i), blend({}, m.salute(), into(t, 0.25 + i * 0.05, 0.3)))} expression="neutral" blinkSeed={10 + i} />;
+        }),
+      )}
+      <C look={castHD.general} position={[7.5, 0, 4]} rotation={[0, -0.9, 0]} pose={layer(m.idle(t, 9), m.nervous())} expression="sad" blinkSeed={9} />
       <TankHD position={[12, 0, 10]} rotation={[0, -Math.PI / 2, 0]} turret={Math.PI / 2 - 0.3} />
-      <Cam pos={[lerp(-3, -1.5, t / 1.2), lerp(1.6, 2.2, t / 1.2), lerp(9, 7.5, t / 1.2)]} look={[0, 3.4, -2]} fov={40} shake={shake} />
+      <Cam pos={[lerp(1.5, 0.5, t / 1.2), 4.8, lerp(17, 14, t / 1.2)]} look={[0, 3.2, 0]} fov={50} shake={shake} />
     </ArmyStreet>
   );
 };
@@ -515,7 +521,7 @@ export const S32: React.FC<ShotProps> = ({ t, frame, shake }) => {
     <LivingRoomHD>
       <C look={SON} position={sp} rotation={[0, -1.0, 0]} pose={layer(m.idle(t, 1), m.plead())} expression="love" blinkSeed={1} />
       <C look={DADH} position={dp} rotation={[0, 1.0, 0]} pose={layer(m.idle(t, 4), m.nervous(), { neck: [Math.max(0, Math.sin(t * 9)) * 0.25 * prog(t, 0.5, 0.7), 0, 0] })} expression="grin" mouth={mouthAt(frame)} blinkSeed={4} />
-      <Cam pos={[lerp(5.6, 5, t / 1.04), 4.6, lerp(3.6, 3, t / 1.04)]} look={[-0.4, 3.9, -3.8]} fov={38} shake={shake} />
+      <Cam pos={[lerp(1.2, 0.2, t / 1.04), 4.8, lerp(6.5, 5.6, t / 1.04)]} look={[-0.4, 3.4, -3.8]} fov={40} shake={shake} />
     </LivingRoomHD>
   );
 };
@@ -564,7 +570,7 @@ export const S34: React.FC<ShotProps> = ({ t, frame, shake }) => {
 export const S35: React.FC<ShotProps> = ({ t, shake }) => (
   <HomeKitchen>
     <Calendar position={[-11.8, 6.2, -2]} rotation={[0, Math.PI / 2, 0]} />
-    <Cam pos={[lerp(-6.5, -8.4, ease.out(prog(t, 0, 0.71))), 6.2, -2]} look={[-11.8, 6.2, -2]} fov={40} shake={shake} />
+    <Cam pos={[lerp(-3.5, -5.2, ease.out(prog(t, 0, 0.71))), 5.4, -2]} look={[-11.8, 5.6, -2]} fov={40} shake={shake} />
   </HomeKitchen>
 );
 
@@ -610,13 +616,12 @@ export const S38: React.FC<ShotProps> = ({ t, shake }) => {
 export const S39: React.FC<ShotProps> = ({ t, frame, shake }) => {
   const p: V3 = [-0.6, 0, -2.4];
   const sp: V3 = [3, 0, -6.2];
-  const f = faceCam(p, DADH, 5.4, 0.15, 0.3);
   return (
     <LivingRoomHD>
       <C look={DADH} position={p} pose={layer(m.idle(t, 4), blend({}, m.pointCam(), into(t, 0.05, 0.3)))} expression="smug" mouth={mouthAt(frame)} blinkSeed={4} />
       <C look={SON} position={sp} rotation={[0, -0.25, 0]} pose={layer(m.idle(t, 1), m.flex())} expression="grin" glow={0.8} blinkSeed={1} />
       <Aura t={t} position={sp} strength={0.7} height={5} radius={1.5} />
-      <Cam pos={[f.pos[0] + 0.6, f.pos[1], lerp(f.pos[2] + 0.6, f.pos[2] - 0.4, t / 1.4)]} look={[0.4, f.look[1] - 0.6, -3.5]} fov={42} shake={shake} />
+      <Cam pos={[1, 4.6, lerp(7.5, 6.5, t / 1.4)]} look={[1, 3.4, -3.5]} fov={44} shake={shake} />
     </LivingRoomHD>
   );
 };
