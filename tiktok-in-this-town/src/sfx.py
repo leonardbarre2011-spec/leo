@@ -798,6 +798,28 @@ C["dogs"] = lambda: [  # bouncy playful piano, a sneaky minor turn for the plott
     (piano(seg(tw(8), D['duration'] + 0.8), 67, ((0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.3), tw(8), 0.3),
 ]
 
+def raga(dur, root=62, spb=0.24, seed=3, bright=1.0):
+    """bouncy piano in a Bhairav-like mode (S r G m P d N), over a low tanpura-style piano drone; piano tones only"""
+    n = int(dur * SR); x = np.zeros(n); sc = [0, 1, 4, 5, 7, 8, 11, 12, 13, 16]
+    def note(t0, midi, g, d=0.7):
+        f = 440 * 2 ** ((midi - 69) / 12); t = T(1.4)
+        s_ = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.12 * np.sin(6 * np.pi * f * t)) * np.exp(-t / d) * np.minimum(1, t / 0.004)
+        i = int(t0 * SR); j = min(n, i + len(s_))
+        if 0 <= i < n: x[i:j] += s_[: j - i] * g
+    phr = [0, 2, 3, 4, 3, 2, 1, 0, 4, 5, 6, 7, 6, 4, 5, 4, 3, 2, 3, 1, 2, 0, 1, 0]
+    r = np.random.default_rng(seed); k = 0; tt = 0.0
+    while tt < dur:
+        if k % 8 == 0: note(tt, root - 24, 0.3, 1.6); note(tt, root - 17, 0.22, 1.6)
+        if k % 8 == 4: note(tt, root - 12, 0.2, 1.2)
+        if k % 2 == 0 or r.random() < 0.6: note(tt, root + sc[phr[k % len(phr)]], 0.2 * bright, 0.45)
+        if k % 4 == 2: note(tt, root - 12 + sc[(phr[k % len(phr)] + 2) % 8], 0.1, 0.4)
+        tt += spb; k += 1
+    return x * np.minimum(1, T(dur) / 0.2) * np.minimum(1, (dur - T(dur)) / 0.6)
+C["gorehabba"] = lambda: [  # bouncy Bhairav-mode piano with a piano drone; a slower, wider section for the pond and hugs; music only
+    (raga(seg(0, tw(7)), 62, 0.24), 0.0, 0.34),
+    (raga(seg(tw(7), tw(8)), 62, 0.32, 5, 0.9), tw(7), 0.34),
+    (raga(seg(tw(8), D['duration'] + 0.8), 62, 0.22, 7), tw(8), 0.34),
+]
 C["creators"] = lambda: [  # slow tender piano: wistful minor for the story, hushed and low for the empty bench, a hopeful major lift at the end; music only
     (piano(seg(0, tw(5)), 57, ((0, 3, 7), (8, 12, 15), (3, 7, 10), (10, 14, 17)), 0.95), 0.0, 0.3),
     (piano(seg(tw(5), tw(7)), 52, ((0, 3, 7, 12), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 1.2), tw(5), 0.26),
