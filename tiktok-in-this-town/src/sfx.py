@@ -825,6 +825,14 @@ C["creators"] = lambda: [  # slow tender piano: wistful minor for the story, hus
     (piano(seg(tw(5), tw(7)), 52, ((0, 3, 7, 12), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 1.2), tw(5), 0.26),
     (piano(seg(tw(7), D['duration'] + 0.8), 60, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12, 17)), 0.95), tw(7), 0.3),
 ]
+C["tie"] = lambda: [  # festive piano that starts when someone stirs and cuts dead when they stop; sad minor for Mr. Grumble; silence for the door; the big burst when he finally stirs; music only
+    (piano(seg(tw(0, 3), tw(2, 7)), 65, ((0, 4, 7), (5, 9, 12), (2, 5, 9), (7, 11, 14)), 0.3), tw(0, 3), 0.3),
+    (piano(seg(tw(3), tw(3, 3)), 65, ((0, 4, 7), (5, 9, 12), (2, 5, 9), (7, 11, 14)), 0.3), tw(3), 0.3),
+    (piano(seg(tw(3, 3), tw(6)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 1.0), tw(3, 3), 0.26),
+    (piano(seg(tw(6), 27.45), 50, ((0, 3, 7), (1, 5, 8)), 0.9), tw(6), 0.16),
+    (piano(seg(tw(7), tw(7, 10)), 60, ((0, 4, 7, 12), (5, 9, 12)), 1.1), tw(7), 0.16),
+    (piano(seg(tw(7, 10), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (5, 9, 12, 17), (2, 5, 9, 14), (7, 11, 14, 19)), 0.26), tw(7, 10), 0.34),
+]
 C["shred"] = lambda: [  # big cheerful march-like piano, a mysterious minor dip for "it just appears"; music only
     (piano(seg(0, tw(3)), 64, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.28), 0.0, 0.28),
     (piano(seg(tw(3), tw(4)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.5), tw(3), 0.3),
