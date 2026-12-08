@@ -7,6 +7,7 @@ import { LineupHD } from "./engine/LineupHD";
 import { Magnet, MAGNET_DURATION_S } from "./videos/magnet/Magnet";
 import { Sleep, SLEEP_DURATION_S } from "./videos/sleep/Sleep";
 import { Strong, STRONG_DURATION_S } from "./videos/strong/Strong";
+import { Draw, DRAW_DURATION_S } from "./videos/draw/Draw";
 
 loadFonts();
 
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Magnet" component={Magnet} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(MAGNET_DURATION_S * FPS)} />
         <Composition id="Sleep" component={Sleep} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SLEEP_DURATION_S * FPS)} />
         <Composition id="Strong" component={Strong} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(STRONG_DURATION_S * FPS)} />
+        <Composition id="Draw" component={Draw} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(DRAW_DURATION_S * FPS)} />
       </Folder>
     </>
   );

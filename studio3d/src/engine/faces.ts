@@ -249,7 +249,7 @@ export const faceTex = (o: FaceOpts) => {
 /* Shirt decals                                                        */
 /* ------------------------------------------------------------------ */
 
-export type Decal = "magnet" | "dad" | "boss" | "nurse" | "heart" | "star" | "doctor" | "zzz" | "muscle" | "flower" | "none";
+export type Decal = "magnet" | "dad" | "boss" | "nurse" | "heart" | "star" | "doctor" | "zzz" | "muscle" | "flower" | "chef" | "none";
 
 export const decalTex = (d: Decal) =>
   makeTexture(`decal-${d}`, 512, 512, (ctx, w, h) => {
@@ -361,6 +361,28 @@ export const decalTex = (d: Decal) =>
         ctx.fillRect((i * 97) % w, (i * 53) % h, 3, 3);
       }
       ctx.globalCompositeOperation = "source-over";
+    } else if (d === "chef") {
+      // apron with pocket + "BEST DAD" embroidery
+      ctx.fillStyle = "#f7f7f2";
+      ctx.beginPath();
+      ctx.moveTo(150, 0);
+      ctx.lineTo(362, 0);
+      ctx.lineTo(400, 512);
+      ctx.lineTo(112, 512);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#c62828";
+      ctx.lineWidth = 10;
+      ctx.stroke();
+      ctx.fillStyle = "#c62828";
+      ctx.font = `78px "Luckiest Guy", sans-serif`;
+      ctx.fillText("BEST", w / 2, 170);
+      ctx.fillText("DAD", w / 2, 250);
+      ctx.strokeStyle = "#bdbdb5";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(190, 330, 132, 100);
+      ctx.fillStyle = "#e8c25a";
+      ctx.fillRect(210, 300, 14, 70);
     } else if (d === "flower") {
       for (let k = 0; k < 6; k++) {
         const x = 90 + ((k * 137) % 340);

@@ -22,7 +22,7 @@ export type LookHD = Look & {
   freckles?: boolean;
   jacket?: string;
   pattern?: "camo" | "plaid" | "stripes";
-  hat?: "general" | "helmet" | "none";
+  hat?: "general" | "helmet" | "chef" | "none";
   pony?: boolean;
   medals?: boolean;
   tie?: string;
@@ -338,6 +338,28 @@ const HairHD: React.FC<{ look: LookHD }> = ({ look }) => {
           <torusGeometry args={[0.635 * H, 0.025, 6, 32, Math.PI]} />
           <meshStandardMaterial color="#e8c25a" metalness={1} roughness={0.25} />
         </mesh>
+      </group>
+    );
+  }
+  if (look.hat === "chef") {
+    return (
+      <group position={[0, top - 0.1, 0]}>
+        <mesh position={[0, 0.25, 0]} castShadow>
+          <cylinderGeometry args={[0.58 * H, 0.56 * H, 0.5, 32]} />
+          <meshPhysicalMaterial color="#ffffff" roughness={0.8} sheen={0.4} map={weave()} />
+        </mesh>
+        {[
+          [0, 0.75, 0, 0.5],
+          [-0.32, 0.62, 0.1, 0.36],
+          [0.32, 0.62, 0.1, 0.36],
+          [0, 0.62, -0.3, 0.36],
+          [0, 0.62, 0.3, 0.36],
+        ].map(([x, y, z, r], i) => (
+          <mesh key={i} position={[x * H, y, z * H]} castShadow>
+            <sphereGeometry args={[r * H, 20, 14]} />
+            <meshPhysicalMaterial color="#ffffff" roughness={0.85} sheen={0.4} />
+          </mesh>
+        ))}
       </group>
     );
   }

@@ -14,5 +14,8 @@ export const castHD = {
   soldier: L({ skin: "#d9a27a", shirt: "#556b3a", pattern: "camo", sleeves: "long", pants: "#4b5a32", shoes: "#2b2219", hair: "short", hairColor: "#1b120c", decal: "none", hat: "helmet", size: 1, head: 1, bulk: 1.1, iris: "#3b2a1a" }),
   general: L({ skin: "#e8b48f", shirt: "#4a5a34", sleeves: "long", pants: "#3e4b2c", shoes: "#111111", hair: "short", hairColor: "#d8d8d8", decal: "none", hat: "general", medals: true, beard: true, size: 1.02, head: 1, bulk: 1.15, iris: "#5a6b7a", tie: "#2e3a22" }),
   sonGeneral: L({ skin: "#f1c48f", shirt: "#4a5a34", sleeves: "long", pants: "#3e4b2c", shoes: "#111111", hair: "spiky", hairColor: "#3f2614", decal: "none", hat: "general", medals: true, size: 0.82, head: 1.12, iris: "#2e6fb5", freckles: true, sunglasses: true, tie: "#2e3a22" }),
+  newDad: L({ skin: "#e3a77f", shirt: "#1d3557", sleeves: "short", pants: "#2b2d42", shoes: "#111111", hair: "short", hairColor: "#2b1a10", hat: "chef", decal: "chef", size: 1.22, head: 0.96, bulk: 1.18, iris: "#3f7fb5", beard: false }),
+  artKid: L({ skin: "#f1c48f", shirt: "#2a9d8f", sleeves: "short", pants: "#264653", shoes: "#e76f51", hair: "spiky", hairColor: "#3f2614", decal: "none", size: 0.82, head: 1.12, iris: "#2e6fb5", freckles: true, pattern: "stripes" }),
+  guard: L({ skin: "#c68642", shirt: "#1d3557", sleeves: "long", pants: "#14213d", shoes: "#111111", hair: "cap", hairColor: "#14213d", decal: "none", size: 1, head: 1, bulk: 1.15, iris: "#3b2414", tie: "#111111" }),
   classmate: L({ skin: "#8d5524", shirt: "#3a86ff", sleeves: "short", pants: "#333333", shoes: "#ffffff", hair: "short", hairColor: "#0d0905", decal: "none", size: 0.8, head: 1.1, iris: "#2b1a10", pattern: "stripes" }),
 };

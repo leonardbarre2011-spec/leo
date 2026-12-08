@@ -6,7 +6,7 @@ import type { V3 } from "./Character";
 import { Lights, Reflections, Sky } from "./Stage";
 import { brickTex, chalkboardTex, concreteTex, grassTex, paintTex, roadTex, tilesTex, wallpaperTex, windowTex, woodTex, signTex, makeTexture, rng } from "./textures";
 import { Box, Counter, Desk, Fence, Fridge, Lamp, Lamppost, PictureFrame, Sofa, Table, Chair, Tree, TV } from "./props";
-import { Rug } from "./props2";
+import { Bed, Rug } from "./props2";
 import { BrickWallHD, CandyJar, HouseHD, Lockers, MoonHD, NightStars, RuleSign } from "./props3";
 
 const Plane: React.FC<{ size: [number, number]; map?: THREE.Texture | null; color?: string; position?: V3; rotation?: V3; rough?: number; metal?: number }> = ({
@@ -473,6 +473,128 @@ export const Driveway: React.FC<{ children?: React.ReactNode }> = ({ children })
         <meshStandardMaterial color="#1d3557" roughness={0.4} metalness={0.4} />
       </mesh>
     </group>
+    {children}
+  </group>
+);
+
+const oceanTex = () =>
+  makeTexture(
+    "s3-ocean",
+    512,
+    512,
+    (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#0a6fa8");
+      g.addColorStop(1, "#1aa3c9");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      const r = rng(41);
+      for (let i = 0; i < 700; i++) {
+        ctx.strokeStyle = `rgba(255,255,255,${0.1 + r() * 0.3})`;
+        ctx.lineWidth = 1 + r() * 2;
+        const x = r() * w;
+        const y = r() * h;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + 10, y - 4, x + 22 + r() * 20, y);
+        ctx.stroke();
+      }
+    },
+    { repeat: [30, 30] },
+  );
+
+const sandTex = () =>
+  makeTexture(
+    "s3-sand",
+    256,
+    256,
+    (ctx, w, h) => {
+      ctx.fillStyle = "#f1d9a6";
+      ctx.fillRect(0, 0, w, h);
+      const r = rng(43);
+      for (let i = 0; i < 6000; i++) {
+        ctx.fillStyle = r() > 0.5 ? `rgba(160,120,60,${r() * 0.2})` : `rgba(255,255,255,${r() * 0.3})`;
+        ctx.fillRect(r() * w, r() * h, 2, 2);
+      }
+    },
+    { repeat: [20, 20] },
+  );
+
+/** Hawaii: ocean (z<0 far), beach, palms, volcano, low sun. Beach line at z=0. */
+export const Hawaii: React.FC<{ children?: React.ReactNode; t?: number }> = ({ children, t = 0 }) => (
+  <group>
+    <Sky top="#3fa0ff" bottom="#ffe2b0" fog={[120, 420]} />
+    <Reflections intensity={0.5} />
+    <Lights sun={[-20, 22, -30]} sunIntensity={2.6} sunColor="#ffe0b0" ambient={1.05} skyColor="#cfe9ff" ground="#c9a46a" shadowSize={40} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.3, -150]} receiveShadow>
+      <planeGeometry args={[600, 300]} />
+      <meshPhysicalMaterial map={oceanTex()} roughness={0.08} metalness={0.1} clearcoat={1} />
+    </mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 40]} receiveShadow>
+      <planeGeometry args={[600, 80]} />
+      <meshStandardMaterial map={sandTex()} roughness={0.95} />
+    </mesh>
+    {/* foam line */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -0.5 + Math.sin(t * 1.5) * 0.4]}>
+      <planeGeometry args={[600, 1.2]} />
+      <meshStandardMaterial color="#ffffff" transparent opacity={0.8} />
+    </mesh>
+    {/* volcano island */}
+    <mesh position={[-60, 0, -200]}>
+      <coneGeometry args={[60, 48, 32, 1, true]} />
+      <meshStandardMaterial color="#3f6b3a" roughness={0.95} flatShading />
+    </mesh>
+    <mesh position={[-60, 22, -200]}>
+      <coneGeometry args={[14, 6, 24]} />
+      <meshStandardMaterial color="#4a3a30" roughness={1} flatShading />
+    </mesh>
+    {/* sun disc */}
+    <mesh position={[80, 60, -380]}>
+      <circleGeometry args={[18, 40]} />
+      <meshBasicMaterial color="#fff2c4" fog={false} toneMapped={false} />
+    </mesh>
+    {children}
+  </group>
+);
+
+/** Kid's bedroom (night option): bed, desk with lamp, posters. */
+export const BedroomHD: React.FC<{ children?: React.ReactNode; night?: boolean }> = ({ children, night }) => (
+  <group>
+    <RoomHD floor={woodTex("#b07a4a", [4, 6])} wall={wallpaperTex("#cfe3f5", "#bcd6ee", [6, 3])} warm={!night} window={[-6, 6.2, 0]}>
+      <Bed position={[5, 0, -5.6]} />
+      {/* desk + lamp */}
+      <group position={[-3.5, 0, -8.2]}>
+        <Box size={[6, 0.25, 2.6]} map={woodTex("#8a5a2e", [1, 1])} position={[0, 2.6, 0]} />
+        {[-2.8, 2.8].map((x) => (
+          <Box key={x} size={[0.25, 2.5, 2.4]} color="#7a4f28" position={[x, 1.25, 0]} />
+        ))}
+        <group position={[2.2, 2.72, -0.6]}>
+          <mesh position={[0, 0.05, 0]}>
+            <cylinderGeometry args={[0.35, 0.4, 0.1, 20]} />
+            <meshStandardMaterial color="#222" metalness={0.5} roughness={0.3} />
+          </mesh>
+          <mesh position={[0, 0.8, 0]} rotation={[0, 0, 0.3]}>
+            <cylinderGeometry args={[0.04, 0.04, 1.6, 8]} />
+            <meshStandardMaterial color="#222" metalness={0.5} roughness={0.3} />
+          </mesh>
+          <mesh position={[-0.45, 1.55, 0.2]} rotation={[0.4, 0, 0.9]}>
+            <coneGeometry args={[0.35, 0.5, 20, 1, true]} />
+            <meshStandardMaterial color="#e63946" side={THREE.DoubleSide} />
+          </mesh>
+          <pointLight position={[-0.7, 1.3, 0.5]} intensity={night ? 22 : 6} distance={9} color="#ffd59a" />
+        </group>
+      </group>
+      <mesh position={[3, 7, -9.95]}>
+        <planeGeometry args={[3, 4]} />
+        <meshStandardMaterial map={signTex("DINO", "#2a9d8f", "#ffffff", 512, 640)} />
+      </mesh>
+      <mesh position={[-11.9, 6.5, -2]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[3, 4]} />
+        <meshStandardMaterial map={signTex("ART", "#e76f51", "#ffffff", 512, 640)} />
+      </mesh>
+      <Plant position={[10.5, 0, -8.5]} seed={11} />
+    </RoomHD>
+    {night ? <pointLight position={[-6, 6, -8]} intensity={10} color="#7f9cff" distance={20} /> : null}
     {children}
   </group>
 );
