@@ -141,9 +141,9 @@ export const Classroom: React.FC<{ children?: React.ReactNode }> = ({ children }
 );
 
 /** Outdoor base: sky, sun, ground */
-export const Outdoor: React.FC<{ ground: THREE.Texture; children?: React.ReactNode; sunset?: boolean; groundSize?: number }> = ({ ground, children, sunset, groundSize = 200 }) => (
+export const Outdoor: React.FC<{ ground: THREE.Texture; children?: React.ReactNode; sunset?: boolean; groundSize?: number; fog?: [number, number] }> = ({ ground, children, sunset, groundSize = 200, fog = [60, 160] }) => (
   <group>
-    <Sky top={sunset ? "#ff9a5a" : "#5fa8ff"} bottom={sunset ? "#ffe0b0" : "#dff0ff"} fog={[60, 160]} />
+    <Sky top={sunset ? "#ff9a5a" : "#5fa8ff"} bottom={sunset ? "#ffe0b0" : "#dff0ff"} fog={fog} />
     <Reflections intensity={0.45} />
     <Lights sun={[10, 18, 12]} sunIntensity={2.6} sunColor={sunset ? "#ffd2a0" : "#fff3dc"} ambient={1} skyColor="#cfe6ff" ground="#6b7a4a" shadowSize={22} />
     <Plane size={[groundSize, groundSize]} map={ground} position={[0, -0.01, 0]} />
@@ -151,8 +151,8 @@ export const Outdoor: React.FC<{ ground: THREE.Texture; children?: React.ReactNo
   </group>
 );
 
-export const SchoolFront: React.FC<{ alarm?: number; showDetector?: boolean; children?: React.ReactNode }> = ({ alarm = 0, showDetector = true, children }) => (
-  <Outdoor ground={concreteTex([40, 40])}>
+export const SchoolFront: React.FC<{ alarm?: number; showDetector?: boolean; children?: React.ReactNode; fog?: [number, number]; groundSize?: number }> = ({ alarm = 0, showDetector = true, children, fog, groundSize }) => (
+  <Outdoor ground={concreteTex([40, 40])} fog={fog} groundSize={groundSize}>
     <Facade w={34} h={14} map={brickTex("#b5523b", [6, 3])} windows={[5, 2]} sign={{ text: "MAPLEWOOD SCHOOL", bg: "#1f4e8c", fg: "#ffffff" }} position={[0, 0, -14]} door="#2d4f7a" />
     <Plane size={[60, 30]} map={grassTex([10, 5])} position={[0, 0, -26]} />
     <Tree position={[-16, 0, -9]} seed={2} />

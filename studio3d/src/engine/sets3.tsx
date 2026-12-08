@@ -440,12 +440,12 @@ export const Backyard: React.FC<{ children?: React.ReactNode }> = ({ children })
 );
 
 /** Front of the family house with a driveway (car goes at ~[-12.5, 0, 9]). */
-export const Driveway: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+export const Driveway: React.FC<{ children?: React.ReactNode; fog?: [number, number]; ground?: number }> = ({ children, fog = [80, 220], ground = 300 }) => (
   <group>
-    <Sky top="#5fa8ff" bottom="#e2f1ff" fog={[80, 220]} />
+    <Sky top="#5fa8ff" bottom="#e2f1ff" fog={fog} />
     <Reflections intensity={0.5} />
     <Lights sun={[12, 18, 14]} sunIntensity={2.6} sunColor="#fff1d6" ambient={1} skyColor="#cfe6ff" ground="#6b7a4a" shadowSize={26} target={[-6, 0, 6]} />
-    <Plane size={[300, 300]} map={grassTex([50, 50])} />
+    <Plane size={[ground, ground]} map={grassTex([ground / 6, ground / 6])} />
     <HouseHD position={[0, 0, -6]} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-12.5, 0.03, 9]} receiveShadow>
       <planeGeometry args={[9, 20]} />
