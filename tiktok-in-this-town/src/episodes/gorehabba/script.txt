@@ -1,0 +1,9 @@
+In this town, {pause=0.2}the day after Diwali, {pause=0.15 p=+2}everybody throws cow poop at each other.
+For days, the whole village collects it. {pause=0.2 r=+4}Every cow. Every street. Every morning.
+They pile it up behind the temple. {pause=0.25 r=-6}And the priest... {pause=0.3 p=+4}blesses the poop.
+Then the men take off their shirts... {pause=0.3 r=-10 p=-4}and it begins.
+It's called Gorehabba. {pause=0.2}They say it cures every illness.
+My uncle hasn't been sick in forty years. {pause=0.3 r=-6}He also hasn't been invited anywhere.
+Tourists come to watch. {pause=0.3 r=-8 p=-2}Tourists do not stay clean.
+And when it's over, everybody washes off at the pond, {pause=0.2 r=-6}and hugs like brothers.
+Follow me before next Diwali. {pause=0.25 r=-4}And please, wash your hands.

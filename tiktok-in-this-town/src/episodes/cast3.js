@@ -322,5 +322,5 @@ export function cast3(A) {
 
   const pip = makePip(), nana = makeNana(), fig = makeFig(), lulu = makeLulu(), mayor = makeMayor();
   const folk = [makeChef(), makePainter(), makeTiko(), makeGus()];
-  return { make: { makeMayor, makeRich, makeChef, makeFig }, pip, nana, fig, lulu, mayor, folk, all: [pip, nana, fig, lulu, mayor, ...folk], talk, live, fabric, cloth, solid, faceTex };
+  return { kit: { base, legs, sleeves, hairM, tail, box, sph, cyl, tor, solid, cloth, gold, silver, brass, M_ }, make: { makeMayor, makeRich, makeChef, makeFig }, pip, nana, fig, lulu, mayor, folk, all: [pip, nana, fig, lulu, mayor, ...folk], talk, live, fabric, cloth, solid, faceTex };
 }
