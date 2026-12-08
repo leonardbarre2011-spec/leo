@@ -21,5 +21,9 @@ export const castHD = {
   grandma: L({ skin: "#f2cfb1", shirt: "#f4ecdf", sleeves: "long", pants: "#5b4a6b", shoes: "#3a2a20", hair: "bun", hairColor: "#ececec", decal: "none", lashes: true, lips: "#c46b7a", size: 0.9, head: 1.02, iris: "#5a7a9a", jacket: "#d77a9a" }),
   liarKid: L({ skin: "#eab38a", shirt: "#7b2cbf", sleeves: "short", pants: "#3a3f58", shoes: "#ffd23f", hair: "spiky", hairColor: "#2b1a10", decal: "none", size: 0.82, head: 1.12, iris: "#3b7a3f", freckles: true }),
   reporter: L({ skin: "#d9a27a", shirt: "#ffffff", sleeves: "long", pants: "#22303f", shoes: "#111111", hair: "short", hairColor: "#5a5a5a", decal: "none", size: 1, head: 1, iris: "#3b2a1a", jacket: "#22303f", tie: "#c1121f" }),
+  leo: L({ skin: "#f1c48f", shirt: "#118ab2", sleeves: "short", pants: "#2b2d42", shoes: "#ef476f", hair: "spiky", hairColor: "#1f130b", decal: "star", size: 0.82, head: 1.12, iris: "#7a4a1f", freckles: true }),
+  baby: L({ skin: "#f6cfae", shirt: "#ffafcc", sleeves: "short", pants: "#ffafcc", shoes: "#ffffff", hair: "baby", hairColor: "#c98b2b", decal: "heart", size: 0.42, head: 1.55, iris: "#3f7fb5", lashes: true }),
+  bully: L({ skin: "#e0ac69", shirt: "#c1121f", sleeves: "long", pants: "#1b1b1b", shoes: "#f2f2f2", hair: "cap", hairColor: "#111111", decal: "none", size: 1.02, head: 1, bulk: 1.3, iris: "#3b2a1a" }),
+  nerd: L({ skin: "#c68642", shirt: "#f4f1de", sleeves: "long", pants: "#5a6b7a", shoes: "#3a2a20", hair: "short", hairColor: "#1b120c", decal: "none", size: 0.8, head: 1.12, iris: "#2b1a10", tie: "#2a9d8f", braces: true }),
   classmate: L({ skin: "#8d5524", shirt: "#3a86ff", sleeves: "short", pants: "#333333", shoes: "#ffffff", hair: "short", hairColor: "#0d0905", decal: "none", size: 0.8, head: 1.1, iris: "#2b1a10", pattern: "stripes" }),
 };

@@ -530,12 +530,14 @@ export const CharacterHD: React.FC<{
   glow?: number; // 0..1 eye glow (power-up)
   glowColor?: string;
   gaze?: number;
-}> = ({ look, pose = {}, expression = "neutral", mouth = 0, position = [0, 0, 0], rotation = [0, 0, 0], blinkSeed = 0, squash = [1, 1, 1], holdR, holdL, onHead, glow = 0, glowColor = "#ffb020", gaze = 0 }) => {
+  /** time-frozen: no blinking */
+  frozen?: boolean;
+}> = ({ look, pose = {}, expression = "neutral", mouth = 0, position = [0, 0, 0], rotation = [0, 0, 0], blinkSeed = 0, squash = [1, 1, 1], holdR, holdL, onHead, glow = 0, glowColor = "#ffb020", gaze = 0, frozen = false }) => {
   const frame = useCurrentFrame();
   // irregular blinks with a 4-frame lid curve
   const cycle = 74 + ((blinkSeed * 53) % 50);
   const ph = (frame + blinkSeed * 31) % cycle;
-  const blink = ph < 4 ? [0.5, 1, 1, 0.5][ph] : 0;
+  const blink = !frozen && ph < 4 ? [0.5, 1, 1, 0.5][ph] : 0;
   const b = look.bulk ?? 1;
   const H = HEAD * look.head;
   const torso: V3 = [TORSO[0] * b, TORSO[1], TORSO[2] * b];

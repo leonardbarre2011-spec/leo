@@ -10,6 +10,7 @@ import { Strong, STRONG_DURATION_S } from "./videos/strong/Strong";
 import { Draw, DRAW_DURATION_S } from "./videos/draw/Draw";
 import { Clone, CLONE_DURATION_S } from "./videos/clone/Clone";
 import { Lies, LIES_DURATION_S } from "./videos/lies/Lies";
+import { Freeze, FREEZE_DURATION_S } from "./videos/freeze/Freeze";
 
 loadFonts();
 
@@ -34,6 +35,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Draw" component={Draw} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(DRAW_DURATION_S * FPS)} />
         <Composition id="Clone" component={Clone} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(CLONE_DURATION_S * FPS)} />
         <Composition id="Lies" component={Lies} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(LIES_DURATION_S * FPS)} />
+        <Composition id="Freeze" component={Freeze} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(FREEZE_DURATION_S * FPS)} />
       </Folder>
     </>
   );
