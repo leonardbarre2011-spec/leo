@@ -338,7 +338,7 @@ export const Squirrel: React.FC<G & { t?: number; arms?: number }> = ({ t = 0, a
       {[0, 1, 2, 3, 4, 5].map((i) => {
         const a = i * 0.45 + Math.sin(t * 3) * 0.08;
         return (
-          <mesh key={i} position={[0, 0.15 + Math.sin(a) * 0.45, -0.22 - Math.cos(a) * 0.28 + 0.28]} scale={1 - i * 0.05}>
+          <mesh key={i} position={[0, 0.12 + i * 0.12, -0.3 - Math.sin(a) * 0.16]} scale={1 - i * 0.05}>
             <sphereGeometry args={[0.17, 12, 10]} />
             {fur}
           </mesh>
@@ -361,7 +361,7 @@ export const Squirrel: React.FC<G & { t?: number; arms?: number }> = ({ t = 0, a
               <sphereGeometry args={[0.06, 8, 6]} />
               {fur}
             </mesh>
-            <Eye position={[s * 0.075, 0.03, 0.12]} r={0.035} />
+            <Eye position={[s * 0.075, 0.03, 0.12]} r={0.045} />
           </group>
         ))}
         <mesh position={[0, -0.02, 0.15]}>

@@ -78,7 +78,7 @@ export const S01: React.FC<ShotProps> = ({ t, frame, shake }) => (
       talk={mouthAt(frame) * 0.8}
       kid={<C look={KID} position={KP} rotation={[0, -0.9, 0]} pose={layer(m.idle(t, 1), m.kneel(), { neck: [0.25 + Math.sin(t * 9) * 0.08, 0, 0], rShoulder: [-1.1, 0, -0.2] })} expression="grin" mouth={0.3 + Math.sin(t * 14) * 0.2} blinkSeed={1} />}
     />
-    <Cam pos={[lerp(-0.6, -1.0, t / 0.83), 2.6, lerp(5.6, 5.0, t / 0.83)]} look={[-1.4, 2.0, 0.8]} fov={44} shake={shake} />
+    <Cam pos={[lerp(-1.6, -1.9, t / 0.83), 3.0, lerp(8.2, 7.4, t / 0.83)]} look={[-1.4, 2.3, 0.9]} fov={44} shake={shake} />
   </>
 );
 
@@ -110,15 +110,15 @@ export const S04: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <>
       <Menagerie t={t} turn={1} lean={snap} parrotFlap={snap * 0.2} kid={<C look={KID} position={KP} rotation={[0, 0, 0]} pose={layer(m.idle(t, 1), m.cover())} expression="shock" blinkSeed={1} />} />
-      <Cam pos={[lerp(0, 0.8, snap), lerp(4.0, 3.2, snap), lerp(10.5, 6.6, snap)]} look={[lerp(0, 0.8, snap), lerp(2.4, 2.4, snap), 1.5]} fov={lerp(44, 50, snap)} shake={shake} />
+      <Cam pos={[lerp(0, -1.4, snap), lerp(4.0, 2.4, snap), lerp(10.5, 8.6, snap)]} look={[lerp(0, -1.2, snap), lerp(2.4, 1.6, snap), lerp(1, 2.6, snap)]} fov={lerp(44, 50, snap)} shake={shake} />
     </>
   );
 };
 
 /* ------------------------------ kitchen: the dog ------------------------------ */
 const KDOG: V3 = [1.6, 0, 2.9];
-const KDAD: V3 = [3.6, 0, 1.4];
-const KKID: V3 = [-2.6, 0, 2.2];
+const KDAD: V3 = [1.6, 0, 2.6];
+const KKID: V3 = [-1.4, 0, 2.8];
 
 // 5 — "He ate your sandwich." : the dog talks, low close-up, empty plate on the table
 export const S05: React.FC<ShotProps> = ({ t, frame, shake }) => (
@@ -135,10 +135,10 @@ export const S06: React.FC<ShotProps> = ({ t, frame, shake }) => {
   return (
     <HomeKitchen jar={false}>
       <Sandwich position={[0.9, 2.62, 1.1]} bitten={1} />
-      <Puppy position={KDOG} rotation={[0, -0.9, 0]} scale={1.35} t={t} wag={1} talk={mouthAt(frame) * 0.6} />
+      <Puppy position={[0.2, 0, 4.4]} rotation={[0, 0.3, 0]} scale={1.35} t={t} wag={1} talk={mouthAt(frame) * 0.6} />
       <C look={DAD} position={KDAD} rotation={[0, mixYaw(0, -1.2, k), 0]} pose={layer(m.idle(t, 4), blend({}, m.pointCam(), k))} expression="angry" blinkSeed={4} />
       <C look={KID} position={KKID} rotation={[0, 0.7, 0]} pose={layer(m.idle(t, 1), m.nervous(), { rShoulder: [-1.4, 0.3, 0] })} expression="shock" holdR={<Sandwich position={[0, -0.1, 0.3]} rotation={[1.4, 0, 0]} bitten={0.75} plate={false} scale={0.7} />} blinkSeed={1} />
-      <Cam pos={[lerp(0.7, 0.4, t / 1.04), 4.6, lerp(12, 11, t / 1.04)]} look={[0.4, 3.0, 1.8]} fov={42} shake={shake} />
+      <Cam pos={[lerp(0.3, 0.1, t / 1.04), 4.4, lerp(13, 12.2, t / 1.04)]} look={[0.1, 2.9, 2.6]} fov={44} shake={shake} />
     </HomeKitchen>
   );
 };
@@ -190,11 +190,11 @@ export const S10: React.FC<ShotProps> = ({ t, frame, shake }) => {
   const dive = ease.out(prog(t, 0.3, 0.56));
   const grab = t >= 0.54;
   const KX = lerp(0.8, -2.85, dive);
-  const KY = Math.sin(Math.PI * Math.min(1, dive)) * 0.9 + (grab ? 0.55 : 0);
+  const KY = Math.sin(Math.PI * Math.min(1, dive)) * 1.2 + (grab ? 1.0 : 0);
   return (
     <ParrotSet t={t} talk={grab ? 0.05 : mouthAt(frame)} flap={grab ? 1 : 0.8}>
       <C look={KID} position={[KX, KY, -5.2]} rotation={[0, -1.57, 0]} pose={layer(m.idle(t, 1), m.armsUp(), { lShoulder: [-2.5, 0, 0.35], rShoulder: [-2.5, 0, -0.35], lHip: [-0.5, 0, 0], rHip: [0.4, 0, 0] })} expression={grab ? "angry" : "shock"} blinkSeed={1} />
-      <Cam pos={[-2.6, 5.0, -0.6]} look={[-3.6, 4.6, -5.4]} fov={grab ? 38 : 42} shake={shake} />
+      <Cam pos={[-2.2, 4.6, 0.6]} look={[-3.5, 4.3, -5.3]} fov={grab ? 42 : 46} shake={shake} />
     </ParrotSet>
   );
 };
@@ -227,7 +227,7 @@ export const S11: React.FC<ShotProps> = ({ t, shake }) => {
         <Pigeon key={i} position={[x, 1.6, -1.1]} rotation={[0, -0.6, 0]} scale={2.1} t={t} seed={i + 3} />
       ))}
       <C look={KID} position={[-0.6, 0, 0.3]} rotation={[0, 1.15, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.25 + sh, 0.2, 0], neck: [0.2, 0, 0] })} expression="smug" blinkSeed={1} />
-      <Cam pos={[lerp(0.9, 0.6, t / 1.8), 3.6, lerp(7.6, 6.8, t / 1.8)]} look={[0.5, 2.6, -0.6]} fov={40} shake={shake} />
+      <Cam pos={[lerp(3.8, 3.4, t / 1.8), 3.5, lerp(6.4, 5.8, t / 1.8)]} look={[0.3, 2.7, -0.6]} fov={44} shake={shake} />
     </Park>
   );
 };
@@ -238,7 +238,7 @@ export const S12: React.FC<ShotProps> = ({ t, shake }) => (
     {BENCH_PIGS.map((x, i) => (
       <Pigeon key={i} position={[x, 1.6, -1]} rotation={[0, 0, 0]} scale={2} t={0} seed={i} />
     ))}
-    <C look={KID} position={[4.6, 0, 0.2]} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-2.1, 0, 0.65], neck: [0.1, 0, 0] })} expression="smug" mouth={0} blinkSeed={1} />
+    <C look={KID} position={[3.6, 0, 1.2]} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-2.1, 0, 0.65], neck: [0.1, 0, 0] })} expression="smug" mouth={0} blinkSeed={1} />
     <Cam pos={[lerp(1.2, 1.0, t / 1.02), 3.4, lerp(9, 8.2, t / 1.02)]} look={[1.0, 2.4, -1]} fov={44} shake={shake} />
   </Park>
 );
@@ -296,8 +296,8 @@ export const S17: React.FC<ShotProps> = ({ t, shake }) => (
     {SQROW.map((x, i) => (
       <Squirrel key={i} position={[x, 0, 14.2]} rotation={[0, -0.15, 0]} scale={2.4} t={t + i * 0.3} arms={1} />
     ))}
-    <C look={KID} position={[-16.2, 0, 12.4]} rotation={[0, 1.2, 0]} pose={layer(m.idle(t, 1), m.pointCam(), { rShoulder: [-1.5 + Math.sin(t * 8) * 0.15, 0.15, -0.05] })} expression="smug" mouth={Math.max(0, Math.sin(t * 12)) * 0.5} blinkSeed={1} />
-    <Cam pos={[lerp(-12.4, -12.9, t / 1.03), 3.0, lerp(22.5, 21.5, t / 1.03)]} look={[-12.8, 2.2, 11]} fov={42} shake={shake} />
+    <C look={KID} position={[-15.6, 0, 13.6]} rotation={[0, 1.2, 0]} pose={layer(m.idle(t, 1), m.pointCam(), { rShoulder: [-1.5 + Math.sin(t * 8) * 0.15, 0.15, -0.05] })} expression="smug" mouth={Math.max(0, Math.sin(t * 12)) * 0.5} blinkSeed={1} />
+    <Cam pos={[lerp(-12.6, -13.0, t / 1.03), 3.8, lerp(27, 25.6, t / 1.03)]} look={[-13, 2.2, 11]} fov={44} shake={shake} />
   </Driveway>
 );
 
@@ -318,8 +318,7 @@ export const S18: React.FC<ShotProps> = ({ t, frame, shake }) => {
       <Dust t={t - T0} position={[x - 1, 0.2, z]} size={2.2} />
       <Dust t={t - T0 - 0.15} position={[x - 3, 0.2, z + 1]} size={2.6} />
       <Debris t={t - T0} position={[x, 0.3, z]} count={22} colors={["#8a8a8a", "#5b7a3a", "#d9c9a3"]} spread={4} up={4} />
-      <C look={DAD} position={[8.2, 0, 27.6]} rotation={[0, -1.9, 0]} pose={layer(m.idle(t, 4), blend({}, m.cover(), prog(t, T0, T0 + 0.2)))} expression="shock" blinkSeed={4} />
-      <Cam pos={[11, 2.3, 32]} look={[lerp(-20, -2, ease.inOut(prog(t, 0, T0 + 0.2))), 2.0, 22]} fov={44} shake={shake} />
+            <Cam pos={[11, 2.3, 32]} look={[lerp(-20, -2, ease.inOut(prog(t, 0, T0 + 0.2))), 2.0, 22]} fov={44} shake={shake} />
     </Driveway>
   );
 };
@@ -332,7 +331,7 @@ export const S19: React.FC<ShotProps> = ({ t, shake }) => (
       <Pigeon key={i} position={[x, 1.6, -1]} rotation={[0, 0.5, 0]} scale={2} t={t} seed={i} peck={i === 0 ? 0.8 : 0} />
     ))}
     <C look={DAD} position={[-3.6, 0, 0.6]} rotation={[0, 1.1, 0]} pose={layer(m.idle(t, 4), { rShoulder: [-1.25, 0.2, 0], neck: [0.25, 0, 0] })} expression="sad" holdR={<Bread position={[0, -0.15, 0.3]} rotation={[1.4, 0, 0]} scale={1.4} />} blinkSeed={4} />
-    <Cam pos={[lerp(-0.6, -0.9, t), 4.0, lerp(8.2, 7.6, t)]} look={[-1.0, 2.8, -0.6]} fov={42} shake={shake} />
+    <Cam pos={[lerp(-1.8, -2.0, t), 4.0, lerp(9.6, 9.0, t)]} look={[-1.4, 2.8, -0.4]} fov={46} shake={shake} />
   </Park>
 );
 
@@ -367,7 +366,7 @@ export const S21: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <>
       <Menagerie t={t} turn={1} lean={lean} parrotFlap={t > 1.3 ? 0.5 : 0} catPaw={ease.out(prog(t, 1.35, 1.55))} kid={<C look={KID} position={KP} rotation={[0, 0, 0]} pose={layer(m.idle(t, 1), m.facepalm())} expression="sad" blinkSeed={1} />} />
-      <Cam pos={[0, lerp(4.2, 3.6, ease.inOut(prog(t, 0, 2))), lerp(13, 8.6, ease.inOut(prog(t, 0, 2)))]} look={[0, 2.5, 1.4]} fov={46} shake={shake} />
+      <Cam pos={[0, lerp(6.4, 5.0, ease.inOut(prog(t, 0, 2))), lerp(17, 12.5, ease.inOut(prog(t, 0, 2)))]} look={[0, 2.5, 1.2]} fov={46} shake={shake} />
     </>
   );
 };
