@@ -82,7 +82,7 @@ const CRIB: V3 = [-1, 0, -6.4];
 
 // 2 — "My mom is worth a million dollars." : mom glows gold, sparkles
 export const P02: React.FC<ShotProps> = ({ t, shake }) => {
-  const pop = ease.outBack(prog(t, 0.6, 0.35));
+  const pop = ease.outBack(prog(t, 0.6, 0.95));
   return (
     <NightLivingRoom keyTarget={[MP[0], 2, MP[2]]}>
       <C look={MOM} position={MP} rotation={[0, 0.25, 0]} pose={layer(m.idle(t, 2), m.handsHips())} expression="smug" blinkSeed={2} />
@@ -115,7 +115,7 @@ export const P04: React.FC<ShotProps> = ({ t, frame, shake }) => (
 
 // 5 — "My baby sister's tag just says: priceless." (boom) : crib, rainbow tag erupts
 export const P05: React.FC<ShotProps> = ({ t, shake }) => {
-  const k = ease.outBack(prog(t, 1.7, 0.35));
+  const k = ease.outBack(prog(t, 1.7, 2.05));
   const BP: V3 = [CRIB[0], 1.9, CRIB[2]];
   return (
     <NightLivingRoom keyTarget={[CRIB[0], 2, CRIB[2]]}>
@@ -146,7 +146,7 @@ export const P06: React.FC<ShotProps> = ({ t, frame, shake }) => {
 // 7 — "That means: pay me." : baby holds her hand out, dad drops a bill in it
 export const P07: React.FC<ShotProps> = ({ t, shake }) => {
   const BP: V3 = [CRIB[0], 1.9, CRIB[2]];
-  const drop = prog(t, 0.6, 0.6);
+  const drop = prog(t, 0.6, 1.2);
   return (
     <NightLivingRoom keyTarget={[CRIB[0], 2, CRIB[2]]}>
       <Crib position={CRIB} scale={1.1} />
@@ -208,7 +208,7 @@ export const P08: React.FC<ShotProps> = ({ t, shake }) => {
 
 // 9 — "One BILLION dollars." (boom) : low angle hero shot, giant gold tag, bills rain
 export const P09: React.FC<ShotProps> = ({ t, frame, shake }) => {
-  const pop = ease.outBack(prog(t, 0.35, 0.3));
+  const pop = ease.outBack(prog(t, 0.35, 0.65));
   return (
     <SunCafeteria>
       <C look={RICH} position={RP} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), layer(m.talk(t, mouthAt(frame)), m.flex()))} mouth={mouthAt(frame)} expression="grin" blinkSeed={9} />
@@ -222,7 +222,7 @@ export const P09: React.FC<ShotProps> = ({ t, frame, shake }) => {
 
 // 10 — "Bow down, peasants." : the whole cafeteria kneels
 export const P10: React.FC<ShotProps> = ({ t, frame, shake }) => {
-  const kneel = ease.out(prog(t, 0.25, 0.5));
+  const kneel = ease.out(prog(t, 0.25, 0.75));
   return (
     <SunCafeteria>
       <Crowd t={t} face={RP} expr="shock" pose={(tt, i) => (kneel > 0.5 ? layer(m.kneel(), { neck: [0.3, 0, 0], torso: [0.25, 0, 0] }) : m.idle(tt + i, i))} />
@@ -236,10 +236,10 @@ export const P10: React.FC<ShotProps> = ({ t, frame, shake }) => {
 
 // 11 — "But then he pushed the lunch lady." (boom) : shove, tray flies
 export const P11: React.FC<ShotProps> = ({ t, shake }) => {
-  const shove = prog(t, 0.35, 0.18);
-  const fall = ease.out(prog(t, 0.45, 0.5));
+  const shove = prog(t, 0.35, 0.53);
+  const fall = ease.out(prog(t, 0.45, 0.95));
   const at: V3 = [LP[0] + 2.3, 0, LP[2] + 0.7];
-  const tray = prog(t, 0.45, 0.9);
+  const tray = prog(t, 0.45, 1.35);
   return (
     <SunCafeteria>
       <C look={LUNCH} position={[LP[0] - fall * 0.8, 0, LP[2] - fall * 0.2]} rotation={[0, 1.2 - fall * 0.4, fall * 0.9]} pose={fall > 0 ? layer(m.tumble(t), m.armsUp()) : layer(m.idle(t, 2), m.holdOut())} expression={fall > 0 ? "shock" : "smile"} blinkSeed={2} />
@@ -263,7 +263,7 @@ const spinDown = (t: number) => {
   return "$" + v.toLocaleString("en-US");
 };
 export const P12: React.FC<ShotProps> = ({ t, shake }) => {
-  const red = prog(t, 0.3, 0.6);
+  const red = prog(t, 0.3, 0.9);
   return (
     <SunCafeteria>
       <C look={RICH} position={RP} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), { neck: [-0.45, 0, 0] })} expression="shock" blinkSeed={9} />
@@ -298,7 +298,7 @@ export const P16: React.FC<ShotProps> = ({ t, frame, shake }) => (
     <Crowd t={t} face={RP} expr="grin" pose={(tt, i) => layer(m.idle(tt + i, i), { torso: [Math.abs(Math.sin(tt * 9 + i)) * 0.18, 0, 0], neck: [-0.2, 0, 0] })} />
     <C look={RICH_NOSHADES} position={RP} rotation={[0, Math.PI, 0]} pose={layer(m.reachUp(), layer(m.talk(t, mouthAt(frame)), { root: [Math.sin(t * 20) * 0.04, 0, 0] }))} mouth={mouthAt(frame)} expression="angry" blinkSeed={9} />
     <Tag look={RICH} at={RP} text="$0.99" kind="red" t={t} size={0.75} glow={0.8} flicker={0.6} dy={Math.sin(t * 12) * 0.15} />
-    <Cam pos={[RP[0] + 0.4, lerp(5.2, 13, ease.inOut(prog(t, 0.2, 1.6))), RP[2] - lerp(3.2, 6, ease.inOut(prog(t, 0.2, 1.6)))]} look={[RP[0], lerp(5.0, 1.0, ease.inOut(prog(t, 0.2, 1.6))), RP[2]]} fov={48} shake={shake} />
+    <Cam pos={[RP[0] + 0.4, lerp(5.2, 13, ease.inOut(prog(t, 0.2, 1.8))), RP[2] - lerp(3.2, 6, ease.inOut(prog(t, 0.2, 1.8)))]} look={[RP[0], lerp(5.0, 1.0, ease.inOut(prog(t, 0.2, 1.8))), RP[2]]} fov={48} shake={shake} />
     <PostFX {...DAY} />
   </SunCafeteria>
 );
@@ -320,7 +320,7 @@ export const P17: React.FC<ShotProps> = ({ t, shake }) => {
 
 // 18 — "and bought him." (boom) : she slaps a coin down, his tag stamps SOLD
 export const P18: React.FC<ShotProps> = ({ t, shake }) => {
-  const slap = prog(t, 0.35, 0.12);
+  const slap = prog(t, 0.35, 0.47);
   const sold = t > 0.5;
   const BPp: V3 = [RP[0] + 0.3, 0, RP[2] + 2.0];
   return (

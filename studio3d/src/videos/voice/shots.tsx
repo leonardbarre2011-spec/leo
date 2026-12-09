@@ -131,7 +131,7 @@ const BUc: V3 = [3.4, 0, 3.0];
 
 // 7 — "Then a bully stole my lunch." : snatch
 export const V07: React.FC<ShotProps> = ({ t, shake }) => {
-  const grab = ease.inOut(prog(t, 0.35, 0.4));
+  const grab = ease.inOut(prog(t, 0.35, 0.75));
   const tray: V3 = [lerp(MEc[0] + 0.3, BUc[0] - 0.4, grab), 2.9 + Math.sin(grab * Math.PI) * 0.6, lerp(MEc[2] + 0.9, BUc[2] + 0.8, grab)];
   return (
     <SunCafeteria>
@@ -185,7 +185,7 @@ export const V10: React.FC<ShotProps> = ({ t, shake }) => (
   <Office t={t} on={1}>
     <C look={LIL} position={LIL_O} rotation={[0, Math.PI, 0]} pose={layer(m.idle(t, 1), { lShoulder: [-1.5, 0, 0.1], rShoulder: [-1.5, 0, -0.1], torso: [0.2, 0, 0] })} mouth={0.4 + Math.abs(Math.sin(t * 10)) * 0.5} expression="smug" blinkSeed={7} />
     <Wave look={LIL} at={LIL_O} ry={Math.PI} t={t} color={PRINC} />
-    <Badge look={LIL} at={LIL_O} label="PRINCIPAL" color={PRINC} t={t} k={ease.outBack(prog(t, 0.05, 0.25))} ry={Math.PI} size={0.95} />
+    <Badge look={LIL} at={LIL_O} label="PRINCIPAL" color={PRINC} t={t} k={ease.outBack(prog(t, 0.05, 0.3))} ry={Math.PI} size={0.95} />
     <Cam pos={[DESK[0] - 0.4, 3.6, DESK[2] - lerp(1.6, 1.9, t)]} look={[LIL_O[0], 3.0, LIL_O[2]]} fov={46} shake={shake} />
     <PostFX {...DAY} exposure={0.85} bloom={1} />
   </Office>
@@ -217,7 +217,7 @@ export const V12: React.FC<ShotProps> = ({ t, shake }) => {
   const z = ease.out(prog(t, 0, 0.25));
   return (
     <SunCafeteria>
-      <C look={BULLY} position={BUc} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 6), { root: [0, -0.4 * ease.out(prog(t, 0.2, 0.4)), 0], lHip: [-0.4, 0, 0], rHip: [-0.4, 0, 0] })} expression="shock" blinkSeed={6} />
+      <C look={BULLY} position={BUc} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 6), { root: [0, -0.4 * ease.out(prog(t, 0.2, 0.6)), 0], lHip: [-0.4, 0, 0], rHip: [-0.4, 0, 0] })} expression="shock" blinkSeed={6} />
       <PAHorn position={SPK} rotation={[0, Math.PI / 2, 0]} t={t} pulse={0.6} color={PRINC} scale={1.4} />
       <Cam pos={[BUc[0] - 1.4, 4.6, BUc[2] + lerp(7, 3.4, z)]} look={[BUc[0], 4.6, BUc[2]]} fov={lerp(50, 38, z)} shake={shake} />
       <PostFX {...DAY} contrast={0.2} />
@@ -268,7 +268,7 @@ export const V15: React.FC<ShotProps> = ({ t, frame, shake }) => {
       <Crib position={CRIB} scale={1.1} />
       <C look={BABY} position={BBP} pose={layer(m.idle(t, 1), m.talk(t, mouthAt(frame)))} mouth={mouthAt(frame)} expression={dad ? "angry" : "smug"} blinkSeed={3} />
       <Wave look={BABY} at={BBP} t={t} color={DADC} k={dad ? 1 : 0} />
-      <Badge look={BABY} at={BBP} label="DAD" color={DADC} t={t} k={dad ? ease.outBack(prog(t, 0.95, 0.25)) : 0} size={0.7} />
+      <Badge look={BABY} at={BBP} label="DAD" color={DADC} t={t} k={dad ? ease.outBack(prog(t, 0.95, 1.2)) : 0} size={0.7} />
       <Cam pos={[CRIB[0] + 0.2, 3.9, CRIB[2] + lerp(4.2, 3.4, ease.inOut(prog(t, 0, 1.9)))]} look={[CRIB[0], 4.1, CRIB[2]]} fov={46} shake={shake} />
       <PostFX {...NIGHT} />
     </NightLivingRoom>

@@ -117,7 +117,7 @@ export const M04: React.FC<ShotProps> = ({ t, shake }) => {
 
 // 5 — "Mom sees a puppy? Pink." : puppy on the rug, mom's hair blooms pink, hearts
 export const M05: React.FC<ShotProps> = ({ t, shake }) => {
-  const k = ease.out(prog(t, 0.85, 0.3));
+  const k = ease.out(prog(t, 0.85, 1.15));
   const col = new THREE.Color("#3a2414").lerp(new THREE.Color(PINK), k).getStyle();
   return (
     <Home lamp={0.6} target={[MP[0], 2, MP[2]]}>
@@ -155,7 +155,7 @@ export const M07: React.FC<ShotProps> = ({ t, frame, shake }) => (
 // 8 — "That means: I'm the boss." : crowned on the sofa, mom + dad kneel
 export const M08: React.FC<ShotProps> = ({ t, shake }) => {
   const S: V3 = [3.4, 1.55, -7.2];
-  const bow = ease.out(prog(t, 0.4, 0.5));
+  const bow = ease.out(prog(t, 0.4, 0.9));
   const kneel = (tt: number): R6Pose => layer(m.kneel(), { neck: [0.4 * bow, 0, 0], torso: [0.5 * bow, 0, 0], lShoulder: [-0.4, 0, 0], rShoulder: [-0.4, 0, 0] });
   return (
     <Home lamp={0.35} target={[3.4, 1, -6]}>
@@ -196,7 +196,7 @@ export const M09: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <SunClassroom sun={0.9} board="WELCOME ANGELS">
       <Students t={t} />
-      <C look={TEACH} position={[x, 0, TP[2]]} rotation={[0, -1.4 + prog(t, 0.9, 0.3) * 1.4, 0]} pose={m.walk(t, 0.8)} expression="smile" blinkSeed={2} />
+      <C look={TEACH} position={[x, 0, TP[2]]} rotation={[0, -1.4 + prog(t, 0.9, 1.2) * 1.4, 0]} pose={m.walk(t, 0.8)} expression="smile" blinkSeed={2} />
       <Cam pos={[2.4, 7.0, 13]} look={[3.0, 3.4, -5]} fov={48} shake={shake} />
       <PostFX {...DAY} />
     </SunClassroom>
@@ -214,7 +214,7 @@ export const M10: React.FC<ShotProps> = ({ t, frame, shake }) => (
 
 // 11 — "But her hair was pitch black." (riser → boom) : blinds snap shut, the sun dies, smoke rises off her head
 export const M11: React.FC<ShotProps> = ({ t, shake }) => {
-  const k = ease.inOut(prog(t, 0.2, 0.9));
+  const k = ease.inOut(prog(t, 0.2, 1.1));
   const hit = t - 1.12;
   return (
     <SunClassroom sun={0.9 * (1 - k)} board="WELCOME ANGELS">
