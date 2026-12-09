@@ -1,0 +1,10 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:03.73  boom    -6 dB  (coupé 1.0s) boom @ dragon
+0:09.00  woosh   -9 dB               woosh @ then
+0:14.38  riser   -4 dB  (coupé 2.5s) riser @ blinds
+0:17.84  boom    -3 dB               boom @ stealing
+0:19.67  woosh   -9 dB               woosh @ around
+0:23.21  riser   -5 dB  (coupé 2.5s) riser @ turn
+0:28.04  boom    -3 dB               boom @ bite
+0:31.70  fahhh   -7 dB               fahhh @ twice
