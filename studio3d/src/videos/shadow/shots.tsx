@@ -256,8 +256,8 @@ export const A09: React.FC<ShotProps> = ({ t, shake }) => (
 // 10 — "Everyone loved him." : the whole class, heart eyes
 export const A10: React.FC<ShotProps> = ({ t, shake }) => (
   <SunClassroom sun={0}>
-    <Students t={t} turn={-0.9} expr="love" />
-    <Cam pos={[lerp(2, 1.4, t / 1.17), 5.0, -8.5]} look={[3, 3.6, 3]} fov={52} shake={shake} />
+    <Students t={t} turn={-0.1} expr="love" />
+    <Cam pos={[lerp(1.2, 1.8, t / 1.17), 7.4, -8.6]} look={[1.8, 2.6, 2.5]} fov={58} shake={shake} />
     <PostFX {...COOL} />
   </SunClassroom>
 );
@@ -268,11 +268,11 @@ export const A11: React.FC<ShotProps> = ({ t, shake }) => {
   const z = 6.4 + Math.sin(t * 5) * 0.4;
   return (
     <SunClassroom sun={0.32}>
-      <Students t={t} />
+      <Students t={t} skip={[3, 4, 5]} />
       <NoShadow>
         <C look={NEW} position={[x, 0, z]} rotation={[0, 1.3, 0]} pose={layer(m.walk(t, 0.6), { torso: [0.25, 0, 0], neck: [0.3, 0, 0] })} expression="shock" blinkSeed={9} />
       </NoShadow>
-      <Cam pos={[lerp(2, 3, t / 2), 6.4, 15.5]} look={[7, 1.6, 4]} fov={46} shake={shake} />
+      <Cam pos={[lerp(6.0, 7.4, t / 2), 4.6, 13.5]} look={[lerp(5.5, 8.5, t / 2), 2.4, 6.2]} fov={46} shake={shake} />
       <PostFX {...DAY} />
     </SunClassroom>
   );
@@ -284,9 +284,9 @@ export const A12: React.FC<ShotProps> = ({ t, shake }) => {
   const pull = Math.sin(Math.min(1, prog(t, 0.4, 1.2)) * Math.PI);
   return (
     <SunClassroom sun={0.32 + open * 0.68}>
-      <C look={TEACH} position={[-11.0, 0, -3.1]} rotation={[0, -1.35, 0]} pose={layer(m.idle(t, 3), { rShoulder: [-2.6 + pull * 0.9, 0.2, -0.1] })} expression="smug" blinkSeed={3} />
+      <C look={TEACH} position={[-11.0, 0, -3.3]} rotation={[0, -1.35, 0]} pose={layer(m.idle(t, 3), { rShoulder: [-2.6 + pull * 0.9, 0.2, -0.1] })} expression="smug" blinkSeed={3} />
       <Students t={t} />
-      <Cam pos={[lerp(-3, -4.2, t / 1.97), 5.2, lerp(6, 5, t / 1.97)]} look={[-10.4, 4.6, -2.6]} fov={48} shake={shake} />
+      <Cam pos={[lerp(-6.4, -7.0, t / 1.97), 5.6, lerp(7.2, 6.4, t / 1.97)]} look={[-10.6, 4.4, -2.4]} fov={46} shake={shake} />
       <PostFX {...DAY} />
     </SunClassroom>
   );
@@ -297,12 +297,12 @@ export const A13: React.FC<ShotProps> = ({ t, shake }) => {
   const reveal = ease.out(prog(t, 0.45, 0.6));
   return (
     <SunClassroom sun={1}>
-      <Students t={t} />
+      <Students t={t} skip={[2, 5]} />
       <NoShadow>
         <C look={NEW} position={NEWP} rotation={[0, -2.4, 0]} pose={m.idle(t, 1)} expression="smile" blinkSeed={9} />
       </NoShadow>
       <RightWallShadow tex={thiefShadow(0.5 + Math.sin(t * 6) * 0.5)} z={-0.8} w={4.6} opacity={0.82} />
-      <Cam pos={[lerp(1.2, 3.6, reveal), lerp(4.8, 4.2, reveal), lerp(9, 7.5, reveal)]} look={[lerp(9.5, 12, reveal), 3.2, lerp(0, -0.8, reveal)]} fov={lerp(44, 50, reveal)} shake={shake} />
+      <Cam pos={[lerp(4.5, 3.0, reveal), lerp(5.0, 5.6, reveal), lerp(7.5, 9.5, reveal)]} look={[lerp(10.2, 12, reveal), lerp(4.0, 3.6, reveal), lerp(-0.3, -0.8, reveal)]} fov={lerp(38, 50, reveal)} shake={shake} />
       <PostFX {...DAY} />
     </SunClassroom>
   );
@@ -365,6 +365,7 @@ export const A17: React.FC<ShotProps> = ({ t, frame, shake }) => (
       <C look={BABY} position={BP3} rotation={[0, -2.6, 0]} pose={m.idle(t, 1)} expression="smug" mouth={mouthAt(frame)} blinkSeed={3} />
     </NoShadow>
     <RightWallShadow tex={dragonShadow(mouthAt(frame) * 0.7)} z={BP3[2] - 0.8} w={6.4} opacity={0.78} />
+    <pointLight position={[BP3[0] - 2.6, 2.6, BP3[2] - 0.6]} color="#ffe4c4" intensity={9} distance={6} />
     <Cam pos={[BP3[0] - 3.0, 2.3, BP3[2] - 0.8]} look={[BP3[0] + 0.6, 2.4, BP3[2] - 0.3]} fov={lerp(40, 36, t / 1.04)} shake={shake} />
     <PostFX {...DAY} />
   </SunClassroom>
@@ -421,13 +422,14 @@ export const A21: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <SunClassroom sun={1}>
       <NoShadow>
-        <C look={NEW} position={[3.6, 0, 6.2]} rotation={[0, Math.PI - 0.2, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.3 - give * 0.2, 0.2, 0] })} expression="sad" holdR={<Bill position={[0, -0.3, 0.4]} rotation={[0.3, 0, 0]} />} blinkSeed={9} />
+        <C look={NEW} position={[3.6, 0, 6.2]} rotation={[0, 0.9, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.3 - give * 0.2, 0.2, 0] })} expression="sad" holdR={<Bill position={[0, -0.3, 0.4]} rotation={[0.3, 0, 0]} />} blinkSeed={9} />
       </NoShadow>
-      <Students t={t} turn={0} expr="smile" skip={[0, 2, 3, 5]} />
+      <C look={KIDS[3]} position={[6.2, 0, 7.4]} rotation={[0, -2.1, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.2, 0, 0] })} expression="grin" blinkSeed={7} />
+      <C look={KIDS[0]} position={[1.4, 0, 8.6]} rotation={[0, 2.4, 0]} pose={m.idle(t + 1, 1)} expression="smile" blinkSeed={6} />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <Bill key={i} position={[1 + i * 0.6, 2.4 + i * 0.03, 2.6 + (i % 2) * 0.3]} rotation={[-Math.PI / 2, 0, i * 0.5]} />
       ))}
-      <Cam pos={[lerp(5.6, 5.2, t / 2.36), 5.0, 13]} look={[2.4, 3.2, 3.6]} fov={44} shake={shake} />
+      <Cam pos={[lerp(5.2, 4.6, t / 2.36), 5.0, 15.2]} look={[4.4, 3.3, 6.6]} fov={44} shake={shake} />
       <PostFX {...DAY} />
     </SunClassroom>
   );

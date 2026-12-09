@@ -202,6 +202,8 @@ export const SunClassroom: React.FC<{ children?: React.ReactNode; sun?: number; 
       {/* desks: 3 x 2 */}
       {[-6, 0, 6].map((x) => [-3, 2.5].map((z) => <Desk key={`${x}${z}`} position={[x + 1.5, 0, z]} />))}
       <Plant position={[11.2, 0, -8.6]} seed={5} />
+      {/* front wall (behind the usual camera positions) */}
+      <Plane size={[W, 11]} map={paintTex("#e9dfc8", [2, 2])} position={[0, 5.5, 16.6]} rotation={[0, Math.PI, 0]} />
       {children}
     </MoodRoom>
   );

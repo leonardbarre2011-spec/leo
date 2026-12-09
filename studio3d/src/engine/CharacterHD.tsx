@@ -728,9 +728,10 @@ export const CharacterHD: React.FC<{
           {Arm(-1)}
           <group position={[0, torso[1], 0]} rotation={r3(pose.neck)}>
             {/* neck */}
-            <mesh position={[0, 0.1, 0]} castShadow>
+            <mesh position={[0, 0.1, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.34 * look.head, 0.38 * look.head, 0.2, 20]} />
-              <Mat kind="skin" color={look.skin} />
+              {/* no sheen on the neck: grazing sheen + bloom read as a glowing ring */}
+              <meshStandardMaterial color={new THREE.Color(look.skin).multiplyScalar(0.62)} roughness={0.8} />
             </mesh>
             <group position={[0, H / 2 + 0.08, 0]}>
               <RoundedBox args={[H * 1.0, H, H * 0.98]} radius={0.36 * H} smoothness={6} castShadow receiveShadow>
