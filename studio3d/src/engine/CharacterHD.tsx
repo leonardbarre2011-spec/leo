@@ -6,7 +6,7 @@
 //  legs  – trousers with seams/pockets and rolled cuffs, sneakers (sole, toe cap, laces)
 //  hair  – strand texture + bump, fringe pieces
 // Optional: jacket, patterns (camo, plaid, stripes), hats (general, helmet), ponytail, eye glow.
-import React, { useMemo } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 import * as THREE from "three";
 import { RoundedBox } from "@react-three/drei";
 import { useCurrentFrame } from "remotion";
@@ -258,10 +258,18 @@ const medalsTex = () =>
 
 /* --------------------------- parts --------------------------- */
 
+/** mood-glowing hair: when set, every hair mesh emits this colour (bloom picks it up) */
+const HairGlowCtx = createContext<{ c: string; k: number } | null>(null);
+const HairMat: React.FC<{ color: string }> = ({ color }) => {
+  const g = useContext(HairGlowCtx);
+  if (g && g.k > 0)
+    return <meshPhysicalMaterial color={color} map={hairTex()} bumpMap={hairTex()} bumpScale={0.25} roughness={0.45} emissive={g.c} emissiveMap={hairTex()} emissiveIntensity={g.k * 0.55} toneMapped={false} sheen={0.35} sheenColor={g.c} />;
+  return <meshPhysicalMaterial color={color} map={hairTex()} bumpMap={hairTex()} bumpScale={0.25} roughness={0.5} sheen={0.35} sheenColor={color} sheenRoughness={0.35} />;
+};
 const Mat: React.FC<{ color: string; kind?: "cloth" | "skin" | "denim" | "hair" | "leather" | "rubber" | "metal"; map?: THREE.Texture | null }> = ({ color, kind = "cloth", map }) => {
   if (kind === "skin") return <meshPhysicalMaterial color={color} map={skinTex()} roughness={0.52} sheen={0.4} sheenColor="#ffd2c0" clearcoat={0.05} />;
   if (kind === "denim") return <meshStandardMaterial color={color} map={denimHD()} bumpMap={weaveBump()} bumpScale={0.6} roughness={0.92} />;
-  if (kind === "hair") return <meshPhysicalMaterial color={color} map={hairTex()} bumpMap={hairTex()} bumpScale={0.25} roughness={0.5} sheen={0.35} sheenColor={color} sheenRoughness={0.35} />;
+  if (kind === "hair") return <HairMat color={color} />;
   if (kind === "leather") return <meshStandardMaterial color={color} roughness={0.35} metalness={0.05} />;
   if (kind === "rubber") return <meshStandardMaterial color={color} map={soleTex()} roughness={0.7} />;
   if (kind === "metal") return <meshStandardMaterial color={color} roughness={0.2} metalness={1} />;
@@ -532,7 +540,10 @@ export const CharacterHD: React.FC<{
   gaze?: number;
   /** time-frozen: no blinking */
   frozen?: boolean;
-}> = ({ look, pose = {}, expression = "neutral", mouth = 0, position = [0, 0, 0], rotation = [0, 0, 0], blinkSeed = 0, squash = [1, 1, 1], holdR, holdL, onHead, glow = 0, glowColor = "#ffb020", gaze = 0, frozen = false }) => {
+  /** mood hair: emissive colour + strength (0 = off); also throws a coloured light around the head */
+  hairGlow?: string;
+  hairGlowK?: number;
+}> = ({ look, pose = {}, expression = "neutral", mouth = 0, position = [0, 0, 0], rotation = [0, 0, 0], blinkSeed = 0, squash = [1, 1, 1], holdR, holdL, onHead, glow = 0, glowColor = "#ffb020", gaze = 0, frozen = false, hairGlow, hairGlowK = 0 }) => {
   const frame = useCurrentFrame();
   // irregular blinks with a 4-frame lid curve
   const cycle = 74 + ((blinkSeed * 53) % 50);
@@ -645,8 +656,11 @@ export const CharacterHD: React.FC<{
     );
   };
 
+  const hg = hairGlow && hairGlowK > 0 ? { c: hairGlow, k: hairGlowK } : null;
   return (
+    <HairGlowCtx.Provider value={hg}>
     <group position={position} rotation={rotation} scale={[look.size * squash[0], look.size * squash[1], look.size * squash[2]]}>
+      {hg && <pointLight position={[0, LIMB[1] + TORSO[1] + 0.08 + H + 0.4, 0.5]} color={hg.c} intensity={hg.k * 5} distance={7} decay={2} />}
       <group position={[root[0], LIMB[1] + root[1], root[2]]} rotation={r3(pose.rootRot)}>
         {Leg(1)}
         {Leg(-1)}
@@ -790,6 +804,7 @@ export const CharacterHD: React.FC<{
         </group>
       </group>
     </group>
+    </HairGlowCtx.Provider>
   );
 };
 
