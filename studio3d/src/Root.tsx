@@ -13,6 +13,8 @@ import { Lies, LIES_DURATION_S } from "./videos/lies/Lies";
 import { Freeze, FREEZE_DURATION_S } from "./videos/freeze/Freeze";
 import { Snitch, SNITCH_DURATION_S } from "./videos/snitch/Snitch";
 import { Hiccup, HICCUP_DURATION_S } from "./videos/hiccup/Hiccup";
+import { LookTest } from "./videos/shadow/LookTest";
+import { Shadow, SHADOW_DURATION_S } from "./videos/shadow/Shadow";
 
 loadFonts();
 
@@ -40,6 +42,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Freeze" component={Freeze} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(FREEZE_DURATION_S * FPS)} />
         <Composition id="Snitch" component={Snitch} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SNITCH_DURATION_S * FPS)} />
         <Composition id="Hiccup" component={Hiccup} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(HICCUP_DURATION_S * FPS)} />
+        <Composition id="LookTest" component={LookTest} width={1080} height={1920} fps={FPS} durationInFrames={5} />
+        <Composition id="Shadow" component={Shadow} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHADOW_DURATION_S * FPS)} />
       </Folder>
     </>
   );
