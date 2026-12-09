@@ -17,6 +17,7 @@ import { LookTest } from "./videos/shadow/LookTest";
 import { Shadow, SHADOW_DURATION_S } from "./videos/shadow/Shadow";
 import { Price, PRICE_DURATION_S } from "./videos/price/Price";
 import { Mood, MOOD_DURATION_S } from "./videos/mood/Mood";
+import { Voice, VOICE_DURATION_S } from "./videos/voice/Voice";
 
 loadFonts();
 
@@ -48,6 +49,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Shadow" component={Shadow} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHADOW_DURATION_S * FPS)} />
         <Composition id="Price" component={Price} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(PRICE_DURATION_S * FPS)} />
         <Composition id="Mood" component={Mood} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(MOOD_DURATION_S * FPS)} />
+        <Composition id="Voice" component={Voice} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(VOICE_DURATION_S * FPS)} />
       </Folder>
     </>
   );
