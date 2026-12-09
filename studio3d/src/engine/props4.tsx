@@ -241,7 +241,7 @@ export const Easel: React.FC<G & { doodle?: Doodle; p?: number; glow?: number }>
 /* ------------------------------ creatures ------------------------------ */
 
 /** Puppy (~1.6 tall), facing +z. */
-export const Puppy: React.FC<G & { t?: number; color?: string; wag?: number; jump?: number }> = ({ t = 0, color = "#c98a4b", wag = 1, jump = 0, ...g }) => {
+export const Puppy: React.FC<G & { t?: number; color?: string; wag?: number; jump?: number; talk?: number }> = ({ t = 0, color = "#c98a4b", wag = 1, jump = 0, talk = 0, ...g }) => {
   const fur = <meshPhysicalMaterial color={color} roughness={0.7} sheen={0.8} sheenColor="#ffe7c7" sheenRoughness={0.5} />;
   const light = <meshPhysicalMaterial color="#f3dfc4" roughness={0.7} sheen={0.6} />;
   const hop = Math.abs(Math.sin(t * 8)) * 0.3 * jump;
@@ -270,7 +270,13 @@ export const Puppy: React.FC<G & { t?: number; color?: string; wag?: number; jum
           </group>
         ))}
         {/* head */}
-        <group position={[0, 1.45, 0.75]} rotation={[Math.sin(t * 3) * 0.08, Math.sin(t * 2) * 0.15, Math.sin(t * 2.5) * 0.12]}>
+        <group position={[0, 1.45, 0.75]} rotation={[Math.sin(t * 3) * 0.08 - talk * 0.15, Math.sin(t * 2) * 0.15, Math.sin(t * 2.5) * 0.12]}>
+          {talk > 0.02 && (
+            <mesh position={[0, -0.3, 0.5]} scale={[1, Math.max(0.05, talk), 1]}>
+              <boxGeometry args={[0.34, 0.22, 0.2]} />
+              <meshStandardMaterial color="#3a0d12" roughness={0.6} />
+            </mesh>
+          )}
           <RB size={[0.85, 0.75, 0.75]} r={0.32}>
             {fur}
           </RB>
@@ -281,7 +287,7 @@ export const Puppy: React.FC<G & { t?: number; color?: string; wag?: number; jum
             <sphereGeometry args={[0.08, 12, 8]} />
             <meshPhysicalMaterial color="#1a1110" roughness={0.1} clearcoat={1} />
           </mesh>
-          <mesh position={[0, -0.33, 0.55]} rotation={[0.4, 0, 0]} scale={[1, 1.4, 0.5]}>
+          <mesh position={[0, -0.33 - talk * 0.1, 0.55]} rotation={[0.4, 0, 0]} scale={[1, 1.4, 0.5]}>
             <sphereGeometry args={[0.09, 10, 8]} />
             {std("#e85d75", 0.4)}
           </mesh>

@@ -1,0 +1,9 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:02.94  boom    -5 dB  (coupé 1.0s) boom @ snitch
+0:04.25  woosh   -9 dB               woosh @ he
+0:08.46  boom    -6 dB  (coupé 1.0s) boom @ girlfriend
+0:12.98  woosh   -8 dB               woosh @ video
+0:14.92  riser   -3 dB  (coupé 2.5s) riser @ car
+0:17.66  boom    -3 dB               boom @ car
+0:19.69  fahhh   -7 dB               fahhh @ bread
