@@ -227,7 +227,7 @@ export const S11: React.FC<ShotProps> = ({ t, shake }) => {
         <Pigeon key={i} position={[x, 1.6, -1.1]} rotation={[0, -0.6, 0]} scale={2.1} t={t} seed={i + 3} />
       ))}
       <C look={KID} position={[-0.6, 0, 0.3]} rotation={[0, 1.15, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-1.25 + sh, 0.2, 0], neck: [0.2, 0, 0] })} expression="smug" blinkSeed={1} />
-      <Cam pos={[lerp(3.8, 3.4, t / 1.8), 3.5, lerp(6.4, 5.8, t / 1.8)]} look={[0.3, 2.7, -0.6]} fov={44} shake={shake} />
+      <Cam pos={[lerp(4.8, 4.4, t / 1.8), 3.9, lerp(10, 9.2, t / 1.8)]} look={[0.4, 2.6, -0.6]} fov={40} shake={shake} />
     </Park>
   );
 };
