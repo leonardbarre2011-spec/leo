@@ -403,7 +403,7 @@ export const H18: React.FC<ShotProps> = ({ t, shake }) => {
       <group position={[BED[0] + d.p[0], 6.2 + d.p[1], BED[2] + 0.6 + d.p[2]]} rotation={[0.2 + d.r[0] * 0.3, 0.3, 0.2]}>
         <C look={KID} pose={m.lie(t, true)} expression="sleep" blinkSeed={1} />
       </group>
-      <Cam pos={[lerp(-2.2, -1.8, t / 1.74), 8.6, lerp(5.6, 5.0, t / 1.74)]} look={[BED[0], 3.8, BED[2]]} fov={50} shake={shake} />
+      <Cam pos={[lerp(-2.2, -1.8, t / 1.74), 8.6, lerp(5.6, 5.0, t / 1.74)]} look={[BED[0], 4.6, BED[2] + 0.6]} fov={52} shake={shake} />
     </BedroomHD>
   );
 };
