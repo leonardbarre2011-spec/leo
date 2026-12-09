@@ -1,0 +1,13 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:01.18  woosh   -9 dB               woosh @ watch
+0:02.83  boom    -6 dB               boom @ hi
+0:07.30  boom    -5 dB               boom @ hundred
+0:08.86  boom    -4 dB               boom @ who
+0:09.83  woosh   -9 dB               woosh @ then
+0:12.21  riser   -5 dB  (coupé 2.5s) riser @ intercom
+0:15.46  boom    -4 dB               boom @ attention
+0:18.50  boom    -4 dB               boom @ forever
+0:20.77  woosh   -9 dB               woosh @ but
+0:24.19  boom    -3 dB               boom @ grounded
+0:26.12  fahhh   -7 dB               fahhh @ real
