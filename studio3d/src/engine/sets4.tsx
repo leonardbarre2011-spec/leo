@@ -80,7 +80,7 @@ export const Blinds: React.FC<{ position?: V3; rotation?: V3; w?: number; h?: nu
   );
 };
 
-const daySkyTex = () =>
+export const daySkyTex = () =>
   makeTexture("window-daysky", 256, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#9fd0ff");
@@ -159,7 +159,7 @@ export const NightLivingRoom: React.FC<{ children?: React.ReactNode; lamp?: numb
 
 /* ------------------------------ sun classroom ------------------------------ */
 export const CLASS_W = 26;
-const WIN_Z = [-6, -0.5, 5] as const;
+export const WIN_Z = [-6, -0.5, 5] as const;
 
 /** Classroom lit by a big side window wall (left, x = -W/2) with venetian blinds. sun 0..1 drives
  *  the blinds and the sun key; before that the room is cool and dim (ceiling panels only). */
@@ -209,9 +209,9 @@ export const SunClassroom: React.FC<{ children?: React.ReactNode; sun?: number; 
   );
 };
 
-const SunKey: React.FC<{ k: number }> = ({ k }) => (k > 0.01 ? <Sun dir={[-1, 0.32, 0.15]} target={[4, 2, 0]} color="#ffd39a" intensity={12 * k} size={20} dist={40} /> : null);
+export const SunKey: React.FC<{ k: number }> = ({ k }) => (k > 0.01 ? <Sun dir={[-1, 0.32, 0.15]} target={[4, 2, 0]} color="#ffd39a" intensity={12 * k} size={20} dist={40} /> : null);
 
-const LeftWindowWall: React.FC<{ W: number }> = ({ W }) => {
+export const LeftWindowWall: React.FC<{ W: number }> = ({ W }) => {
   // wall with 3 window holes: built from strips so light really passes through
   const d = 20;
   const h = 11;
