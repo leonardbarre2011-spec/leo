@@ -228,7 +228,7 @@ const Class: React.FC<{ t: number; k?: number; hero?: React.ReactNode; teacher?:
         })()}
         {(() => {
           const d = drift(t, i + 17, papers, 0.6);
-          return <Pencil position={[p[0] + 0.9 + d.p[0], 2.45 + d.p[1] + papers * (1.4 + (i % 2)), p[2] + 1.4 + d.p[2]]} rotation={[Math.PI / 2 + d.r[0] * 3, d.r[1] * 3, 0.3]} />;
+          return <Pencil position={[p[0] + 1.25 + d.p[0], 2.45 + d.p[1] + papers * (1.4 + (i % 2)), p[2] + 1.4 + d.p[2]]} rotation={[Math.PI / 2 + d.r[0] * 3, d.r[1] * 3, 0.3]} />;
         })()}
       </group>
     ))}
@@ -266,7 +266,7 @@ export const H10: React.FC<ShotProps> = ({ t, shake }) => (
   <>
     <Class t={t} papers={ease.out(prog(t, 0.05, 0.54)) * 0.5} hero={<C look={KID} position={HERO} pose={layer(m.idle(t, 1), hicPose(t))} squash={hicSquash(t)} expression="shock" mouth={t < 0.2 ? 0.8 : 0.3} blinkSeed={1} />} />
     <HicRing t={t} position={[HERO[0], 3.1, HERO[2]]} size={1.4} />
-    <Cam pos={[0.3, 4.8, 9.6]} look={[0, 3.6, 3.6]} fov={40} shake={shake} />
+    <Cam pos={[-1.2, 5.4, 10.6]} look={[0, 3.7, 3.6]} fov={40} shake={shake} />
   </>
 );
 
@@ -341,7 +341,7 @@ export const H14: React.FC<ShotProps> = ({ t, shake }) => (
   <LivingRoomHD sign={false}>
     <C look={KID} position={[LK[0], 0, LK[2]]} pose={layer(m.idle(t, 1), { neck: [-0.6, 0, 0], torso: [-0.3, 0, 0] })} expression="neutral" blinkSeed={1} holdR={<Glass position={[0, -0.2, 0.3]} rotation={[-2.2, 0, 0]} fill={0.5} />} />
     <C look={MOM} position={[LK[0] - 2.6, 0, LK[2] + 1.2]} rotation={[0, 0.9, 0]} pose={layer(m.idle(t, 2), { rShoulder: [-1.2, 0.2, 0] })} expression="smile" blinkSeed={2} />
-    <Cam pos={[LK[0] + 1.6, 4.6, LK[2] + 5.6]} look={[LK[0] - 0.4, 3.8, LK[2]]} fov={40} shake={shake} />
+    <Cam pos={[LK[0] + 0.2, 4.6, LK[2] + 8.4]} look={[LK[0] - 1.0, 3.5, LK[2]]} fov={42} shake={shake} />
   </LivingRoomHD>
 );
 
@@ -365,7 +365,7 @@ export const H16: React.FC<ShotProps> = ({ t, shake }) => {
       <C look={{ ...KID, skin: puff > 0.5 ? "#f0a08a" : KID.skin }} position={LK} pose={layer(m.idle(t, 1), { torso: [-0.05, 0, 0] })} squash={[1 + puff * 0.06, 1 - puff * 0.02, 1 + puff * 0.06]} expression="angry" mouth={0} blinkSeed={1} />
       <C look={DAD} position={[LK[0] + 2.6, 0, LK[2] + 1.6]} rotation={[0, -0.9, 0]} pose={layer(m.idle(t, 4), { torso: [0.2, 0, 0], neck: [0.1, 0, 0] })} expression="shock" blinkSeed={4} />
       <C look={MOM} position={[LK[0] - 2.6, 0, LK[2] + 1.6]} rotation={[0, 0.9, 0]} pose={layer(m.idle(t, 2), { torso: [0.2, 0, 0] }, m.cover())} expression="shock" blinkSeed={2} />
-      <Cam pos={[LK[0], 4.9, lerp(LK[2] + 5.6, LK[2] + 4.6, ease.inOut(prog(t, 0, 0.85)))]} look={[LK[0], 3.9, LK[2]]} fov={40} shake={shake} />
+      <Cam pos={[LK[0], 5.0, lerp(LK[2] + 9.5, LK[2] + 8.0, ease.inOut(prog(t, 0, 1.3)))]} look={[LK[0], 3.7, LK[2]]} fov={42} shake={shake} />
     </LivingRoomHD>
   );
 };
@@ -403,7 +403,7 @@ export const H18: React.FC<ShotProps> = ({ t, shake }) => {
       <group position={[BED[0] + d.p[0], 6.2 + d.p[1], BED[2] + 0.6 + d.p[2]]} rotation={[0.2 + d.r[0] * 0.3, 0.3, 0.2]}>
         <C look={KID} pose={m.lie(t, true)} expression="sleep" blinkSeed={1} />
       </group>
-      <Cam pos={[lerp(0.6, 0.2, t / 1.74), 7.0, lerp(4.4, 3.8, t / 1.74)]} look={[BED[0], 3.6, BED[2]]} fov={48} shake={shake} />
+      <Cam pos={[lerp(-2.2, -1.8, t / 1.74), 8.6, lerp(5.6, 5.0, t / 1.74)]} look={[BED[0], 3.8, BED[2]]} fov={50} shake={shake} />
     </BedroomHD>
   );
 };
@@ -437,7 +437,7 @@ export const H20: React.FC<ShotProps> = ({ t, frame, shake }) => (
 export const H21: React.FC<ShotProps> = ({ t, shake }) => (
   <Kitchen>
     <C look={KID} position={GK} rotation={[0, 0.5, 0]} pose={layer(m.idle(t, 1), { rShoulder: [-2.3, 0.2, -0.3], neck: [-0.5, 0, 0] })} expression="smug" blinkSeed={1} holdR={<SodaCan position={[0, -0.3, 0.3]} rotation={[-2.4, 0, 0]} t={t} fizz={1} />} />
-    <Cam pos={[GK[0] + 1.6, 4.4, GK[2] + 4.2]} look={[GK[0], 4.0, GK[2]]} fov={lerp(40, 34, t / 0.47)} shake={shake} />
+    <Cam pos={[GK[0] + 1.8, 4.4, GK[2] + 6.4]} look={[GK[0], 3.9, GK[2]]} fov={lerp(42, 38, t / 0.47)} shake={shake} />
   </Kitchen>
 );
 
@@ -451,7 +451,7 @@ export const H22: React.FC<ShotProps> = ({ t, shake }) => {
       <C look={KID} position={[GK[0] + rumble, 0, GK[2]]} rotation={[0, 0.2, 0]} pose={layer(m.idle(t, 1), { torso: [-0.1, 0, 0] })} squash={[1 + pre * 0.08, 1 - pre * 0.02, 1 + pre * 0.12]} expression="shock" mouth={0} blinkSeed={1} holdR={<SodaCan position={[0, -0.35, 0.3]} rotation={[-1.5, 0, 0]} />} />
       <C look={DAD} position={[lerp(3.2, 9, ease.in(prog(t, 0.3, 1.5))), 0, -3.2]} rotation={[0, 1.57, 0]} pose={m.run(t, 1.6)} expression="shock" blinkSeed={4} />
       <C look={GRAN} position={GP} rotation={[0, -0.8, 0]} pose={layer(m.idle(t, 3), m.handsHips())} expression="smile" blinkSeed={3} />
-      <Cam pos={[GK[0] + rumble * 4, lerp(4.6, 4.3, pre), lerp(GK[2] + 9, GK[2] + 5.4, ease.inOut(pre))]} look={[GK[0] + 0.6, 3.8, GK[2] - 1]} fov={44} shake={shake + pre * 0.05} />
+      <Cam pos={[GK[0] + 1.2 + rumble * 4, lerp(5.0, 4.6, pre), lerp(GK[2] + 13, GK[2] + 8.5, ease.inOut(pre))]} look={[GK[0] + 1.6, 3.6, GK[2] - 2]} fov={46} shake={shake + pre * 0.05} />
     </Kitchen>
   );
 };
