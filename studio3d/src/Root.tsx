@@ -12,6 +12,7 @@ import { Clone, CLONE_DURATION_S } from "./videos/clone/Clone";
 import { Lies, LIES_DURATION_S } from "./videos/lies/Lies";
 import { Freeze, FREEZE_DURATION_S } from "./videos/freeze/Freeze";
 import { Snitch, SNITCH_DURATION_S } from "./videos/snitch/Snitch";
+import { Hiccup, HICCUP_DURATION_S } from "./videos/hiccup/Hiccup";
 
 loadFonts();
 
@@ -38,6 +39,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Lies" component={Lies} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(LIES_DURATION_S * FPS)} />
         <Composition id="Freeze" component={Freeze} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(FREEZE_DURATION_S * FPS)} />
         <Composition id="Snitch" component={Snitch} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SNITCH_DURATION_S * FPS)} />
+        <Composition id="Hiccup" component={Hiccup} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(HICCUP_DURATION_S * FPS)} />
       </Folder>
     </>
   );

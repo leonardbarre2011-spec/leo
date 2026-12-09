@@ -116,6 +116,37 @@ def run(cfg):
         s0, e0 = new_words[idx]["s"], new_words[idx + n - 1]["e"]
         d = (e0 - s0) / len(rep)
         new_words[idx : idx + n] = [{"w": r, "s": round(s0 + i * d, 3), "e": round(s0 + (i + 1) * d, 3)} for i, r in enumerate(rep)]
+    # cfg["inserts"]: (line_index, [words]) – lines ASR skipped entirely (e.g. "Hic!"); timed from the
+    # TTS line spans written next to the raw VO (<voice>.lines.json), split evenly
+    # cfg["from_lines"]: rebuild every word from the TTS script itself, line by line: whisper timings
+    # when its word count for that line matches, else spread over the line by character length
+    if cfg.get("from_lines"):
+        spans = json.load(open(src + ".lines.json"))
+        rebuilt = []
+        for ls, le, text in spans:
+            toks = text.split()
+            s0, e0 = nt(ls), nt(le)
+            got = [x for x in new_words if s0 - 0.05 <= (x["s"] + x["e"]) / 2 <= e0 + 0.05]
+            if len(got) == len(toks) and len(toks) >= 3:
+                rebuilt += [{"w": tk, "s": g["s"], "e": g["e"]} for tk, g in zip(toks, got)]
+            else:
+                # trim Kokoro's lead/tail padding a bit
+                s1, e1 = s0 + 0.08, e0 - 0.12
+                tot = sum(len(tk) + 1 for tk in toks)
+                acc = 0
+                for tk in toks:
+                    a0 = s1 + (e1 - s1) * acc / tot
+                    acc += len(tk) + 1
+                    rebuilt.append({"w": tk, "s": round(a0, 3), "e": round(s1 + (e1 - s1) * acc / tot, 3)})
+        new_words = rebuilt
+    if cfg.get("inserts"):
+        spans = json.load(open(src + ".lines.json"))
+        for li, rep in cfg["inserts"]:
+            s0, e0 = nt(spans[li][0]), nt(spans[li][1])
+            d = (e0 - s0) / len(rep)
+            new_words = [x for x in new_words if not (x["s"] >= s0 - 0.02 and x["e"] <= e0 + 0.02)]
+            new_words += [{"w": r, "s": round(s0 + i * d, 3), "e": round(s0 + (i + 1) * d, 3)} for i, r in enumerate(rep)]
+        new_words.sort(key=lambda x: x["s"])
     json.dump(new_words, open(cfg["words_json"], "w"))
 
     def find(word, occ=0, edge="e"):
