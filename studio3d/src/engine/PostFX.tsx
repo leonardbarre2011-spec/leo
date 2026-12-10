@@ -12,6 +12,9 @@ const BRIGHT = /* glsl */ `
 uniform sampler2D tSrc; uniform float threshold; uniform float knee; varying vec2 vUv;
 void main(){
   vec3 c = texture2D(tSrc, vUv).rgb;
+  // sanitise NaN / Inf pixels (degenerate specular) so bloom can't smear them into blobs
+  if (any(notEqual(c, c)) || any(greaterThan(c, vec3(60.0)))) c = vec3(0.0);
+  c = min(c, vec3(10.0));
   float l = max(c.r, max(c.g, c.b));
   float soft = clamp(l - threshold + knee, 0.0, 2.0 * knee);
   soft = soft * soft / (4.0 * knee + 1e-4);
@@ -38,6 +41,7 @@ varying vec2 vUv;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453); }
 void main(){
   vec3 c = texture2D(tScene, vUv).rgb;
+  if (any(notEqual(c, c)) || any(greaterThan(c, vec3(60.0)))) c = vec3(0.0);
   vec3 b = texture2D(tBloomA, vUv).rgb * 0.6 + texture2D(tBloomB, vUv).rgb * 0.9;
   c += b * bloom;
   c *= exposure;
