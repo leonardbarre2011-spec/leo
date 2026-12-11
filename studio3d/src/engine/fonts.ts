@@ -7,10 +7,11 @@ export const loadFonts = () => {
   loaded = true;
   const handle = delayRender("Loading Luckiest Guy font");
   const face = new FontFace("Luckiest Guy", `url(${staticFile("fonts/LuckiestGuy.woff2")})`);
-  face
-    .load()
-    .then(() => {
-      document.fonts.add(face);
+  const hand = new FontFace("Patrick Hand", `url(${staticFile("fonts/PatrickHand.woff2")})`);
+  Promise.all([face.load(), hand.load()])
+    .then(([a, b]) => {
+      document.fonts.add(a);
+      document.fonts.add(b);
       continueRender(handle);
     })
     .catch((err) => {
