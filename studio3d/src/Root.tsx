@@ -21,6 +21,7 @@ import { Voice, VOICE_DURATION_S } from "./videos/voice/Voice";
 import { Battery, BATTERY_DURATION_S } from "./videos/battery/Battery";
 import { Heart, HEART_DURATION_S } from "./videos/heart/Heart";
 import { Crown, CROWN_DURATION_S } from "./videos/crown/Crown";
+import { SpiritAnimals, SPIRIT_DURATION_S } from "./videos/spirit/Spirit";
 
 loadFonts();
 
@@ -56,6 +57,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Battery" component={Battery} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(BATTERY_DURATION_S * FPS)} />
         <Composition id="Heart" component={Heart} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(HEART_DURATION_S * FPS)} />
         <Composition id="Crown" component={Crown} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(CROWN_DURATION_S * FPS)} />
+        <Composition id="Spirit" component={SpiritAnimals} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SPIRIT_DURATION_S * FPS)} />
       </Folder>
     </>
   );

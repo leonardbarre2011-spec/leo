@@ -1,0 +1,11 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:03.79  boom    -5 dB               boom @ lion
+0:05.08  fahhh   -7 dB               fahhh @ squirrel
+0:07.10  woosh   -9 dB               woosh @ at
+0:09.74  boom    -3 dB               boom @ t-rex
+0:11.52  woosh   -9 dB               woosh @ then
+0:18.73  boom    -5 dB               boom @ snitch
+0:19.23  riser   -5 dB  (coupé 1.6s) riser @ heard
+0:21.97  boom    -2 dB               boom @ it
+0:24.19  boom    -6 dB               boom @ parrot
