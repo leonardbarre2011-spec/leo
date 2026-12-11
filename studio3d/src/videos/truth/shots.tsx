@@ -66,7 +66,7 @@ export const T01: React.FC<ShotProps> = ({ t, shake }) => (
     {[-9, 8, 14].map((x, i) => (
       <C key={x} look={KIDS[i]} position={[x + t * (i % 2 ? -1 : 1), 0, -2.2]} rotation={[0, i % 2 ? -1.5 : 1.5, 0]} pose={m.walk(t + i, 0.8)} expression="neutral" blinkSeed={i} />
     ))}
-    <Cam pos={[lerp(0.6, 0.2, t / 3.6), 4.2, lerp(9.5, 7.4, ease.inOut(prog(t, 0, 3.6)))]} look={[0, 3.8, 0]} fov={46} shake={shake} />
+    <Cam pos={[lerp(0.6, 0.2, t / 3.6), 4.8, lerp(12.5, 10.5, ease.inOut(prog(t, 0, 3.6)))]} look={[0, 4.2, 0]} fov={46} shake={shake} />
     <PostFX {...GOLD} />
   </SunsetStreet>
 );
@@ -77,7 +77,7 @@ export const T02: React.FC<ShotProps> = ({ t, shake }) => (
     <C look={KIDS[0]} position={[-1.2, 0, 0]} rotation={[0, 1.1, 0]} pose={layer(m.idle(t, 2), m.nervous())} expression="sad" mouth={t > 0.3 && t < 1.1 ? (Math.sin(t * 17) + 1) * 0.3 : 0} blinkSeed={2} />
     <C look={KIDS[4]} position={[1.2, 0, 0.2]} rotation={[0, -1.1, 0]} pose={layer(m.idle(t, 4), t > 1.2 ? m.handsHips() : {})} expression={t > 1.2 ? "angry" : "neutral"} blinkSeed={4} />
     <GoldenAura position={[-1.2, 0, 0]} t={t} k={prog(t, 0.8, 1.2) * (1 - prog(t, 2.0, 2.4)) * 0.7} h={3.6} />
-    <Cam pos={[0.3, 3.4, lerp(6.6, 5.8, t / 2.4)]} look={[0, 3.0, 0]} fov={46} shake={shake} />
+    <Cam pos={[0.3, 4.2, lerp(9.6, 8.6, t / 2.4)]} look={[0, 3.6, 0]} fov={46} shake={shake} />
     <PostFX {...GOLD} />
   </SunsetStreet>
 );
@@ -89,7 +89,7 @@ export const T03: React.FC<ShotProps> = ({ t, shake }) => {
     <SunsetStreet>
       <C look={MAX} position={[x, 0, 0.4]} rotation={[0, 1.4, 0]} pose={m.walk(t, 0.9)} expression="smile" blinkSeed={1} />
       <GoldenAura position={[x, 0, 0.4]} t={t} k={0.35} h={3.4} />
-      <Cam pos={[x + lerp(3.4, 2.2, t / 2.9), 3.0, 5.8]} look={[x + 0.4, 2.8, 0.4]} fov={44} shake={shake} />
+      <Cam pos={[x + lerp(3.6, 2.6, t / 2.9), 4.0, 8.4]} look={[x + 0.4, 3.3, 0.4]} fov={44} shake={shake} />
       <PostFX {...GOLD} />
     </SunsetStreet>
   );
@@ -99,8 +99,8 @@ export const T03: React.FC<ShotProps> = ({ t, shake }) => {
 export const T04: React.FC<ShotProps> = ({ t, shake }) => (
   <SunsetStreet>
     <C look={MAX} position={[0, 0, 0.4]} rotation={[0, 0.25, 0]} pose={layer(m.idle(t, 1), t > 0.8 ? m.handsHips() : {})} expression="grin" blinkSeed={1} />
-    <GoldenAura position={[0, 0, 0.4]} t={t} k={0.6} h={3.6} />
-    <Cam pos={[0.8, 3.2, lerp(4.4, 3.6, ease.inOut(prog(t, 0, 2.1)))]} look={[0, 3.0, 0.4]} fov={42} shake={shake} />
+    <GoldenAura position={[0, 0, 0.4]} t={t} k={0.45} h={3.6} />
+    <Cam pos={[0.8, 4.1, lerp(6.8, 5.6, ease.inOut(prog(t, 0, 2.1)))]} look={[0, 3.7, 0.4]} fov={42} shake={shake} />
     <PostFX {...GOLD} bloom={1.05} />
   </SunsetStreet>
 );
@@ -116,7 +116,7 @@ export const T05: React.FC<ShotProps> = ({ t, shake }) => (
     <BurntPlate position={PLATE} t={t} />
     <C look={DAD} position={DPOS} rotation={[0, 0.2, 0]} pose={m.idle(t, 4)} expression="shock" blinkSeed={4} />
     <C look={MOM} position={MPOS} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 2), m.handsHips())} expression="grin" blinkSeed={2} />
-    <Cam pos={[lerp(5.6, 5.0, t / 1.5), 5.4, 6.4]} look={[0.4, 2.8, -3.6]} fov={50} shake={shake} />
+    <Cam pos={[lerp(4.6, 4.0, t / 1.5), 6.8, 8.4]} look={[0.4, 3.8, -4.2]} fov={50} shake={shake} />
     <PostFX {...HOME} />
   </HomeKitchen>
 );
@@ -126,7 +126,7 @@ export const T06: React.FC<ShotProps> = ({ t, frame, shake }) => (
   <HomeKitchen jar={false}>
     <BurntPlate position={PLATE} t={t} />
     <C look={DAD} position={DPOS} rotation={[0, 0.35, 0]} pose={layer(m.idle(t, 4), m.talk(t, mouthAt(frame)))} mouth={mouthAt(frame)} expression="grin" blinkSeed={4} />
-    <Cam pos={[0.8, 4.1, 2.6]} look={[-1.2, 3.4, -2.4]} fov={40} shake={shake} />
+    <Cam pos={[0.2, 5.0, lerp(4.2, 3.6, t / 1.7)]} look={[-1.2, 4.2, -2.4]} fov={40} shake={shake} />
     <PostFX {...HOME} />
   </HomeKitchen>
 );
@@ -136,11 +136,8 @@ export const T07: React.FC<ShotProps> = ({ t, frame, shake }) => {
   const BED: V3 = [5, 0, -5.6];
   return (
     <BedroomHD>
-      <group position={[BED[0], 2.15, BED[2] + 2.4]}>
-        <C look={{ ...MOM, shirt: "#f7b2c4" }} pose={layer(m.lie(t, false), { rShoulder: [-2.7, 0, -0.9] })} mouth={mouthAt(frame)} expression="grin" blinkSeed={2} />
-      </group>
-      <SmartPhone position={[BED[0] - 0.55, 2.9, BED[2] - 0.6]} rotation={[-1.2, 0, 0.3]} scale={0.5} call="BOSS" />
-      <Cam pos={[BED[0] + 0.4, 7.4, BED[2] + 4.6]} look={[BED[0], 2.4, BED[2] - 0.6]} fov={44} shake={shake} />
+      <C look={{ ...MOM, shirt: "#f7b2c4", pants: "#f7b2c4" }} position={[BED[0] - 3.6, 0, BED[2] + 2.6]} rotation={[0, 0.35, 0]} pose={layer(m.idle(t, 2), layer(m.talk(t, mouthAt(frame)), m.holdItem()))} mouth={mouthAt(frame)} expression="grin" blinkSeed={2} holdR={<SmartPhone rotation={[0, Math.PI, 0]} scale={0.45} call="BOSS" />} />
+      <Cam pos={[BED[0] - 2.0, 5.0, BED[2] + 8.6]} look={[BED[0] - 2.8, 4.0, BED[2] + 1.6]} fov={44} shake={shake} />
       <PostFX {...HOME} />
     </BedroomHD>
   );
@@ -152,9 +149,8 @@ export const T08: React.FC<ShotProps> = ({ t, shake }) => {
   const hit = t - 1.79;
   return (
     <HomeKitchen jar={false}>
-      <C look={{ ...DAD, hairColor: mix(DAD.hairColor, "#e4e4e4", k), beard: k > 0.9 }} position={DPOS} rotation={[0, 0.2, 0]} pose={layer(m.idle(t, 4), hit > 0 ? m.facepalm() : {})} expression={hit > 0 ? "shock" : "neutral"} blinkSeed={4} />
-      {hit > 0 && <MoodFlare t={hit} position={[DPOS[0], 6.4, DPOS[2] + 0.4]} color="#ffffff" size={1.2} />}
-      <Cam pos={[-0.6, 5.6, lerp(3.6, 2.4, ease.inOut(prog(t, 0, 2.8)))]} look={[-1.2, 5.0, -2.4]} fov={40} shake={shake} />
+      <C look={{ ...DAD, hairColor: mix(DAD.hairColor, "#e4e4e4", k), beard: k > 0.9 }} position={DPOS} rotation={[0, 0.2, 0]} pose={m.idle(t, 4)} expression={hit > 0 ? "shock" : "neutral"} blinkSeed={4} />
+      <Cam pos={[-0.8, 5.2, lerp(5.0, 3.8, ease.inOut(prog(t, 0, 2.8)))]} look={[-1.2, 4.7, -2.4]} fov={40} shake={shake} />
       <PostFX {...HOME} sat={0.24 - k * 0.2} />
     </HomeKitchen>
   );
@@ -192,10 +188,10 @@ export const T09: React.FC<ShotProps> = ({ t, shake }) => {
   const at: V3 = [DOOR[0] + 1.2, 0, z];
   return (
     <Class>
-      <Kids t={t} turn={-0.9} />
+      <Kids t={t} turn={-0.9} skip={[0, 1, 3, 5]} />
       <C look={MAX} position={MESEAT} rotation={[0, Math.PI - 0.9, 0]} pose={m.idle(t, 1)} expression="neutral" blinkSeed={1} />
       <C look={tyLook(0.35)} position={at} rotation={[0, 0.35, 0]} pose={layer(m.walk(t, 0.7), { torso: [0, 0.25, 0] })} expression="smug" blinkSeed={7} />
-      <Cam pos={[DOOR[0] + 5.4, 4.2, 3.6]} look={[DOOR[0] + 1.4, 3.2, z]} fov={44} shake={shake} />
+      <Cam pos={[DOOR[0] + 6.4, 6.4, 4.4]} look={[DOOR[0] + 1.4, 3.4, z]} fov={44} shake={shake} />
       <PostFX {...CLASSP} />
     </Class>
   );
@@ -208,7 +204,7 @@ export const T10: React.FC<ShotProps> = ({ t, frame, shake }) => {
   return (
     <Class>
       <Ty a={a} at={at} ry={0.45} t={t} pose={layer(m.talk(t, mouthAt(frame)), t > 1.2 && t < 1.9 ? m.flex() : {})} mouth={mouthAt(frame)} expr="grin" cane={false} />
-      <Cam pos={[DOOR[0] + 3.4, 4.2, -0.2]} look={[DOOR[0] + 1.2, 3.6, -4.0]} fov={40} shake={shake} />
+      <Cam pos={[DOOR[0] + 3.6, 4.3, 1.0]} look={[DOOR[0] + 1.2, 3.8, -4.0]} fov={40} shake={shake} />
       <PostFX {...CLASSP} />
     </Class>
   );
@@ -271,7 +267,7 @@ export const T15: React.FC<ShotProps> = ({ t, frame, shake }) => (
   <Class crack sun={0.6}>
     <Ty a={1} at={TYSEAT} ry={-1.75} t={t} expr="smug" pose={layer(m.talk(t, mouthAt(frame)), m.pointCam())} mouth={mouthAt(frame)} cane={false} />
     <C look={MAX} position={MESEAT} rotation={[0, 1.6, 0]} pose={m.idle(t, 1)} expression={t > 0.6 ? "shock" : "neutral"} blinkSeed={1} />
-    <Cam pos={[4.6, 4.4, 9.6]} look={[4.4, 3.2, 4.0]} fov={44} shake={shake} />
+    <Cam pos={[11.6, 4.9, 5.4]} look={[1.5, 3.6, 4.0]} fov={40} shake={shake} />
     <PostFX {...CLASSP} />
   </Class>
 );
@@ -294,7 +290,7 @@ export const T17: React.FC<ShotProps> = ({ t, shake }) => (
     <Kids t={t} turn={0.9} />
     <C look={MAX} position={MESEAT} rotation={[0, 1.7, 0]} pose={layer(m.idle(t, 1), { lShoulder: [0, 0, 0.25], rShoulder: [0, 0, -0.25] })} expression="angry" blinkSeed={1} />
     <Ty a={1} at={TYSEAT} ry={-1.6} t={t} expr="smug" cane={false} />
-    <Cam pos={[MESEAT[0] - 2.8, 4.0, MESEAT[2] + lerp(4.8, 3.6, t / 2.5)]} look={[MESEAT[0] + 2.4, 3.4, MESEAT[2]]} fov={44} shake={shake} />
+    <Cam pos={[MESEAT[0] - 3.6, 4.7, MESEAT[2] + lerp(1.6, 1.0, t / 2.5)]} look={[TYSEAT[0], 3.6, TYSEAT[2]]} fov={40} shake={shake} />
     <PostFX {...DARK} exposure={0.9} />
   </Class>
 );
@@ -303,7 +299,7 @@ export const T17: React.FC<ShotProps> = ({ t, shake }) => (
 export const T18: React.FC<ShotProps> = ({ t, shake }) => (
   <Class crack sun={0.3}>
     <Ty a={1} at={TYSEAT} ry={-1.6} t={t} expr="sad" pose={layer(m.nervous(), { root: [Math.sin(t * 30) * 0.01, 0, 0] })} cane={false} />
-    <Cam pos={[TYSEAT[0] - 3.4, 3.6, TYSEAT[2] + lerp(1.4, 0.8, t / 2.8)]} look={[TYSEAT[0], 3.4, TYSEAT[2]]} fov={lerp(40, 34, t / 2.8)} shake={shake} />
+    <Cam pos={[TYSEAT[0] - 5.6, 4.2, TYSEAT[2] + lerp(1.6, 0.9, t / 2.8)]} look={[TYSEAT[0], 3.7, TYSEAT[2]]} fov={lerp(42, 36, t / 2.8)} shake={shake} />
     <PostFX {...DARK} exposure={0.88} />
   </Class>
 );
@@ -315,7 +311,7 @@ export const T19: React.FC<ShotProps> = ({ t, frame, shake }) => {
     <Class crack sun={0.45}>
       <C look={MAX} position={[x, 0, MESEAT[2] + 1.6]} rotation={[0, 1.5, 0]} pose={layer(t < 0.8 ? m.walk(t, 0.6) : m.idle(t, 1), layer(m.talk(t, mouthAt(frame)), m.holdOut()))} mouth={mouthAt(frame)} expression="sad" blinkSeed={1} />
       <Ty a={1} at={[TYSEAT[0], 0, TYSEAT[2] + 1.6]} ry={-1.5} t={t} expr="sad" pose={m.nervous()} cane={false} />
-      <Cam pos={[(x + TYSEAT[0]) / 2 + 0.4, 3.6, MESEAT[2] + 8.6]} look={[(x + TYSEAT[0]) / 2, 3.2, MESEAT[2] + 1.6]} fov={42} shake={shake} />
+      <Cam pos={[(x + TYSEAT[0]) / 2 + 0.4, 4.4, 15.6]} look={[(x + TYSEAT[0]) / 2, 3.5, MESEAT[2] + 1.6]} fov={40} shake={shake} />
       <PostFX {...CLASSP} warm={0.4} />
     </Class>
   );
@@ -330,7 +326,7 @@ export const T20: React.FC<ShotProps> = ({ t, frame, shake }) => {
       <Ty a={1 - k * 0.15} at={at} ry={-0.5} t={t} expr="sad" pose={layer(m.talk(t, mouthAt(frame)), { neck: [0.25, 0, 0] })} mouth={mouthAt(frame)} cane={false} />
       <GoldenAura position={at} t={t} k={k * 0.8} h={4} />
       <C look={TEACH} position={[at[0] - 2.6, 0, at[2] - 3.4]} rotation={[0, 0.6, 0]} pose={m.idle(t, 9)} expression="shock" blinkSeed={9} />
-      <Cam pos={[at[0] - 1.4, 3.8, at[2] + lerp(4.4, 3.4, t / 2.8)]} look={[at[0], 3.6, at[2]]} fov={42} shake={shake} />
+      <Cam pos={[at[0] - 1.4, 4.2, at[2] + lerp(6.4, 5.4, t / 2.8)]} look={[at[0], 3.7, at[2]]} fov={42} shake={shake} />
       <PostFX {...CLASSP} warm={0.7} />
     </Class>
   );
@@ -344,10 +340,9 @@ export const T21: React.FC<ShotProps> = ({ t, shake }) => {
   return (
     <Class crack sun={0.6}>
       <Ty a={0.85 * (1 - k)} at={at} ry={-0.3} t={t} expr={hit > 0 ? "grin" : "shock"} pose={hit > 0 ? m.armsUp() : layer(m.armsUp(), { lShoulder: [0, 0, -1.6], rShoulder: [0, 0, 1.6] })} cane={false} />
-      <GoldenAura position={at} t={t} k={1 - prog(t, 2.8, 3.5) * 0.6} h={4.4} />
-      {hit > 0 && <MoodFlare t={hit} position={[at[0], 3.4, at[2] + 0.6]} color="#ffd36a" size={1.8} />}
-      <Cam pos={[at[0] - 0.6, lerp(3.2, 3.8, t / 3.5), at[2] + lerp(5.6, 4.6, ease.inOut(prog(t, 0, 3.5)))]} look={[at[0], 3.2, at[2]]} fov={44} shake={shake} />
-      <PostFX {...CLASSP} warm={0.9} bloom={1.1} />
+      <GoldenAura position={at} t={t} k={0.7 - prog(t, 2.8, 3.5) * 0.4} h={4.4} />
+      <Cam pos={[at[0] - 0.6, lerp(3.6, 4.2, t / 3.5), at[2] + lerp(8.0, 6.4, ease.inOut(prog(t, 0, 3.5)))]} look={[at[0], 3.6, at[2]]} fov={44} shake={shake} />
+      <PostFX {...CLASSP} warm={0.8} />
     </Class>
   );
 };
@@ -376,7 +371,7 @@ export const T23: React.FC<ShotProps> = ({ t, frame, shake }) => {
       <Ty a={0} at={[0.6, 0, -4.2]} ry={-0.9} t={t} expr="grin" pose={layer(m.talk(t, mouthAt(frame)), m.pointCam())} mouth={mouthAt(frame)} />
       <C look={{ ...TEACH, hair: "spiky", hairColor: "#7a4a24" }} position={[-1.6, 0, -5.6]} rotation={[0, 0.9, 0]} pose={layer(m.idle(t, 9), hit > 0 ? m.cover() : {})} expression={hit > 0 ? "shock" : "smile"} blinkSeed={9} />
       <GoldenAura position={[0.6, 0, -4.2]} t={t} k={hit > 0 ? 0.6 : 0.2} h={3.4} />
-      <Cam pos={[1.6, 4.2, 1.6]} look={[-0.6, 3.6, -5.0]} fov={44} shake={shake} />
+      <Cam pos={[-0.5, 4.6, 5.2]} look={[-0.5, 3.9, -4.9]} fov={44} shake={shake} />
       <PostFX {...CLASSP} />
     </Class>
   );
@@ -388,7 +383,7 @@ export const T24: React.FC<ShotProps> = ({ t, shake }) => (
     <BurntPlate position={PLATE} t={t} />
     <C look={{ ...DADG, beard: true }} position={DPOS} rotation={[0, 0.2, 0]} pose={m.idle(t, 4)} expression="sad" blinkSeed={4} />
     <C look={MOM} position={MPOS} rotation={[0, -0.4, 0]} pose={layer(m.idle(t, 2), m.handsHips())} expression="grin" blinkSeed={2} />
-    <Cam pos={[lerp(4.8, 4.2, t / 2.0), 5.0, 5.6]} look={[0.2, 3.0, -3.6]} fov={48} shake={shake} />
+    <Cam pos={[lerp(3.8, 3.2, t / 2.0), 6.6, 8.0]} look={[0.2, 3.9, -4.0]} fov={48} shake={shake} />
     <PostFX {...HOME} />
   </HomeKitchen>
 );
@@ -398,7 +393,7 @@ export const T25: React.FC<ShotProps> = ({ t, frame, shake }) => (
   <HomeKitchen jar={false}>
     <BurntPlate position={PLATE} t={t} />
     <C look={{ ...DADG, beard: true }} position={DPOS} rotation={[0, 0.35, 0]} pose={layer(m.idle(t, 4), m.talk(t, mouthAt(frame)))} mouth={mouthAt(frame)} expression="grin" blinkSeed={4} />
-    <Cam pos={[0.8, 4.1, lerp(2.6, 2.0, t / 1.7)]} look={[-1.2, 3.4, -2.4]} fov={40} shake={shake} />
+    <Cam pos={[0.2, 5.0, lerp(4.2, 3.4, t / 1.7)]} look={[-1.2, 4.2, -2.4]} fov={40} shake={shake} />
     <PostFX {...HOME} />
   </HomeKitchen>
 );
@@ -408,8 +403,8 @@ export const T26: React.FC<ShotProps> = ({ t, shake }) => (
   <NightLivingRoom lamp={0.9} keyTarget={[2, 2, -5]}>
     <C look={MAX} position={[1.2, 0, -4.6]} rotation={[0, 0.1, 0]} pose={layer(m.idle(t, 1), m.pointCam())} expression="grin" blinkSeed={1} />
     <Ty a={0} at={[3.6, 0, -4.8]} ry={-0.2} t={t} expr="smile" pose={m.handsHips()} />
-    <GoldenAura position={[1.2, 0, -4.6]} t={t} k={0.5} h={3.4} />
-    <Cam pos={[2.4, 3.8, lerp(2.4, 1.0, ease.inOut(prog(t, 0, 2.7)))]} look={[2.4, 3.2, -4.6]} fov={46} shake={shake} />
+    <GoldenAura position={[1.2, 0, -4.6]} t={t} k={0.3} h={3.4} />
+    <Cam pos={[2.4, 4.2, lerp(3.8, 2.6, ease.inOut(prog(t, 0, 2.7)))]} look={[2.4, 3.6, -4.6]} fov={46} shake={shake} />
     <PostFX {...NIGHT} />
   </NightLivingRoom>
 );

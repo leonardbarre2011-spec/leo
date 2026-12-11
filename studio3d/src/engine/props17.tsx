@@ -146,9 +146,9 @@ export const GoldenAura: React.FC<G & { t: number; k?: number; h?: number }> = (
       })}
       <mesh position={[0, h / 2, 0]}>
         <cylinderGeometry args={[1.1, 1.3, h, 24, 1, true]} />
-        <meshBasicMaterial color={new THREE.Color(1.2, 0.85, 0.3)} transparent opacity={0.16 * k} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        <meshBasicMaterial color={new THREE.Color(1.3, 0.62, 0.18)} transparent opacity={0.07 * k} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </mesh>
-      <pointLight position={[0, h * 0.6, 0.8]} color="#ffc65a" intensity={22 * k} distance={9} decay={2} />
+      <pointLight position={[0, h * 0.75, 1.8]} color="#ffc65a" intensity={7 * k} distance={8} decay={2} />
     </group>
   );
 };

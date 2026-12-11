@@ -63,7 +63,7 @@ export const StatPops: React.FC<{ pops: Pop[]; time: number }> = ({ pops, time }
       if (dt < 0 || dt > life) return null;
       const s = ease.outBack(clamp(dt / 0.18));
       const fade = 1 - clamp((dt - (life - 0.3)) / 0.3);
-      const good = p.good ?? true;
+      const good = p.good ?? false;
       const bg = good ? "linear-gradient(#5dff6a, #19c22b)" : "linear-gradient(#ff6a5d, #d0201a)";
       const border = good ? "#0b6b14" : "#7a0d08";
       return (
