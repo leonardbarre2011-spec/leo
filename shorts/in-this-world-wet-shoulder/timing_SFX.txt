@@ -1,0 +1,11 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:04.02  boom    -6 dB               boom @ wet
+0:11.86  boom    -8 dB               boom @ dry
+0:13.18  fahhh   -7 dB               fahhh @ wet
+0:19.36  boom    -5 dB               boom @ soaked
+0:29.85  riser   -8 dB  (coupé 2.0s) riser @ remembered
+0:32.30  boom    -6 dB               boom @ remembered
+0:37.93  boom    -5 dB               boom @ months
+0:38.58  woosh   -9 dB               woosh @ ran
+0:54.81  boom   -10 dB               boom @ smiling
