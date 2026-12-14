@@ -190,7 +190,7 @@ const PASTEL: [string, string, string][] = [
 ];
 
 /** Pastel daytime street lined with candy-coloured houses. `park` swaps the fence for trees & benches. */
-export const CandyTown: React.FC<{ children?: React.ReactNode; park?: boolean; dusk?: number }> = ({ children, park = false, dusk = 0 }) => (
+export const CandyTown: React.FC<{ children?: React.ReactNode; park?: boolean; dusk?: number; fence?: boolean }> = ({ children, park = false, dusk = 0, fence = true }) => (
   <group>
     <Sky top={dusk > 0.5 ? "#3b2f7a" : "#6ec6ff"} bottom={dusk > 0.5 ? "#ff9fb6" : "#ffe1f0"} fog={[50, 160]} />
     <Reflections intensity={0.2} />
@@ -210,7 +210,7 @@ export const CandyTown: React.FC<{ children?: React.ReactNode; park?: boolean; d
         {PASTEL.map(([wall, roof, door], i) => (
           <HouseHD key={i} position={[-45 + i * 18, 0, -15]} wall={wall} roof={roof} door={door} garage={false} />
         ))}
-        <Fence position={[0, 0, -5]} length={60} color="#ffffff" />
+        {fence && <Fence position={[0, 0, -5]} length={60} color="#ffffff" />}
         <Lamppost position={[-9, 0, -3.8]} />
         <Lamppost position={[11, 0, -3.8]} />
       </>

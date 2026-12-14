@@ -475,9 +475,9 @@ export const RedCross: React.FC<G & { glow?: number }> = ({ glow = 1, ...g }) =>
 /* ================================ magic door + key ================================ */
 /** A door set into a wall (wall plane at z = 0, facing +z). Rainbow light leaks from the cracks (`glow`) and
  *  floods out when `open` 0..1 swings it inward. */
-export const MagicDoor: React.FC<G & { t: number; glow?: number; open?: number; shafts?: boolean }> = ({ t, glow = 1, open = 0, shafts = true, ...g }) => {
+export const MagicDoor: React.FC<G & { t: number; glow?: number; open?: number; shafts?: boolean; color?: string }> = ({ t, glow = 1, open = 0, shafts = true, color, ...g }) => {
   const hue = (t * 0.25) % 1;
-  const c = new THREE.Color().setHSL(hue, 0.9, 0.6);
+  const c = color ? new THREE.Color(color) : new THREE.Color().setHSL(hue, 0.9, 0.6);
   const c2 = new THREE.Color().setHSL((hue + 0.33) % 1, 0.9, 0.6);
   const lightC = `#${c.getHexString()}`;
   return (
@@ -485,7 +485,7 @@ export const MagicDoor: React.FC<G & { t: number; glow?: number; open?: number; 
       {/* rainbow light plane behind */}
       <mesh position={[0, 2.7, -0.08]}>
         <planeGeometry args={[2.7, 5.4]} />
-        <meshBasicMaterial color={c.clone().multiplyScalar(0.6 + glow * 2.2)} toneMapped={false} />
+        <meshBasicMaterial color={c.clone().multiplyScalar(0.5 + glow * 1.3)} toneMapped={false} />
       </mesh>
       {/* frame */}
       <Box size={[0.35, 5.9, 0.4]} color="#f4d9a8" position={[-1.45, 2.95, 0.05]} r={0.06} />
@@ -512,7 +512,7 @@ export const MagicDoor: React.FC<G & { t: number; glow?: number; open?: number; 
             <meshBasicMaterial color={c.clone().multiplyScalar(1 + glow * 3)} toneMapped={false} />
           </mesh>
         ))}
-      {glow > 0.05 && <pointLight position={[0, 2.8, 1.2]} color={lightC} intensity={(18 + open * 60) * glow} distance={16} decay={2} />}
+      {glow > 0.05 && <pointLight position={[0, 2.8, 1.2]} color={lightC} intensity={(12 + open * 30) * glow} distance={16} decay={2} />}
       {shafts && glow > 0.05 && <Shaft from={[0, 2.8, 0.2]} to={[0, 0, 7]} width={2.6 + open * 2} color={lightC} opacity={(0.06 + open * 0.12) * glow} />}
     </group>
   );
