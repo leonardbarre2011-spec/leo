@@ -29,6 +29,7 @@ import { Balloon, BALLOON_DURATION_S } from "./videos/balloon/Balloon";
 import { Candy, CANDY_DURATION_S } from "./videos/candy/Candy";
 import { Moon, MOON_DURATION_S } from "./videos/moon/Moon";
 import { Star, STAR_DURATION_S } from "./videos/star/Star";
+import { Toys, TOYS_DURATION_S } from "./videos/toys/Toys";
 import { Shoulder, SHOULDER_DURATION_S } from "./videos/shoulder/Shoulder";
 
 loadFonts();
@@ -73,6 +74,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Candy" component={Candy} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(CANDY_DURATION_S * FPS)} />
         <Composition id="Moon" component={Moon} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(MOON_DURATION_S * FPS)} />
         <Composition id="Star" component={Star} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(STAR_DURATION_S * FPS)} />
+        <Composition id="Toys" component={Toys} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(TOYS_DURATION_S * FPS)} />
         <Composition id="Shoulder" component={Shoulder} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHOULDER_DURATION_S * FPS)} />
       </Folder>
     </>

@@ -51,7 +51,7 @@ const Piece: React.FC<{ kind: Exclude<CandyKind, "mixed">; color: string; s: num
       </group>
     );
   // gummy bear: translucent jelly body + head + ears
-  const mat = <meshPhysicalMaterial color={color} roughness={0.15} transmission={0.35} thickness={0.5} clearcoat={1} emissive={color} emissiveIntensity={0.35} />;
+  const mat = <meshPhysicalMaterial color={color} roughness={0.18} clearcoat={1} clearcoatRoughness={0.1} emissive={color} emissiveIntensity={0.4} />;
   return (
     <group scale={s}>
       <mesh scale={[1, 1.2, 0.8]}>
@@ -99,7 +99,7 @@ export const CandyRain: React.FC<{ t: number; kind: CandyKind; center?: V3; hw?:
   }
   // pile on the ground
   const pile = [];
-  const pm = Math.round(40 * clamp01(k * 1.2));
+  const pm = Math.round(24 * clamp01(k * 1.2));
   for (let i = 0; i < pm; i++) {
     const kk: Exclude<CandyKind, "mixed"> = kind === "mixed" ? (["gummy", "choc"] as const)[i % 2] : kind;
     const col = kk === "choc" ? ["#d9b25a", "#e04b4b", "#3a7bd5"][i % 3] : GUMMY[(i + 2) % GUMMY.length];
