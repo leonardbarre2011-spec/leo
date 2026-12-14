@@ -148,7 +148,7 @@ export const GlassJar: React.FC<G & { t: number; glow?: number; open?: number; p
       </mesh>
     </group>
     {star ? (
-      <group position={[0, 0.6 + release * 1.5, 0]} rotation={[0, t * 1.2, 0]} scale={0.42}>
+      <group position={[0, 0.6 + release * 1.5, 0]} rotation={[0, Math.sin(t * 1.2) * 0.6, Math.sin(t * 0.8) * 0.15]} scale={0.42}>
         <KidStarMesh color={star} glow={glow} />
       </group>
     ) : (
@@ -164,7 +164,7 @@ export const GlassJar: React.FC<G & { t: number; glow?: number; open?: number; p
         );
       })
     )}
-    {glow > 0.05 && <pointLight position={[0, 0.7 + release * 1.5, 0]} color={star ?? "#ffd6f0"} intensity={6 * glow} distance={7} decay={2} />}
+    {glow > 0.05 && <pointLight position={[0, 0.7 + release * 1.5, 0.9]} color={star ?? "#ffd6f0"} intensity={3.5 * glow} distance={7} decay={2} />}
   </group>
 );
 
@@ -596,7 +596,7 @@ const kidWallTex = () =>
 
 /** Cosy kid bedroom at night: star wallpaper, bed against the back-left, nightstand lamp (`lamp`), a moonlit
  *  window back-right, rug, and a door on the right wall (z ≈ 2). Room x ±10, back wall z = -9. */
-export const NightKidRoom: React.FC<{ children?: React.ReactNode; lamp?: number; moon?: number; bed?: boolean; quilt?: [string, string]; blanket?: number }> = ({ children, lamp = 1, moon = 1, bed = true, quilt = ["#ff8fab", "#ffd6e0"], blanket = 0.7 }) => (
+export const NightKidRoom: React.FC<{ children?: React.ReactNode; lamp?: number; moon?: number; bed?: boolean; quilt?: [string, string]; blanket?: number; door?: number; hall?: number }> = ({ children, lamp = 1, moon = 1, bed = true, quilt = ["#ff8fab", "#ffd6e0"], blanket = 0.7, door = 0, hall = 0 }) => (
   <MoodRoom w={20} d={18} h={10} floor={woodTex("#a0703f", [4, 6])} wall={kidWallTex()} fill={0.1} fillSky="#5a6ea8" env={0.15} ceiling="#3a3f60" trim="#e8dcc8">
     {bed && <Bed position={[-5, 0, -4.6]} quilt={quilt} blanket={blanket} />}
     <Nightstand position={[-1.6, 0, -8]} />
@@ -617,7 +617,15 @@ export const NightKidRoom: React.FC<{ children?: React.ReactNode; lamp?: number;
     <Rug position={[1, 0.02, -1]} color="#5e60ce" />
     <group position={[9.9, 0, 2]} rotation={[0, -Math.PI / 2, 0]}>
       <Box size={[3.2, 5.6, 0.3]} color="#e8dcc8" position={[0, 2.8, -0.05]} />
-      <Box size={[2.5, 5.2, 0.18]} color="#c4935f" position={[0, 2.6, 0.05]} map={woodTex("#c4935f", [1, 1])} />
+      <mesh position={[0, 2.6, 0.0]}>
+        <planeGeometry args={[2.5, 5.2]} />
+        <meshBasicMaterial color={new THREE.Color("#ffd9a0").multiplyScalar(0.05 + hall * 1.6)} toneMapped={false} />
+      </mesh>
+      <group position={[-1.25, 0, 0.05]} rotation={[0, -door * 1.3, 0]}>
+        <Box size={[2.5, 5.2, 0.18]} color="#c4935f" position={[1.25, 2.6, 0]} map={woodTex("#c4935f", [1, 1])} />
+      </group>
+      {hall > 0.02 && <pointLight position={[0, 3, 1.5]} color="#ffcf8a" intensity={30 * hall * door} distance={14} decay={2} />}
+      {hall > 0.02 && door > 0.05 && <Shaft from={[0, 2.8, 0.2]} to={[0, 0, 7]} width={1.8 + door} color="#ffd9a0" opacity={0.1 * hall * door} />}
     </group>
     {children}
   </MoodRoom>
