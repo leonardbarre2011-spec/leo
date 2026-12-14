@@ -25,6 +25,7 @@ import { SpiritAnimals, SPIRIT_DURATION_S } from "./videos/spirit/Spirit";
 import { Truth, TRUTH_DURATION_S } from "./videos/truth/Truth";
 import { Thoughts, THOUGHTS_DURATION_S } from "./videos/thoughts/Thoughts";
 import { Thoughts2, THOUGHTS2_DURATION_S } from "./videos/thoughts2/Thoughts2";
+import { Balloon, BALLOON_DURATION_S } from "./videos/balloon/Balloon";
 import { Shoulder, SHOULDER_DURATION_S } from "./videos/shoulder/Shoulder";
 
 loadFonts();
@@ -65,6 +66,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Truth" component={Truth} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(TRUTH_DURATION_S * FPS)} />
         <Composition id="Thoughts" component={Thoughts} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(THOUGHTS_DURATION_S * FPS)} />
         <Composition id="Thoughts2" component={Thoughts2} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(THOUGHTS2_DURATION_S * FPS)} />
+        <Composition id="Balloon" component={Balloon} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(BALLOON_DURATION_S * FPS)} />
         <Composition id="Shoulder" component={Shoulder} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHOULDER_DURATION_S * FPS)} />
       </Folder>
     </>
