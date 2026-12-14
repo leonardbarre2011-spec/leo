@@ -1,0 +1,9 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:00.83  boom    -5 dB               boom @ teddy
+0:09.51  fahhh   -7 dB               fahhh @ away
+0:20.77  boom    -6 dB               boom @ footsteps
+0:24.66  riser   -7 dB  (coupé 2.4s) riser @ dad
+0:27.11  boom    -3 dB               boom @ dad
+0:29.67  boom    -6 dB               boom @ pan
+0:34.23  boom    -3 dB               boom @ teddy

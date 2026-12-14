@@ -100,7 +100,7 @@ export const daySkyTex = () =>
       }
     }
   });
-const nightSkyTex = () =>
+export const nightSkyTex = () =>
   makeTexture("window-nightsky", 256, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#0b1430");
@@ -117,7 +117,7 @@ const nightSkyTex = () =>
   });
 
 /** Window on the back wall (z = -d/2) with a glowing sky behind. */
-const BackWindow: React.FC<{ position: V3; w?: number; h?: number; sky: THREE.Texture; glow?: number; trim?: string }> = ({ position, w = 4.6, h = 4.2, sky, glow = 1, trim = "#efe9df" }) => (
+export const BackWindow: React.FC<{ position: V3; w?: number; h?: number; sky: THREE.Texture; glow?: number; trim?: string }> = ({ position, w = 4.6, h = 4.2, sky, glow = 1, trim = "#efe9df" }) => (
   <group position={position}>
     <Box size={[w + 0.5, h + 0.5, 0.25]} color={trim} r={0.05} />
     <mesh position={[0, 0, 0.13]}>

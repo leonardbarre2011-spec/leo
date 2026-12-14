@@ -1,0 +1,10 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:01.79  boom    -5 dB               boom @ star
+0:08.88  fahhh   -7 dB               fahhh @ payday
+0:12.57  boom    -4 dB               boom @ out
+0:26.59  woosh   -9 dB               woosh @ opened
+0:30.24  riser   -7 dB  (coupé 2.4s) riser @ star
+0:32.69  boom    -4 dB               boom @ star
+0:37.80  riser   -7 dB  (coupé 2.0s) riser @ me
+0:40.25  boom    -3 dB               boom @ me
