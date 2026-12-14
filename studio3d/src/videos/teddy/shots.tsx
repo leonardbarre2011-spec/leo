@@ -111,12 +111,12 @@ export const Y03: React.FC<P> = ({ t, shake }) => {
 // 4 — "My dad's teddy… ran away." : dad's teddy sprints out of the door with a tiny bindle
 export const Y04: React.FC<P> = ({ t, shake }) => {
   const run = t > 1.2;
-  const x = run ? lerp(2, 9.6, ease.in(prog(t, 1.2, 2.4))) : 2;
+  const x = run ? lerp(2.4, 9.6, ease.in(prog(t, 1.2, 2.4))) : 2.4;
   return (
     <NightKidRoom lamp={0.6} moon={0.6} bed={false} door={1} hall={0.5}>
-      <C look={DADPJ} position={[-2.6, 0, -1.5]} rotation={[0, 0.6, 0]} pose={run ? layer(m.idle(t, 7), m.holdOut()) : layer(m.idle(t, 7), { neck: [0.3, 0.3, 0] })} expression={run ? "shock" : "smile"} blinkSeed={7} />
+      <C look={DADPJ} position={[-0.2, 0, -1.5]} rotation={[0, 0.6, 0]} pose={run ? layer(m.idle(t, 7), m.holdOut()) : layer(m.idle(t, 7), { neck: [0.3, 0.3, 0] })} expression={run ? "shock" : "smile"} blinkSeed={7} />
       <Teddy position={[x, 0, 1.6]} rotation={[0, run ? Math.PI / 2 : -0.6, 0]} scale={1.2} color="#8a6a4a" walk={run ? t * 2 : undefined} />
-      <Cam pos={[2, 3.6, 9.5]} look={[2.5, 2.4, 0]} fov={52} shake={shake} />
+      <Cam pos={[2.4, 3.6, 10]} look={[2.6, 2.4, 0]} fov={58} shake={shake} />
       <PostFX {...NIGHTP} />
     </NightKidRoom>
   );
@@ -135,7 +135,7 @@ export const Y05: React.FC<P> = ({ t, shake }) => (
 export const Y06: React.FC<P> = ({ t, shake }) => (
   <CandyTown park>
     <Teddy position={[-7.3, 1.45, -3.6]} rotation={[0, 0.5, 0]} scale={0.8} color="#b07a4a" />
-    <C look={MOM} position={[lerp(-4, 2, t / 2)  , 0, -1]} rotation={[0, Math.PI / 2, 0]} pose={layer(m.walk(t, 0.35), m.holdOut())} expression="smile" blinkSeed={2} holdR={<group rotation={[0, -Math.PI / 2, 0]}><C look={castHD.baby} position={[0, -0.6, 0.4]} pose={{}} expression="smile" /></group>} />
+    <C look={MOM} position={[lerp(-6.5, -3.5, t / 2), 0, -1]} rotation={[0, Math.PI / 2, 0]} pose={layer(m.walk(t, 0.35), m.holdOut())} expression="smile" blinkSeed={2} holdR={<group rotation={[0, -Math.PI / 2, 0]}><C look={castHD.baby} position={[0, -0.6, 0.4]} pose={{}} expression="smile" /></group>} />
     <Cam pos={[-3.5, 3.4, 7]} look={[-5, 2, -3]} fov={50} shake={shake} />
     <PostFX {...SEPIA} />
   </CandyTown>
@@ -151,7 +151,7 @@ export const Y07: React.FC<P> = ({ t, shake }) => (
 );
 
 /** Dark hallway (the living-room set with the lamp low) with the brother's door. */
-const HallDoor: React.FC<{ children?: React.ReactNode; lamp?: number }> = ({ children, lamp = 0.08 }) => (
+const HallDoor: React.FC<{ children?: React.ReactNode; lamp?: number }> = ({ children, lamp = 0.22 }) => (
   <NightLivingRoom lamp={lamp}>
     <Door position={[-1.5, 0, -9.85]} />
     <mesh position={[-1.5, 0.05, -9.6]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -167,14 +167,14 @@ export const Y08: React.FC<P> = ({ t, shake }) => {
   const x = lerp(8, -6, t / 3.2);
   return (
     <HallDoor>
-      <group position={[x, 4.2, -9.9]}>
+      <group position={[x, 4.2, -9.8]}>
         <mesh scale={[1.6, 2.4, 1]}>
           <circleGeometry args={[1.2, 24]} />
-          <meshBasicMaterial color="#000" transparent opacity={0.55} depthWrite={false} />
+          <meshBasicMaterial color="#030206" />
         </mesh>
         <mesh position={[0, 3.1, 0]}>
           <circleGeometry args={[1.0, 24]} />
-          <meshBasicMaterial color="#000" transparent opacity={0.55} depthWrite={false} />
+          <meshBasicMaterial color="#030206" />
         </mesh>
       </group>
       <Cam pos={[1, 4.2, 6]} look={[0, 4, -9]} fov={52} shake={shake} />
@@ -185,11 +185,11 @@ export const Y08: React.FC<P> = ({ t, shake }) => {
 
 // 9 — "Big footsteps. Heavy breathing." : low on the floor: big fuzzy bear slippers stomp past
 export const Y09: React.FC<P> = ({ t, shake }) => {
-  const x = lerp(5, -3, t / 1.9);
+  const x = lerp(4, -4, t / 1.9);
   return (
     <HallDoor>
-      <C look={DADPJ} position={[x, 0, -6.5]} rotation={[0, -Math.PI / 2, 0]} pose={m.walk(t, 0.6)} expression="neutral" blinkSeed={7} />
-      <Cam pos={[0.5, 0.6, -2.5]} look={[0, 0.8, -6.5]} fov={50} shake={shake + Math.abs(Math.sin(t * 6.5)) * 0.1} />
+      <C look={DADPJ} position={[x, 0, -4.2]} rotation={[0, -Math.PI / 2, 0]} pose={m.walk(t, 0.6)} expression="neutral" blinkSeed={7} />
+      <Cam pos={[0, 1.3, 3.5]} look={[0, 1.6, -4.2]} fov={50} shake={shake + Math.abs(Math.sin(t * 6.5)) * 0.1} />
       <PostFX {...DARKP} />
     </HallDoor>
   );
@@ -198,17 +198,16 @@ export const Y09: React.FC<P> = ({ t, shake }) => {
 // 10 — "Last night, I finally looked." : the narrator's eye in the crack of his own door
 export const Y10: React.FC<P> = ({ t, shake }) => (
   <HallDoor>
-    <Door position={[8, 0, -4]} rotation={[0, -Math.PI / 2, 0]} open={0.15 + ease.inOut(prog(t, 0.3, 1.2)) * 0.25} />
-    <C look={NARPJ} position={[9.2, 0, -3.2]} rotation={[0, -Math.PI / 2, 0]} pose={layer(m.idle(t, 2), { torso: [0, 0, 0.2] })} expression="shock" blinkSeed={2} />
-    <Cam pos={[4.5, 4.2, -1.5]} look={[8.5, 4, -3.6]} fov={44} shake={shake} />
+    <C look={NARPJ} position={[lerp(8, 6.6, ease.inOut(prog(t, 0.2, 1.2))), 0, -3.2]} rotation={[0, -Math.PI / 2, 0]} pose={layer(m.idle(t, 2), { torso: [0, 0, 0.25] })} expression="shock" blinkSeed={2} />
+    <Cam pos={[2, 4.2, 1]} look={[6.5, 3.8, -3.2]} fov={46} shake={shake} />
     <PostFX {...DARKP} />
   </HallDoor>
 );
 
 const SEAT: V3 = [-4.2, 0, -7.4];
 const sitChair = (extra: R6Pose = {}): R6Pose => layer(m.sit(), { root: [0, -0.75, 0] }, extra);
-const Chair: React.FC = () => (
-  <group position={SEAT}>
+const Chair: React.FC<{ at?: V3; ry?: number }> = ({ at = SEAT, ry = 0 }) => (
+  <group position={at} rotation={[0, ry, 0]}>
     <mesh position={[0, 1.6, 0]}>
       <boxGeometry args={[2.2, 0.3, 2]} />
       <meshStandardMaterial color="#6b4a32" roughness={0.7} />
@@ -255,7 +254,7 @@ export const Y13: React.FC<P> = ({ t, shake }) => {
   return (
     <HallDoor lamp={0.9}>
       <Chair />
-      <C look={DADPJ} position={[SEAT[0], 0, SEAT[2] + 0.2]} rotation={[0, 0.3, 0]} pose={sitChair({ rShoulder: [-1.2 - k * 1.3, 0, -0.2], neck: [0.05, 0.3, 0] })} expression={k > 0.5 ? "angry" : "smile"} blinkSeed={7} holdR={<Pan rotation={[0, 0, -Math.PI / 2]} position={[0, -0.9, 0]} scale={0.9} />} />
+      <C look={DADPJ} position={[SEAT[0], 0, SEAT[2] + 0.2]} rotation={[0, 0.3, 0]} pose={sitChair({ rShoulder: [-1.2 - k * 1.3, 0, -0.2], neck: [0.05, 0.3, 0] })} expression={k > 0.5 ? "angry" : "smile"} blinkSeed={7} holdR={<Pan rotation={[Math.PI / 2, 0, -Math.PI / 2]} position={[0, -0.5, 0.4]} scale={1.1} />} />
       <Cam pos={[lerp(0.5, 0, t / 2.4), 3.6, -2]} look={[SEAT[0], 3.4, SEAT[2]]} fov={44} shake={shake} />
       <PostFX {...WARM} />
     </HallDoor>
@@ -266,8 +265,8 @@ export const Y13: React.FC<P> = ({ t, shake }) => {
 export const Y14: React.FC<P> = ({ t, shake }) => (
   <NightKidRoom lamp={0.15} moon={0.6} quilt={["#ffb703", "#ffd6a5"]} blanket={0.6} door={0.7} hall={0.6}>
     <InBed look={BROPJ} t={t} expr="sleep" />
-    <C look={DADPJ} position={[8.6, 0, 2.6]} rotation={[0, -Math.PI / 2 - 0.3, 0]} pose={layer(m.idle(t, 7), { torso: [0.1, 0, 0] })} expression="smile" blinkSeed={7} />
-    <Cam pos={[lerp(-2, -1, t / 2.6), 5.4, 5.5]} look={[1, 2.8, -2]} fov={56} shake={shake} />
+    <C look={DADPJ} position={[-1.4, 0, -2.6]} rotation={[0, -Math.PI / 2 - 0.3, 0]} pose={layer(m.idle(t, 7), { torso: [0.15, 0, 0], neck: [0.3, 0, 0] })} expression="smile" blinkSeed={7} />
+    <Cam pos={[lerp(2, 2.6, t / 2.6), 5.6, 4.5]} look={[-3.4, 3, -4]} fov={52} shake={shake} />
     <PostFX {...NIGHTP} />
   </NightKidRoom>
 );
@@ -288,8 +287,9 @@ const Ears: React.FC = () => (
 export const Y15: React.FC<P> = ({ t, shake }) => (
   <NightKidRoom lamp={0.35} moon={0.6} quilt={["#ffb703", "#ffd6a5"]} blanket={0.6}>
     <InBed look={BROPJ} t={t} expr="smile" />
-    <C look={DADPJ} position={[-1.6, 0.9, -3.6]} rotation={[0, -Math.PI / 2, 0]} pose={layer(m.sit(), { root: [0, -0.9, 0], neck: [0.35, 0, 0.25], lShoulder: [-1.0, 0, 0.3] })} expression="sleep" blinkSeed={7} onHead={<Ears />} />
-    <Cam pos={[lerp(2.5, 1.8, t / 1.8), 5.6, lerp(3.5, 2.8, t / 1.8)]} look={[-3, 2.8, -4]} fov={48} shake={shake} />
+    <Chair at={[-1.2, 0, -3.6]} ry={-Math.PI / 2} />
+    <C look={DADPJ} position={[-1.2, 0, -3.6]} rotation={[0, -Math.PI / 2, 0]} pose={sitChair({ neck: [0.35, 0, 0.25], lShoulder: [-1.0, 0, 0.3] })} expression="sleep" blinkSeed={7} onHead={<Ears />} />
+    <Cam pos={[lerp(-2.4, -2, t / 1.8), 6, 3.5]} look={[-2.6, 3, -4]} fov={52} shake={shake} />
     <PostFX {...WARM} />
   </NightKidRoom>
 );
@@ -298,7 +298,8 @@ export const Y15: React.FC<P> = ({ t, shake }) => (
 export const Y16: React.FC<P> = ({ t, shake }) => (
   <NightKidRoom lamp={0.35} moon={0.6} quilt={["#ffb703", "#ffd6a5"]} blanket={0.6}>
     <InBed look={BROPJ} t={t} expr="smile" />
-    <C look={DADPJ} position={[-1.6, 0.9, -3.6]} rotation={[0, -Math.PI / 2, 0]} pose={layer(m.sit(), { root: [0, -0.9, 0], neck: [0.35, 0, 0.25], lShoulder: [-1.0, 0, 0.3] })} expression="sleep" blinkSeed={7} onHead={<Ears />} />
+    <Chair at={[-1.2, 0, -3.6]} ry={-Math.PI / 2} />
+    <C look={DADPJ} position={[-1.2, 0, -3.6]} rotation={[0, -Math.PI / 2, 0]} pose={sitChair({ neck: [0.35, 0, 0.25], lShoulder: [-1.0, 0, 0.3] })} expression="sleep" blinkSeed={7} onHead={<Ears />} />
     <Cam pos={[2.5, lerp(6, 7.5, t / 2), lerp(6, 8, t / 2)]} look={[-2.6, 3, -4]} fov={50} shake={shake} />
     <PostFX {...WARM} />
   </NightKidRoom>
