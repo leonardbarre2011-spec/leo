@@ -627,11 +627,11 @@ export const SnowGlobe: React.FC<G & { t: number; shake?: number; glow?: number;
  *  (x = -45 + i·18, z = -15; front at z = -10). `day` 0 = blue dawn, 1 = bright snowy day. */
 export const SnowTown: React.FC<{ children?: React.ReactNode; t: number; day?: number; falling?: number; houses?: number }> = ({ children, t, day = 0, falling = 1, houses = 6 }) => (
   <group>
-    <Sky top={day > 0.5 ? "#8ecae6" : "#1d2b5a"} bottom={day > 0.5 ? "#f1f7ff" : "#ffb8c6"} fog={[40, 150]} />
+    <Sky top={day > 0.5 ? "#5aa9e6" : "#1d2b5a"} bottom={day > 0.5 ? "#cfe4ff" : "#ffb8c6"} fog={[50, 170]} />
     <Reflections intensity={0.35} />
     <hemisphereLight args={["#d6e6ff", "#a8b8d8", 0.75 + day * 0.4]} />
     <Sun dir={[-0.5, 0.45 + day * 0.3, 0.6]} target={[0, 0, 0]} color={day > 0.5 ? "#fff6e8" : "#ffb38a"} intensity={2.5 + day * 2.5} size={26} dist={50} />
-    <Plane size={[300, 300]} color="#f4f8ff" position={[0, 0.01, 0]} />
+    <Plane size={[300, 300]} color="#dde6f2" position={[0, 0.01, 0]} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 9]}>
       <planeGeometry args={[200, 10]} />
       <meshStandardMaterial color="#e6eef8" roughness={0.9} />
