@@ -213,10 +213,12 @@ export const Firefly: React.FC<G & { t: number; glow?: number; color?: string; s
       ))}
       {pulse > 0.05 && (
         <>
-          <mesh position={[0, -0.02, -0.25]}>
-            <sphereGeometry args={[0.5 + pulse * 0.25, 16, 12]} />
-            <meshBasicMaterial color={glowCol(color, 1)} transparent opacity={0.1 * Math.min(1.5, pulse)} depthWrite={false} toneMapped={false} />
-          </mesh>
+          {[0.3, 0.45].map((r, i) => (
+            <mesh key={i} position={[0, -0.02, -0.25]}>
+              <sphereGeometry args={[r + Math.min(2, pulse) * 0.08, 16, 12]} />
+              <meshBasicMaterial color={glowCol(color, 1)} transparent opacity={(i ? 0.05 : 0.1) * Math.min(1.5, pulse)} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </mesh>
+          ))}
           {light > 0 && <pointLight position={[0, 0, -0.3]} color={color} intensity={8 * pulse * light} distance={6 + pulse * 6} decay={2} />}
         </>
       )}
@@ -273,9 +275,10 @@ export const NightForest: React.FC<{ children?: React.ReactNode; t: number; stor
   }, []);
   return (
     <group>
-      <Sky top={flash > 0.3 ? "#5a6aa8" : "#04060f"} bottom={flash > 0.3 ? "#b0b8ff" : "#16203a"} fog={[18, 70]} />
+      <Sky top={flash > 0.3 ? "#5a6aa8" : "#070b1c"} bottom={flash > 0.3 ? "#b0b8ff" : "#22305a"} fog={[22, 80]} />
       <Reflections intensity={0.12 + flash * 0.4} />
-      <hemisphereLight args={["#4a5a9a", "#0b0f1a", 0.45 + flash * 2.5]} />
+      <hemisphereLight args={["#6a7ac8", "#1a2030", 0.95 + flash * 2.5]} />
+      <directionalLight position={[12, 20, 14]} intensity={0.55} color="#8fa6ff" />
       <directionalLight position={[-10, 30, -20]} intensity={0.5 * moon + flash * 6} color="#b6c4ff" />
       <Plane size={[200, 200]} map={grassTex([40, 40])} color="#2a3a32" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -12]}>
