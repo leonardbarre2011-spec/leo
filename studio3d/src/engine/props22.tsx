@@ -407,8 +407,8 @@ export const WishNote: React.FC<G & { lines: string[]; w?: number }> = ({ lines,
         ctx.moveTo(W, 0);
         ctx.lineTo(0, H);
         ctx.stroke();
-        ctx.fillStyle = "#1d3fa8";
-        ctx.font = "bold 46px 'Comic Sans MS', 'Chalkboard SE', cursive";
+        ctx.fillStyle = "#0b1a66";
+        ctx.font = "bold 54px 'Trebuchet MS', 'Verdana', sans-serif";
         lines.forEach((l, i) => ctx.fillText(l, 72, 100 + i * 52, W - 90));
       }),
     [lines],
@@ -416,7 +416,7 @@ export const WishNote: React.FC<G & { lines: string[]; w?: number }> = ({ lines,
   return (
     <mesh {...g}>
       <planeGeometry args={[w, w * 0.75]} />
-      <meshStandardMaterial map={tx} roughness={0.8} side={THREE.DoubleSide} emissive="#ffffff" emissiveIntensity={0.12} emissiveMap={tx} />
+      <meshStandardMaterial map={tx} color="#c9c2b4" roughness={0.9} side={THREE.DoubleSide} />
     </mesh>
   );
 };

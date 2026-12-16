@@ -34,6 +34,7 @@ import { Door, DOOR_DURATION_S } from "./videos/door/Door";
 import { TeddyVideo, TEDDY_DURATION_S } from "./videos/teddy/Teddy";
 import { CloudVideo, CLOUD_DURATION_S } from "./videos/cloud/Cloud";
 import { FireflyVideo, FIREFLY_DURATION_S } from "./videos/firefly/Firefly";
+import { BoatsVideo, BOATS_DURATION_S } from "./videos/boats/Boats";
 import { Shoulder, SHOULDER_DURATION_S } from "./videos/shoulder/Shoulder";
 
 loadFonts();
@@ -83,6 +84,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Teddy" component={TeddyVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(TEDDY_DURATION_S * FPS)} />
         <Composition id="Cloud" component={CloudVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(CLOUD_DURATION_S * FPS)} />
         <Composition id="Firefly" component={FireflyVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(FIREFLY_DURATION_S * FPS)} />
+        <Composition id="Boats" component={BoatsVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(BOATS_DURATION_S * FPS)} />
         <Composition id="Shoulder" component={Shoulder} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHOULDER_DURATION_S * FPS)} />
       </Folder>
     </>
