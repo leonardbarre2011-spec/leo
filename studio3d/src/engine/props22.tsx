@@ -726,7 +726,7 @@ export const IceCream: React.FC<G & { scoops?: string[] }> = ({ scoops = ["#ffb3
 
 /** A pastel ice-cream truck (≈10 long, 6 tall), driver cab at +x, serving window on its +z side.
  *  `lights` 0..1 = flashing rainbow roof bulbs, `wheel` spins the wheels, `head` headlights on. */
-export const IceCreamTruck: React.FC<G & { t: number; lights?: number; wheel?: number; head?: boolean }> = ({ t, lights = 1, wheel = 0, head = true, ...g }) => {
+export const IceCreamTruck: React.FC<G & { t: number; lights?: number; wheel?: number; head?: boolean; server?: React.ReactNode }> = ({ t, lights = 1, wheel = 0, head = true, server, ...g }) => {
   const sign = useMemo(truckSignTex, []);
   const stripe = useMemo(truckStripeTex, []);
   return (
@@ -776,15 +776,17 @@ export const IceCreamTruck: React.FC<G & { t: number; lights?: number; wheel?: n
       {/* serving window on +z: awning + counter + glow */}
       <mesh position={[-1.2, 3.4, 2.11]}>
         <planeGeometry args={[3.6, 1.9]} />
-        <meshBasicMaterial color={glowCol("#ffe2b8", 1.0)} toneMapped={false} />
+        <meshBasicMaterial color={glowCol("#ffe2b8", 0.6)} toneMapped={false} />
       </mesh>
-      <Box size={[3.8, 0.15, 0.7]} color="#d9dde3" position={[-1.2, 2.4, 2.4]} />
+      <Box size={[3.8, 0.15, 0.9]} color="#d9dde3" position={[-1.2, 2.4, 2.5]} />
+      <Box size={[3.8, 1.5, 0.8]} color="#ffd6e8" position={[-1.2, 1.6, 2.45]} />
+      {server && <group position={[-1.2, -1.75, 2.45]}>{server}</group>}
       <group position={[-1.2, 4.6, 2.5]} rotation={[0.5, 0, 0]}>
         {Array.from({ length: 8 }).map((_, i) => (
           <Box key={i} size={[0.5, 0.06, 1.1]} color={i % 2 ? "#ffffff" : "#ff4d8d"} position={[-1.75 + i * 0.5, 0, 0]} />
         ))}
       </group>
-      <pointLight position={[-1.2, 3.4, 3.2]} color="#ffd9a8" intensity={10} distance={8} decay={2} />
+      <pointLight position={[-1.2, 4.2, 4.2]} color="#ffd9a8" intensity={5} distance={8} decay={2} />
       {/* sign panel */}
       {[1, -1].map((s) => (
         <mesh key={`sg${s}`} position={[-1, 5.0, s * 2.11]} rotation={[0, s > 0 ? 0 : Math.PI, 0]}>
