@@ -1,0 +1,9 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:01.56  boom    -5 dB               boom @ firefly
+0:09.86  fahhh   -7 dB               fahhh @ spider
+0:20.92  boom    -6 dB               boom @ storm
+0:24.70  riser   -7 dB  (coupé 2.4s) riser @ brother
+0:27.15  boom    -3 dB               boom @ brother
+0:31.21  boom    -5 dB               boom @ moon
+0:34.65  boom    -3 dB               boom @ me

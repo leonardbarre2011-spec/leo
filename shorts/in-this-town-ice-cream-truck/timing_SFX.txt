@@ -1,0 +1,9 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:01.36  boom    -5 dB               boom @ truck
+0:08.66  fahhh   -7 dB               fahhh @ never
+0:11.24  boom    -6 dB               boom @ midnight
+0:17.34  woosh   -7 dB               woosh @ followed
+0:20.09  riser   -7 dB  (coupé 2.4s) riser @ cats
+0:22.54  boom    -3 dB               boom @ cats
+0:33.38  boom    -3 dB               boom @ scoop
