@@ -37,6 +37,7 @@ import { FireflyVideo, FIREFLY_DURATION_S } from "./videos/firefly/Firefly";
 import { BoatsVideo, BOATS_DURATION_S } from "./videos/boats/Boats";
 import { GlobeVideo, GLOBE_DURATION_S } from "./videos/globe/Globe";
 import { TruckVideo, TRUCK_DURATION_S } from "./videos/truck/Truck";
+import { ToiletVideo, TOILET_DURATION_S } from "./videos/toilet/Toilet";
 import { Shoulder, SHOULDER_DURATION_S } from "./videos/shoulder/Shoulder";
 
 loadFonts();
@@ -89,6 +90,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Boats" component={BoatsVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(BOATS_DURATION_S * FPS)} />
         <Composition id="Globe" component={GlobeVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(GLOBE_DURATION_S * FPS)} />
         <Composition id="Truck" component={TruckVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(TRUCK_DURATION_S * FPS)} />
+        <Composition id="Toilet" component={ToiletVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(TOILET_DURATION_S * FPS)} />
         <Composition id="Shoulder" component={Shoulder} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHOULDER_DURATION_S * FPS)} />
       </Folder>
     </>

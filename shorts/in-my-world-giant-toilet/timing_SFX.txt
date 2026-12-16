@@ -1,0 +1,12 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:02.27  boom    -5 dB               boom @ toilet
+0:10.67  boom    -5 dB               boom @ noise
+0:17.49  fahhh   -7 dB               fahhh @ heights
+0:31.86  riser   -8 dB  (coupé 2.2s) riser @ sneezed
+0:35.40  boom    -3 dB               boom @ achoo
+0:36.88  boom    -4 dB               boom @ opened
+0:41.33  boom    -4 dB               boom @ button
+0:46.26  woosh   -7 dB               woosh @ gaga
+0:51.66  woosh   -7 dB               woosh @ lifted
+0:55.12  boom    -4 dB               boom @ castle
