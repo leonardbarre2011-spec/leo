@@ -1,0 +1,18 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:03.21  boom    -5 dB               boom @ soulmate
+0:08.76  woosh   -8 dB               woosh @ three
+0:10.92  fahhh   -7 dB               fahhh @ panics
+0:16.04  woosh   -8 dB               woosh @ gaga
+0:18.33  boom    -5 dB               boom @ mine
+0:28.35  boom    -5 dB               boom @ nobody
+0:31.06  boom    -6 dB               boom @ ghost
+0:31.80  riser   -8 dB  (coupé 3.4s) riser @ moving
+0:37.60  boom    -5 dB               boom @ ten
+0:40.75  boom    -4 dB               boom @ knock
+0:41.12  boom    -4 dB               boom @ knock
+0:44.05  boom    -5 dB               boom @ knock
+0:44.41  boom    -5 dB               boom @ knock
+0:49.08  boom    -3 dB               boom @ zero
+0:52.51  woosh   -7 dB               woosh @ wall
+0:58.01  boom    -5 dB               boom @ goodnight

@@ -574,7 +574,7 @@ export const GoldenKey: React.FC<G & { glow?: number; tag?: string }> = ({ glow 
 };
 
 /* ================================ sets ================================ */
-const kidWallTex = () =>
+export const kidWallTex = () =>
   makeTexture("kid-wall-stars", 256, 256, (ctx, w, h) => {
     ctx.fillStyle = "#3d4f8a";
     ctx.fillRect(0, 0, w, h);
