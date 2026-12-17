@@ -42,6 +42,9 @@ import { SoulVideo, SOUL_DURATION_S } from "./videos/soul/Soul";
 import { SorryVideo, SORRY_DURATION_S } from "./videos/sorry/Sorry";
 import { StringVideo, STRING_DURATION_S } from "./videos/string/StringVid";
 import { BackpackVideo, BACKPACK_DURATION_S } from "./videos/backpack/BackpackVid";
+import { UmbrellaVideo, UMBRELLA_DURATION_S } from "./videos/umbrella/Umbrella";
+import { TallVideo, TALL_DURATION_S } from "./videos/tall/Tall";
+import { LightsVideo, LIGHTS_DURATION_S } from "./videos/lights/Lights";
 import { Shoulder, SHOULDER_DURATION_S } from "./videos/shoulder/Shoulder";
 
 loadFonts();
@@ -99,6 +102,9 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Sorry" component={SorryVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SORRY_DURATION_S * FPS)} />
         <Composition id="StringVid" component={StringVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(STRING_DURATION_S * FPS)} />
         <Composition id="Backpack" component={BackpackVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(BACKPACK_DURATION_S * FPS)} />
+        <Composition id="Umbrella" component={UmbrellaVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(UMBRELLA_DURATION_S * FPS)} />
+        <Composition id="Tall" component={TallVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(TALL_DURATION_S * FPS)} />
+        <Composition id="Lights" component={LightsVideo} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(LIGHTS_DURATION_S * FPS)} />
         <Composition id="Shoulder" component={Shoulder} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(SHOULDER_DURATION_S * FPS)} />
       </Folder>
     </>
