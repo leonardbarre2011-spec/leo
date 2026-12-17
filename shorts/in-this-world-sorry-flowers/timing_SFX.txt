@@ -1,0 +1,13 @@
+Placement des SFX sur VO_traitee.wav (temps = début du fichier son)
+
+0:02.29  boom    -5 dB               boom @ flower
+0:04.36  woosh   -8 dB               woosh @ garden
+0:06.71  boom    -5 dB               boom @ bald
+0:08.10  boom    -4 dB               boom @ said
+0:11.91  woosh   -8 dB               woosh @ gaga
+0:13.47  riser   -8 dB  (coupé 1.6s) riser @ breath
+0:13.62  boom    -5 dB               boom @ say
+0:20.33  boom    -4 dB               boom @ hundred
+0:22.13  fahhh   -7 dB               fahhh @ door
+0:22.75  woosh   -8 dB               woosh @ bees
+0:25.09  boom    -6 dB               boom @ comment
