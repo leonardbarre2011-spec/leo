@@ -854,6 +854,12 @@ C["recap"] = lambda: [  # upbeat year-in-review piano, one bright hit per month 
     (piano(seg(0, tw(7)), 64, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12)), 0.2), 0.0, 0.3),
     (piano(seg(tw(7), D['duration'] + 0.8), 64, ((5, 9, 12, 17), (7, 11, 14, 19), (0, 4, 7, 12, 16)), 0.3), tw(7), 0.34),
 ]
+C["glowup"] = lambda: [  # sparkly pop piano for the glow-ups, a confused walking bass for "nobody recognizes anybody", a soft ballad for "tell me baby", a stop on "no"; music only
+    (piano(seg(0, tw(2)), 65, ((0, 4, 7, 11), (9, 12, 16), (5, 9, 12, 16), (7, 11, 14)), 0.2), 0.0, 0.3),
+    (piano(seg(tw(2), tw(6)), 60, ((0, 3, 7), (1, 5, 8), (0, 3, 7), (-2, 2, 5)), 0.3), tw(2), 0.28),
+    (piano(seg(tw(6), tw(7)), 62, ((0, 4, 7, 11), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.55), tw(6), 0.3),
+    (piano(seg(tw(7, 1), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.22), tw(7, 1), 0.3),
+]
 C["shred"] = lambda: [  # big cheerful march-like piano, a mysterious minor dip for "it just appears"; music only
     (piano(seg(0, tw(3)), 64, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.28), 0.0, 0.28),
     (piano(seg(tw(3), tw(4)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.5), tw(3), 0.3),
