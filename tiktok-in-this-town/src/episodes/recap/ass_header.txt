@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,Fredoka,150,&H007AE0FF,&H00FFFFFF,&H00141414,&H80000000,1,0,0,0,100,100,2,0,1,10,4,8,40,40,250,1
+Style: S,Fredoka,74,&H00FFFFFF,&H00FFFFFF,&H00141414,&H80000000,1,0,0,0,100,100,1,0,1,7,3,8,40,40,430,1
+Style: Wd,Fredoka,92,&H003AFFE8,&H00FFFFFF,&H00141414,&H80000000,1,0,0,0,100,100,1,0,1,8,3,5,40,40,0,1
+Style: F,Fredoka,64,&H00FFFFFF,&H00FFFFFF,&H005A3AFF,&H005A3AFF,1,0,0,0,100,100,1,0,3,22,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

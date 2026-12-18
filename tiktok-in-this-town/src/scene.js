@@ -591,7 +591,7 @@ window.renderAt = function (t) {
   // flash on clicks
   if (sh.flash && lt < 0.18) { ctx.fillStyle = `rgba(255,255,255,${0.75 * (1 - lt / 0.18)})`; ctx.fillRect(0, 0, out.width, out.height); }
   if (sh.tint) { ctx.fillStyle = sh.tint; ctx.fillRect(0, 0, out.width, out.height); }
-  if (sh.overlay) sh.overlay(ctx, lt, out.width, out.height, SCALE);
+  if (sh.overlay && !window.__nocap) sh.overlay(ctx, lt, out.width, out.height, SCALE);
   if (sh.polaroid) { const b = 70 * SCALE; ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0, 0, out.width, b); ctx.fillRect(0, 0, b, out.height); ctx.fillRect(out.width - b, 0, b, out.height); ctx.fillRect(0, out.height - b * 4, out.width, b * 4); if (typeof sh.polaroid === 'string') { ctx.fillStyle = '#2b2b2b'; ctx.font = `600 ${56 * SCALE}px Fredoka`; ctx.textAlign = 'center'; ctx.fillText(sh.polaroid, out.width / 2, out.height - b * 1.6); } }
   // vignette
   const vg = ctx.createRadialGradient(out.width / 2, out.height / 2, out.height * 0.35, out.width / 2, out.height / 2, out.height * 0.75);
@@ -599,7 +599,7 @@ window.renderAt = function (t) {
   ctx.fillStyle = vg; ctx.fillRect(0, 0, out.width, out.height);
   // fade out at the very end
   if (t > DATA.duration + 0.3) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DATA.duration - 0.3) / 0.5)})`; ctx.fillRect(0, 0, out.width, out.height); }
-  drawCaption(t);
+  if (!window.__nocap) drawCaption(t);
   return true;
 };
 window.__cam = camera; window.grab = (q = 0.9) => out.toDataURL('image/jpeg', q);
