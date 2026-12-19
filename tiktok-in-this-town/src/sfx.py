@@ -889,6 +889,12 @@ C["dishes"] = lambda: [  # warm dinner piano, a frantic gallop for the fast eate
     (piano(seg(tw(4), tw(6)), 60, ((0, 4, 7, 11), (5, 9, 12, 16), (2, 5, 9, 12), (7, 11, 14)), 0.5), tw(4), 0.26),
     (piano(seg(tw(6), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12)), 0.2), tw(6), 0.3),
 ]
+C["passenger"] = lambda: [  # dreamy space piano (wide suspended chords), a lonely minor turn for "alone", a jittery insomnia loop, a sharp stop for the angry neighbor, a cheeky pool tune; music only
+    (piano(seg(0, tw(2)), 62, ((0, 7, 14, 16), (5, 12, 16, 19), (2, 9, 14, 17), (7, 14, 17, 21)), 0.45), 0.0, 0.26),
+    (piano(seg(tw(2), tw(3)), 57, ((0, 3, 7, 10), (5, 8, 12)), 0.5), tw(2), 0.26),
+    (piano(seg(tw(3), tw(5)), 64, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.14), tw(3), 0.28),
+    (piano(seg(tw(6), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.2), tw(6), 0.3),
+]
 C["shred"] = lambda: [  # big cheerful march-like piano, a mysterious minor dip for "it just appears"; music only
     (piano(seg(0, tw(3)), 64, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.28), 0.0, 0.28),
     (piano(seg(tw(3), tw(4)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.5), tw(3), 0.3),
