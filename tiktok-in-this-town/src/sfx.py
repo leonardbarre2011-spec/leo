@@ -860,6 +860,35 @@ C["glowup"] = lambda: [  # sparkly pop piano for the glow-ups, a confused walkin
     (piano(seg(tw(6), tw(7)), 62, ((0, 4, 7, 11), (9, 12, 16), (5, 9, 12), (7, 11, 14)), 0.55), tw(6), 0.3),
     (piano(seg(tw(7, 1), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.22), tw(7, 1), 0.3),
 ]
+C["slip"] = lambda: [  # bouncy skating-waltz piano, a stinger chord on each score, a sad dip for the crying judges, a bright CTA; music only
+    (piano(seg(0, tw(4)), 64, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.18), 0.0, 0.3),
+    (piano(seg(tw(4), tw(5)), 57, ((0, 3, 7), (5, 8, 12)), 0.45), tw(4), 0.26),
+    (piano(seg(tw(5), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12)), 0.16), tw(5), 0.3),
+]
+C["alsojob"] = lambda: [  # punchy two-step piano that switches mood per job: a disco bounce for the DJ, a hot stomp for the baker, a siren-ish riff for the police, a sly grandma tune; music only
+    (piano(seg(0, tw(1, 2)), 64, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.18), 0.0, 0.3),
+    (piano(seg(tw(1, 2), tw(2)), 62, ((0, 4, 7, 11), (9, 12, 16), (5, 9, 12, 16), (7, 11, 14)), 0.12), tw(1, 2), 0.32),
+    (piano(seg(tw(2), tw(4)), 60, ((0, 3, 7), (5, 8, 12), (7, 10, 14), (0, 3, 7)), 0.16), tw(2), 0.28),
+    (piano(seg(tw(4), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12)), 0.2), tw(4), 0.3),
+]
+C["wallet"] = lambda: [  # bouncy shopping piano, a shrill minor cluster for the horror mall, a quiet hush for the socks, a cheerful free tune; music only
+    (piano(seg(0, tw(3)), 64, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.16), 0.0, 0.3),
+    (piano(seg(tw(3), tw(4)), 57, ((0, 1, 6), (0, 3, 6), (1, 4, 7)), 0.2), tw(3), 0.3),
+    (piano(seg(tw(4), tw(5, 5)), 62, ((0, 4, 7), (2, 5, 9), (4, 7, 11), (5, 9, 12)), 0.18), tw(4), 0.28),
+    (piano(seg(tw(6), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.18), tw(6), 0.3),
+]
+C["snowman"] = lambda: [  # twinkly winter piano, a pompous march for the mayor snowman, a creepy minor turn for the scary one, a cheeky landlord tune; music only
+    (piano(seg(0, tw(2)), 67, ((0, 4, 7, 11), (5, 9, 12, 16), (2, 5, 9, 12), (7, 11, 14)), 0.18), 0.0, 0.28),
+    (piano(seg(tw(2), tw(3)), 60, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14)), 0.25), tw(2), 0.3),
+    (piano(seg(tw(3), tw(4)), 57, ((0, 3, 6), (0, 3, 7), (1, 4, 7)), 0.3), tw(3), 0.3),
+    (piano(seg(tw(4), D['duration'] + 0.8), 64, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.18), tw(4), 0.3),
+]
+C["dishes"] = lambda: [  # warm dinner piano, a frantic gallop for the fast eaters, a slow lazy waltz for grandma's three hours, a proud finish; music only
+    (piano(seg(0, tw(1)), 62, ((0, 4, 7, 12), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.25), 0.0, 0.28),
+    (piano(seg(tw(1), tw(4)), 64, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.1), tw(1), 0.32),
+    (piano(seg(tw(4), tw(6)), 60, ((0, 4, 7, 11), (5, 9, 12, 16), (2, 5, 9, 12), (7, 11, 14)), 0.5), tw(4), 0.26),
+    (piano(seg(tw(6), D['duration'] + 0.8), 65, ((0, 4, 7, 12), (7, 11, 14), (9, 12, 16), (5, 9, 12)), 0.2), tw(6), 0.3),
+]
 C["shred"] = lambda: [  # big cheerful march-like piano, a mysterious minor dip for "it just appears"; music only
     (piano(seg(0, tw(3)), 64, ((0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)), 0.28), 0.0, 0.28),
     (piano(seg(tw(3), tw(4)), 57, ((0, 3, 7), (8, 12, 15), (5, 8, 12), (7, 11, 14)), 0.5), tw(3), 0.3),
